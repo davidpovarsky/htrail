@@ -67,17 +67,20 @@ def release_lock(base):
 FORWARD = 180
 RETURN = 420
 _start = _end = None
+_recovering = False
 _pending = {}
 
 
 @contextmanager
-def budget(start, seconds):
-    global _start, _end
+def budget(start, seconds, *, recovery=False):
+    global _start, _end, _recovering
+    _recovering = recovery
     _start, _end = start, start + seconds
     try:
         yield
     finally:
         _start = _end = None
+        _recovering = False
 
 
 def limit(seconds):
@@ -97,10 +100,19 @@ def progress(message):
             pass  # Losing the terminal must not prevent a return.
 
 
-def show(unit, *fields, timeout=15):
-    out = subprocess.check_output(["systemctl", "show", unit, "--all", *("-p" + f for f in fields)],
-                                  text=True, timeout=limit(timeout))
-    return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+def show(unit, *fields, timeout=15, once=False):
+    cmd = ["systemctl", "show", unit, "--all", *("-p" + f for f in fields)]
+    while True:
+        remaining = limit(timeout)
+        try:
+            out = subprocess.check_output(cmd, text=True, timeout=remaining)
+            return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+        except (OSError, subprocess.SubprocessError):
+            # During filter recovery the outer loop gives the other units a turn first.
+            if not _recovering or once:
+                raise
+            progress(f"retrying status for {unit}")
+            time.sleep(limit(1))
 
 
 def switch_command(script):
@@ -127,13 +139,16 @@ def duration(value):
     return sum(float(n) * units[u] for n, u in re.findall(r"([0-9.]+)(min|ms|us|s|h)", value))
 
 
-def settle(unit):
+def settle(unit, *, once=False):
     # A timed-out client leaves a manager job. Charge time already spent in that client.
-    action, since = _pending.pop(unit, ("restart", time.monotonic()))
-    state = show(unit, "Job", "TimeoutStartUSec", "TimeoutStopUSec", timeout=5)
+    action, since = _pending.get(unit, ("restart", time.monotonic()))
+    state = show(unit, "Job", "TimeoutStartUSec", "TimeoutStopUSec", timeout=5, once=once)
     job = state.get("Job")
     if job in ("", "0"):
+        _pending.pop(unit, None)
         return
+    if once:
+        raise PendingJob(f"{unit} job {job} still pending")
     start = duration(state.get("TimeoutStartUSec", "")) or 90
     stop = duration(state.get("TimeoutStopUSec", "")) or 90
     wait = {"start": start, "stop": stop, "restart": start + stop}.get(action, stop)
@@ -144,11 +159,12 @@ def settle(unit):
             break
         time.sleep(limit(min(1, left)))
         if show(unit, "Job", timeout=min(5, left)).get("Job") in ("", "0"):
+            _pending.pop(unit, None)
             return
     raise PendingJob(f"{unit} job {job} still pending")
 
 
-def control(*args, timeout=None, forward=False):
+def control(*args, timeout=None, forward=False, once=False):
     action, unit = args[0], args[-1]
     starting = action in ("start", "restart")
     timeout = timeout or (160 if starting or action == "stop" else 15)
@@ -164,11 +180,11 @@ def control(*args, timeout=None, forward=False):
             if unit.endswith((".service", ".timer")):
                 _pending[unit] = action, began
                 # Let recovery deal with late candidate jobs in filter-first order.
-                if not forward:
+                if not forward and not once:
                     settle(unit)
             raise
         except (OSError, subprocess.CalledProcessError):
-            if not starting or attempt or time.monotonic() - began >= 5:
+            if once or not starting or attempt or time.monotonic() - began >= 5:
                 raise
             time.sleep(limit(1))
 

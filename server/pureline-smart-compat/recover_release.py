@@ -21,6 +21,7 @@ catalog, timer = "pureline-catalog.service", "pureline-catalog.timer"
 
 
 def step(name, work, *args, tries=1):
+    previous = results.get(name)
     for _ in range(tries):
         try:
             work(*args)
@@ -28,7 +29,8 @@ def step(name, work, *args, tries=1):
             return True
         except Exception as error:
             results[name] = str(error) if isinstance(error, PendingJob) else type(error).__name__
-    progress(f"{name} failed ({results[name]})")
+    if results[name] != previous:
+        progress(f"{name} failed ({results[name]})")
     return False
 
 
@@ -73,8 +75,8 @@ def restore(unit):
     sync(target.parent)
 
 
-def running(unit):
-    state = show(unit, "ActiveState", "MainPID")
+def running(unit, *, once=False):
+    state = show(unit, "ActiveState", "MainPID", once=once)
     if state["ActiveState"] != "active" or state["MainPID"] == "0":
         return False
     target, _, digest = files[unit]
@@ -84,14 +86,12 @@ def running(unit):
 
 
 def ensure(unit):
-    settle(unit)
-    if not running(unit):
-        try:
-            control("restart", unit)
-        except subprocess.TimeoutExpired:
-            # The manager may have finished successfully after its client left.
-            pass
-        require(running(unit), "unexpected running release for " + unit)
+    settle(unit, once=True)
+    if unit == gate and not flags[gate]["active"]:
+        control("stop", gate, once=True)
+    elif not running(unit, once=True):
+        control("restart", unit, once=True)
+        require(running(unit, once=True), "unexpected running release for " + unit)
 
 
 def enroll():
@@ -125,25 +125,24 @@ def probe(script, *args, timeout=35):
         raise RuntimeError("route unavailable")
 
 
-def stop_gate():
-    settle(gate)
-    control("stop", gate)
-
-
 def recover_core():
-    # Restore each available unit even if another copy is missing or a job is stuck.
     progress("restoring filter units")
-    core = (proxy, relay, gate) if files[gate][2] else (proxy, relay)
-    restored = [u for u in core if step("restore " + u, restore, u, tries=2)]
-    if not step("reload core", control, "daemon-reload", tries=2):
-        return
-    for unit in restored:
-        if unit == gate and not flags[gate]["active"]:
-            continue
-        step(unit, ensure, unit)
+    pending = [proxy, relay]
+    if files[gate][2] or Path(files[gate][0]).exists():
+        pending.append(gate)
+    loaded = set()
+    while pending:
+        # Load all available files before restarting any dependent unit.
+        prepared = [u for u in pending if u not in loaded
+                    and (not files[u][2] or step("restore " + u, restore, u))]
+        if prepared and step("reload core", control, "daemon-reload"):
+            loaded.update(prepared)
+        for unit in pending.copy():
+            if unit in loaded and step(unit, ensure, unit):
+                pending.remove(unit)
+        if pending:
+            time.sleep(limit(1))
     if Path(files[gate][0]).exists():
-        if not flags[gate]["active"] and not step("stop gate", stop_gate):
-            return
         if not step("gate enablement", control, "enable" if flags[gate]["enabled"] else "disable", gate):
             return
         if not files[gate][2] and step("remove gate", restore, gate):
@@ -234,16 +233,8 @@ def recover():
         pass  # Already returning.
     except OSError as error:
         warning = error
-    recover_core()
-    progress("checking enrollment and refresh")
-    if results.get(proxy) == "ok" and step(join, enroll):
-        step("local routes", probe, routes, "routes", tries=6)
-    step("catalogue", restore_catalog)
-    progress("checking public routes")
-    if results.get(join) == "ok" and step("restore public", restore_public, tries=6):
-        step("public routes", probe, routes, "routes", "--host", plan["host"], tries=6)
-    if all(results.get(u) == "ok" for u in (proxy, relay, join)):
-        step("verify return", verify_return)
+    if step("filter", recover_core):
+        recover_other_services()
     if warning:
         progress(f"cannot mark recovery ({warning})")
     try:
@@ -260,6 +251,18 @@ def recover():
     sync(active.parent)
 
 
+def recover_other_services():
+    progress("checking enrollment and refresh")
+    if step(join, enroll):
+        step("local routes", probe, routes, "routes", tries=6)
+    step("catalogue", restore_catalog)
+    progress("checking public routes")
+    if results.get(join) == "ok" and step("restore public", restore_public, tries=6):
+        step("public routes", probe, routes, "routes", "--host", plan["host"], tries=6)
+    if results.get(join) == "ok":
+        step("verify return", verify_return)
+
+
 if os.geteuid() != 0 or not (back / "complete.json").is_file():
     raise SystemExit("incomplete backup, no services touched")
 with (os.fdopen(os.dup(lock_fd), "a") if "lock_fd" in globals() else (active.parent / ".lock").open("a")) as lock:
@@ -272,7 +275,7 @@ with (os.fdopen(os.dup(lock_fd), "a") if "lock_fd" in globals() else (active.par
     results = {}
     try:
         started = globals().get("switch_start", time.monotonic())
-        with budget(started, RETURN + (FORWARD if "switch_start" in globals() else 0)):
+        with budget(started, RETURN + (FORWARD if "switch_start" in globals() else 0), recovery=True):
             recover()
             progress("previous release verified")
     except Exception as error:

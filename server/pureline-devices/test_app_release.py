@@ -149,6 +149,15 @@ class Release(unittest.TestCase):
 class Opening(unittest.TestCase):
     BLOCK = "# BEGIN PURELINE DEVICE JOIN\n{}\n# END PURELINE DEVICE JOIN\n"
 
+    def test_validation_pipes_the_whole_file_on_a_full_disk(self):
+        data = b"other\r\n" + self.BLOCK.format("unchanged").encode()
+        with patch.object(tempfile, "TemporaryFile", side_effect=OSError(28, "full")), \
+                patch.object(subprocess, "run") as docker:
+            open_choices.validate(data)
+        self.assertEqual(docker.call_args.kwargs["input"], data)
+        self.assertTrue(docker.call_args.kwargs["check"])
+        self.assertEqual(docker.call_args.kwargs["timeout"], 30)
+
     def test_torn_write_is_repaired_only_from_the_exact_synced_images(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -160,7 +169,7 @@ class Opening(unittest.TestCase):
             (root / "rollback-join.service").write_text(f"ExecStart=/usr/bin/python3 -B {root}/service.py --db db")
             (root / "rollback-join.caddy").write_bytes(plain)
             with patch.multiple(open_choices, HERE=root, CADDY=live), patch.object(os, "geteuid", return_value=0), \
-                    patch.object(subprocess, "check_call") as docker:
+                    patch.object(subprocess, "run"), patch.object(subprocess, "check_call") as docker:
                 for n in (len(after) // 2, len(after)):
                     release_ops.save_caddy(root, before, after)
                     live.write_bytes(after[:n] + before[n:])
@@ -188,7 +197,7 @@ class Opening(unittest.TestCase):
             live = Path(folder) / "Caddyfile"
             before = self.BLOCK.format("old").encode()
             live.write_bytes(before)
-            with patch.object(open_choices, "CADDY", live), patch.object(subprocess, "check_call",
+            with patch.object(open_choices, "CADDY", live), patch.object(subprocess, "run",
                     side_effect=lambda *a, **kw: live.write_bytes(before + b"other")) as docker:
                 with self.assertRaises(open_choices.CaddyChanged):
                     open_choices.install_caddy(before, self.BLOCK.format("new").encode())
@@ -235,7 +244,8 @@ class Opening(unittest.TestCase):
                     blocks.append(self.BLOCK.format(directory.name + suffix).encode())
                     (directory / f"Caddyfile{suffix}.block").write_bytes(blocks[-1])
             with patch.multiple(open_choices, HERE=new, CADDY=caddy, UNIT=root / "unit"), \
-                    patch.object(os, "geteuid", return_value=0), patch.object(subprocess, "check_call") as run:
+                    patch.object(os, "geteuid", return_value=0), patch.object(subprocess, "run"), \
+                    patch.object(subprocess, "check_call") as run:
                 for action in ("close", "restore-public"):
                     for block in blocks:
                         caddy.write_bytes(block)
@@ -280,7 +290,8 @@ class Opening(unittest.TestCase):
                 self.assertIn(b"locked", error)
 
             with patch.object(open_choices, "CADDY", caddy), patch.object(
-                    subprocess, "check_call", side_effect=while_python_holds_lock) as docker:
+                    subprocess, "check_call", side_effect=while_python_holds_lock) as docker, patch.object(
+                        subprocess, "run", side_effect=docker):
                 open_choices.install_caddy(plain, enabled)
                 self.assertEqual(docker.call_count, 2)
 
@@ -348,7 +359,7 @@ sys.exit(1)
 
             with patch.multiple(open_choices, HERE=here, BACK=root / "back", UNIT=unit, CADDY=caddy, check=check,
                                 REGISTRY=root / "devices.sqlite3"), patch.object(open_choices.time, "sleep"), \
-                    patch.object(open_choices.subprocess, "check_call") as run, \
+                    patch.object(subprocess, "run"), patch.object(open_choices.subprocess, "check_call") as run, \
                     patch.object(open_choices.os, "geteuid", return_value=0, create=True):
                 open_choices.closing(open_choices.sqlite3.connect(root / "devices.sqlite3")).thing.close()
                 with self.assertRaises(RuntimeError):
@@ -378,7 +389,7 @@ sys.exit(1)
 
             with patch.multiple(open_choices, HERE=root, BACK=root / "back", UNIT=unit, CADDY=caddy,
                                 REGISTRY=root / "db", check=edit), patch.object(subprocess, "check_call") as run, \
-                    patch.object(os, "geteuid", return_value=0):
+                    patch.object(subprocess, "run"), patch.object(os, "geteuid", return_value=0):
                 with self.assertRaisesRegex(RuntimeError, "Caddyfile changed"):
                     open_choices.main("open", "example.invalid")
             self.assertEqual(caddy.read_bytes(), old + b"other site\r\n")
@@ -414,7 +425,7 @@ class Activation(unittest.TestCase):
         self.assertIn("new.independent.example", rows)
 
     def exercise(self, fail=None, *, prior_catalog=True, upgrade=False, fault=None, gate_state="active", matrix=None,
-                 catalog_running=False, accounts=False, address_fault=None, manual_mode=None):
+                 catalog_running=False, accounts=False, address_fault=None, manual_mode=None, glitch=None):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
@@ -562,6 +573,7 @@ class Activation(unittest.TestCase):
                     injected = label
                     raise OSError("fixture failure at " + label)
 
+            queries = []
             queued = []
             elapsed = 0
             def advance(seconds):
@@ -584,7 +596,14 @@ class Activation(unittest.TestCase):
                     calls.append(("catalog", action, name))
                 if action == "show":
                     u = args[2]
+                    if recovering:
+                        queries.append((u, args[4]))
+                        if glitch == len(queries):
+                            advance(kwargs["timeout"])
+                            raise subprocess.TimeoutExpired(args, kwargs["timeout"])
                     if u == "pureline-switch.service":
+                        if recovering and glitch == "wrong-owner":
+                            return "Transient=yes\nMainPID=0\nKillMode=control-group\n"
                         return f"Transient=yes\nMainPID={os.getpid()}\nKillMode=control-group\n"
                     text = loaded.get(u, "")
                     props = dict(ActiveState="active" if u in running else "inactive", MainPID=pids.get(u, 0),
@@ -623,12 +642,14 @@ class Activation(unittest.TestCase):
                     self.assertNotEqual(name, net.name)
                     if fail == "late-proxy" and action == "restart" and name == proxy and not recovering:
                         running.pop(proxy)
-                        queued.extend([""] + ["75"] * 14)
+                        queued.extend([""] + ["75"] * (112 if glitch == "edge" else 14))
                         advance(kwargs["timeout"])
                         raise subprocess.TimeoutExpired(args, kwargs["timeout"])
                     if fail in ("slow", "both-slow") and name == engine and action == "restart":
                         running.pop(engine, None)
-                        advance(115)
+                        advance(min(115, kwargs["timeout"]))
+                        if kwargs["timeout"] < 115:
+                            raise subprocess.TimeoutExpired(args, kwargs["timeout"])
                         if not recovering or fail == "both-slow":
                             raise subprocess.CalledProcessError(1, args)
                     if fail == "late-stop" and action == "stop" and name == join.name and not recovering:
@@ -657,6 +678,8 @@ class Activation(unittest.TestCase):
             def run(args, **kwargs):
                 nonlocal back, recovering
                 code, out = 0, ""
+                if args[0] == "docker":
+                    return control(args, **kwargs)
                 if args[0] == "systemctl":
                     if args[1].startswith("is-"):
                         hit(" ".join(args[1:]))
@@ -700,6 +723,7 @@ class Activation(unittest.TestCase):
                 else:
                     self.assertEqual(args[2], str(release / "open_choices.py"))
                     if args[3] == "restore-public":
+                        self.assertIn(prior_proxy, running[proxy])
                         self.assertGreater(kwargs["timeout"], 2 * 30)
                     if args[3] == "open":
                         self.assertLessEqual(kwargs["timeout"], release_ops.FORWARD)
@@ -848,8 +872,7 @@ class Activation(unittest.TestCase):
                     self.assertEqual(pids[join.name], initial_pids[join.name])
                 if command:
                     self.assertEqual(command, release_ops.switch_command(back / "rollback.py"))
-                    if injected in ("stop " + join.name, "stop " + catalog.name):
-                        self.assertIn(OLD, running[proxy])
+                    self.assertIn(OLD, running[proxy])
                     healthy = {u: pids[u] for u in (proxy, engine, join.name, gate.name) if OLD in running.get(u, "")}
                     rollback(Path(command.split()[-1]))
                     for name in healthy:
@@ -884,16 +907,39 @@ class Activation(unittest.TestCase):
                 self.assertFalse(list(root.rglob(".pureline-smart-*")))
                 self.assertFalse(any(c[0] in ("restart", "stop", "start") for c in calls))
                 return
+            if glitch is not None:
+                if fail:
+                    with self.assertRaises(SystemExit):
+                        exec(script, {})
+                else:
+                    exec(script, {})
+                    running.pop(proxy)
+                    if glitch == "wrong-owner":
+                        with self.assertRaisesRegex(SystemExit, "rollback incomplete"):
+                            rollback()
+                        self.assertEqual(operations["recover"], ["show pureline-switch.service"])
+                        return
+                    rollback()
+                self.assertFalse(active.exists())
+                assert_set(OLD)
+                self.assertEqual(operations["recover"].count("restart " + proxy), 1)
+                if glitch == "edge":
+                    self.assertEqual(elapsed, 182)
+                    self.assertEqual(queued, [])
+                return queries
             if fail in ("late-stop", "late-proxy", "slow", "both-slow"):
                 with self.assertRaises(SystemExit):
                     exec(script, {})
                 if fail == "late-proxy":
                     self.assertEqual(elapsed, 84)
                 if fail in ("slow", "both-slow"):
-                    self.assertEqual(elapsed, 230)
-                    for steps in operations.values():
-                        self.assertEqual(steps.count("restart " + engine), 1)
-                    if fail == "both-slow":
+                    self.assertEqual(operations["activate"].count("restart " + engine), 1)
+                    if fail == "slow":
+                        self.assertEqual(elapsed, 230)
+                        self.assertEqual(operations["recover"].count("restart " + engine), 1)
+                    else:
+                        self.assertEqual(elapsed, release_ops.FORWARD + release_ops.RETURN)
+                        self.assertGreater(operations["recover"].count("restart " + engine), 1)
                         self.assertNotIn(engine, running)
                         self.assertEqual(active.read_text(), str(back))
                         self.assertIn(OLD, running[proxy])
@@ -1022,10 +1068,14 @@ class Activation(unittest.TestCase):
                     receipt = json.loads((back / "activation-receipt.json").read_text())
                     self.assertEqual(receipt["state"], "rollback_incomplete")
                     self.assertIn(str(back / "rollback.py"), receipt["resume"])
+                    if fault in (engine, gate.name):
+                        self.assertEqual(elapsed, release_ops.FORWARD + release_ops.RETURN)
+                        self.assertNotIn("restore-public", operations["recover"])
+                        self.assertGreater(operations["recover"].count("restart " + fault), 1)
                     self.assertEqual(join.name in running, fault not in ("manifest", "join-file"))
                     for unit in (proxy, engine, gate.name, join.name):
                         if unit in running:
-                            expected = NEW if unit == join.name and fault == "stop " + unit else OLD
+                            expected = NEW if unit == join.name and fault in ("stop " + unit, engine, gate.name) else OLD
                             self.assertIn(expected, running[unit])
                     if fault == "relay-exited":
                         del running[engine]
@@ -1177,6 +1227,17 @@ class Activation(unittest.TestCase):
 
         with patch.object(argparse.ArgumentParser, "parse_args", parse_only), self.assertRaises(StopIteration):
             main()
+
+    def test_one_status_timeout_at_each_return_query(self):
+        for fail in (None, "late-proxy"):
+            queries = self.exercise(fail, glitch=0)
+            for index, query in enumerate(queries, 1):
+                with self.subTest(automatic=bool(fail), index=index, query=query):
+                    self.exercise(fail, glitch=index)
+
+    def test_job_outliving_second_180_and_confirmed_wrong_owner(self):
+        self.exercise("late-proxy", glitch="edge")
+        self.exercise(glitch="wrong-owner")
 
     def test_late_jobs_and_slow_starts_share_the_clock(self):
         for failure in ("late-stop", "late-proxy", "slow", "both-slow"):

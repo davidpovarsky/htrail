@@ -4,6 +4,18 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Retry unresolved filter units during a return (NOT live)
+
+- **Was** a single status timeout or a late systemd job could leave the proxy down until a manual retry.
+  Validating even an unchanged Caddyfile needed temporary disk space.
+- **Changed** retry unreadable status and revisit each pending filter unit within the existing return budget.
+  Let the other units proceed between attempts. Pipe the proposed bytes directly to Caddy for validation.
+- **Why** a busy manager can still finish a job, and a full disk need not prevent validation.
+- **Must not break** stop on a confirmed wrong owner. Keep healthy processes running and finish the filter
+  before public work. Preserve the shared file checks and the 30-second validation limit.
+- **Tests** time out each status query in turn on automatic and manual returns, finish a job at second 182,
+  exhaust the reserve on repeated start failures and refuse temporary files during validation.
+
 ## 2026-12-27 — Bring the filter back before enrollment and refresh (NOT live)
 
 - **Was** a pending catalogue job, a stuck join stop, a damaged spare copy or a full disk could leave

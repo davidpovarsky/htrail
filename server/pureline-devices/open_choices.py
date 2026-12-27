@@ -15,7 +15,6 @@ import sqlite3
 import subprocess
 import sys
 import time
-import tempfile
 from contextlib import closing
 from pathlib import Path
 
@@ -113,12 +112,9 @@ def repair_image(back, data):
 
 
 def validate(data):
-    with tempfile.TemporaryFile() as trial:
-        trial.write(data)
-        trial.seek(0)
-        subprocess.check_call(["docker", "exec", "-i", "caddy", "caddy", "validate", "--config", "-",
-                               "--adapter", "caddyfile"], stdin=trial, timeout=30,
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["docker", "exec", "-i", "caddy", "caddy", "validate", "--config", "-",
+                    "--adapter", "caddyfile"], input=data, check=True, timeout=30,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def install_caddy(before, block, back=None):
