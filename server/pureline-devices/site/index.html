@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+<title>Pureline</title>
+<link rel="stylesheet" href="/account.css">
+<script src="/qr.js" defer></script>
+<script src="/account.js" defer></script>
+</head>
+<body>
+<noscript><p class="notice">כדי להשתמש באתר צריך להפעיל JavaScript בדפדפן.</p></noscript>
+
+<main id="signin" class="signin" hidden>
+  <h1>Pureline</h1>
+  <p class="quiet">בני המשפחה והמכשירים שלהם, במקום אחד.</p>
+  <p id="signin-error" class="notice" role="alert" hidden></p>
+  <a class="button" href="/account/signin">כניסה עם חשבון iTorah</a>
+</main>
+
+<main id="family" hidden>
+  <header>
+    <h1>המשפחה שלי</h1>
+    <button id="signout" class="plain">יציאה</button>
+  </header>
+  <p id="family-error" class="notice" role="alert" hidden></p>
+  <p id="empty" class="quiet" hidden>מוסיפים את בני המשפחה, ואז מחברים את המכשירים שלהם.</p>
+  <div id="people"></div>
+  <button id="add-person" class="button soft">הוספת בן או בת משפחה</button>
+</main>
+
+<main id="offline" class="signin" hidden>
+  <h1>Pureline</h1>
+  <p class="quiet">אין כרגע חיבור לשרת.</p>
+  <button id="retry" class="button">לנסות שוב</button>
+</main>
+
+<dialog id="person-dialog" aria-labelledby="person-title">
+  <form>
+    <h2 id="person-title">הוספה למשפחה</h2>
+    <label for="person-name">שם</label>
+    <input id="person-name" maxlength="60" autocomplete="off" required>
+    <p id="person-error" class="notice" role="alert" hidden></p>
+    <div class="actions">
+      <button class="button">הוספה</button>
+      <button type="button" class="button soft" data-close>ביטול</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="device-dialog" aria-labelledby="device-title">
+  <h2 id="device-title"></h2>
+  <div id="device-ready">
+    <p class="quiet">מתקינים את Pureline במכשיר החדש, וסורקים במצלמה שלו:</p>
+    <div id="qr"></div>
+    <p class="quiet">אין מצלמה? מקלידים את הקוד באפליקציה:</p>
+    <p id="code" dir="ltr"></p>
+    <p id="left" class="quiet"></p>
+    <a id="here" class="button soft">לחבר את המכשיר הזה</a>
+  </div>
+  <p id="device-done" class="done" role="status" hidden></p>
+  <p id="device-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="new-code" class="button" hidden>קוד חדש</button>
+    <button type="button" class="button soft" data-close>סגירה</button>
+  </div>
+</dialog>
+
+<dialog id="remove-dialog" aria-labelledby="remove-title">
+  <h2 id="remove-title"></h2>
+  <p>הסינון במכשיר הזה ייפסק. כדי להחזיר אותו צריך לחבר את המכשיר מחדש.</p>
+  <p id="remove-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="remove-yes" class="button danger">הסרה</button>
+    <button type="button" class="button soft" data-close>ביטול</button>
+  </div>
+</dialog>
+</body>
+</html>

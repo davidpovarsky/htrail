@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>חיבור ל-Pureline</title>
+<link rel="stylesheet" href="/account.css">
+<script src="/connect.js" defer></script>
+</head>
+<body>
+<main class="signin">
+  <h1 id="title">של מי המכשיר הזה?</h1>
+  <p id="error" class="notice" role="alert" hidden></p>
+  <div id="choose" class="stack" hidden>
+    <div id="people" class="stack"></div>
+    <form id="new" class="stack">
+      <label for="name">מישהו אחר</label>
+      <input id="name" maxlength="60" autocomplete="off" placeholder="שם" required>
+      <button class="button soft">הוספה וחיבור</button>
+    </form>
+  </div>
+  <div id="ready" class="stack" hidden>
+    <a id="open" class="button">חזרה ל-Pureline</a>
+    <p class="quiet">לא נפתח? מקלידים באפליקציה את הקוד:</p>
+    <p id="code" dir="ltr"></p>
+  </div>
+  <a id="again" class="button" href="/account/signin?for=device" hidden>כניסה מחדש</a>
+</main>
+</body>
+</html>

@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The family's website for the account sign-in (NOT live)
+
+Area: `server/pureline-devices/site/`.
+
+- **Was:** no Pureline website existed. People and codes were made by hand on the server.
+- **Changed:** `/` signs in with an iTorah account, shows the family, adds a person, connects a device with a QR code or a short code, and removes a
+  device. `/connect` is opened by an app and asks whose device it is. `/join` is what a scanned QR code opens.
+- **Why:** owner request: connect with iTorah accounts, end to end.
+- **Must not break:** the code in a QR link stays after the `#`, so it never reaches a server log, and `/join` clears it from the address. A device never
+  stays signed in to the parent's account. No outside scripts, fonts or pictures. A child's device needs no account.
+- **Tests:** walked in Chromium with the real iTorah server code and the real join service, both local with made-up accounts: sign-in, waiting for approval,
+  QR joining, joining through the account, cancelling, two separate families, removal and sign-out. The QR drawing was read back by an independent reader.
+
 ## 2026-12-27: Stage the sign-in service and restrict public join routes (NOT live)
 
 Area: `deploy/pureline-devices-join/`, `server/pureline-smart-compat/stage_candidate.py` and device release tests.
