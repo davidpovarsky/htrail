@@ -132,6 +132,7 @@ class Gateway:
         self.places = asyncio.Semaphore(PARALLEL)
         self.waiters = Counter()
         self.sent = set()
+        self.moments = {}  # pending check -> distinct (video, moment) subscribers
         self.pieces = deque(maxlen=256)
         self.label_key = os.urandom(32)
         self.index = OrderedDict()   # address -> tracks of its movie header
@@ -155,16 +156,30 @@ class Gateway:
     async def stop(self, app):
         await self.session.close()
 
-    async def classify(self, body, timing=None):
+    def record(self, video, moment, action):
+        if self.limit.add(video, moment, action != "allow"):
+            self.counts["whole_video_blocked"] += 1
+
+    def discard_failed(self, task):
+        if task.cancelled() or task.exception() is not None:
+            self.moments.pop(task, None)
+
+    async def classify(self, body, timing=None, moment=None):
         """Share even a pending verdict until its last subscriber goes away."""
         key = hashlib.sha256(body).digest()
         task = self.verdicts.get(key)
         if task is None or task.done() and (task.cancelled() or task.exception()):
             task = asyncio.create_task(self.look(body, timing))
-            task.add_done_callback(lambda t: t.cancelled() or t.exception())
+            task.add_done_callback(self.discard_failed)
             self.remember(self.verdicts, key, task, 4000)
         elif timing:
             timing.reused += 1
+        # Register before awaiting. A cleaner may go away while the shared check is still running.
+        if moment is not None:
+            if task.done():
+                self.record(*moment, task.result())
+            else:
+                self.moments.setdefault(task, set()).add(moment)
         self.waiters[task] += 1
         try:
             return await asyncio.shield(task)
@@ -207,6 +222,9 @@ class Gateway:
                     await asyncio.sleep(.5)
         finally:
             timing.pending.pop(task, None)
+        # Apply the rule before publishing the result, even when all subscribers left.
+        for video, moment in self.moments.pop(task, ()):
+            self.record(video, moment, action)
         self.counts["frame_" + action] += 1
         return action
 
@@ -236,9 +254,8 @@ class Gateway:
                 timing.pictures += 1
             if self.limit.closed(video):
                 return "blur"
-            action = await self.classify(body, timing)
-            if self.limit.add(video, int(pts / GAP), action != "allow"):
-                self.counts["whole_video_blocked"] += 1
+            moment = (video, int(pts / GAP)) if self.limit.current()["enabled"] else None
+            action = await self.classify(body, timing, moment)
             return "blur" if self.limit.closed(video) else action
         # The share is only right if hidden stretches are judged as well.
         classify.timing = timing
@@ -332,7 +349,8 @@ class Gateway:
                 parts = mp4_index.read_sidx(head, found[1], found[2], at + found[2])
                 break
             inner = found[2]
-        self.remember(self.parts, address, parts, 200)
+        if found is not None or inner == len(head):  # retry a truncated box header
+            self.remember(self.parts, address, parts, 200)
 
     def start_of(self, address):
         """The header file of a segment, when a playlist or manifest named it."""
@@ -385,17 +403,6 @@ class Gateway:
         headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN}
         timing = PieceTiming()
         request[TIMING] = timing
-        if not self.limit.current()["enabled"]:
-            return await self._dispatch(request, address, headers, timing)
-        # A disconnected viewer still contributes to the whole-video rule, as on v21.
-        work = asyncio.create_task(self._dispatch(request, address, headers, timing))
-        try:
-            return await asyncio.shield(work)
-        except asyncio.CancelledError:
-            await work
-            raise
-
-    async def _dispatch(self, request, address, headers, timing):
         try:
             if request.method == "POST" and request.content_length is not None and request.content_length <= 4 << 20 \
                     and (URL(address).host or "").endswith(".googlevideo.com" if not ALLOW_PRIVATE else ""):

@@ -72,17 +72,21 @@ def test_gateway_and_relay_limits(monkeypatch, mode):
     attempts, events = Counter(), Counter()
     hold = threading.Event()
     sizes = []
+    lock = threading.Lock()
 
     def remote(items):
-        sizes.append(len(items))
+        # One outage ends before any retry, independent of how the relay pairs pictures.
+        with lock:
+            restarting = mode == "restart" and not attempts
+            sizes.append(len(items))
+            attempts.update(body for body, _, _ in items)
+        if mode == "failed" or restarting:
+            raise ConnectionError
         rows = []
         for body, _, _ in items:
-            attempts[body] += 1
             decision = dict(action="allow", modelEvidenceComplete=mode != "incomplete")
             rows.append(dict(ok=True, backend=relay.BACKEND, model_ms=1,
                              outcome=dict(content_hash=hashlib.sha256(body).hexdigest(), decision=decision)))
-        if mode == "failed" or mode == "restart" and attempts[items[0][0]] == 1:
-            raise ConnectionError
         if mode == "partial":
             rows.pop()
         return dict(backend=relay.BACKEND, rows=rows)
@@ -121,6 +125,8 @@ def test_gateway_and_relay_limits(monkeypatch, mode):
         else:
             assert all(isinstance(x, Exception) for x in results)
         assert len(attempts) == len(tasks) + pages and max(attempts.values()) <= 2
+        if mode == "restart":
+            assert max(attempts.values()) == 2
         assert max(sizes) == 2 and not batch.waiting
         assert not any(reason in ("Full", "TimeoutError", "RemoteDeadlineExceeded") for _, reason in events)
         assert batch.healthy() and relay.watchdog_status(batch, 0) is None
@@ -209,6 +215,50 @@ def test_failed_fragment_probe_is_not_an_index():
             raise gateway.Unsupported("origin without ranges")
 
         gate.part = failed
+        await gate.fragments("file", {}, 0)
+        assert "file" not in gate.parts
+
+    asyncio.run(run())
+
+
+def test_shared_refusal_counts_each_video_and_moment_once():
+    async def run():
+        sent, answer = asyncio.Event(), asyncio.Event()
+        calls = []
+
+        async def judge(body):
+            calls.append(body)
+            sent.set()
+            await answer.wait()
+            return "blur"
+
+        gate = gateway.Gateway(judge, "test")
+        gate.limit.current = lambda: dict(enabled=True, share=.5, at_least=2)
+        jobs = [asyncio.create_task(gate.judge_for(video)(b"same", pts))
+                for video, pts in [("a", 0), ("a", 0), ("a", 1), ("b", 0)]]
+        await sent.wait()
+        for job in jobs:
+            job.cancel()
+        await asyncio.gather(*jobs, return_exceptions=True)
+        answer.set()
+        await asyncio.gather(*gate.verdicts.values())
+        assert gate.limit.closed("a") and not gate.limit.closed("b")
+        assert gate.limit.videos["b"][0] == {0}
+        assert await gate.judge_for("b")(b"same", 1) == "blur"
+        assert gate.limit.closed("b") and calls == [b"same"]
+        assert not gate.moments
+
+    asyncio.run(run())
+
+
+def test_short_fragment_header_stays_retryable():
+    async def run():
+        gate = gateway.Gateway(None, "test")
+
+        async def short(*args, **kwargs):
+            return b"\0\0\0\x20"
+
+        gate.part = short
         await gate.fragments("file", {}, 0)
         assert "file" not in gate.parts
 

@@ -612,3 +612,19 @@ Area: `server/pureline-verdict-cache/downstream/verdict_store.py`.
 - Keep v21 request completion when the optional whole-video rule is enabled. A late denial must
   affect later sections even if the first viewer disconnects. Keep ordinary disconnect cleanup.
 - Regression tests in `test_places.py` cover interrupted and failed index reads and a denial after disconnect.
+
+## 2026-12-27 — Count late app-video answers after request cleanup (NOT live)
+
+- With the optional whole-video rule on, the cleaner could lose a refusal when the client left
+  before headers, a write failed, the origin reset or cleaning stopped. The next piece could
+  then play in full. The gateway now records each sent answer for every distinct video and
+  moment waiting on that picture, even after cleanup. Cached answers still count. The rule
+  stays off by default. Keep last-viewer cancellation of queued work and the bound on sent calls.
+- Added generated MP4, TS and UMP regressions and shared-picture coverage. Relay ordering tests
+  now wait for dispatch and queue state. The restart fixture fails one call regardless of pairing.
+  Relay scheduling and production retries are unchanged.
+- A successful four-byte fragment probe could cache an incomplete header as an empty index.
+  Leave it retryable. A follow-up range must still go through the picture check.
+- Follow-up kept separate: failed checks retain tasks and tracebacks until replacement or eviction.
+  The local probe retained about 3.95 MB after 32 distinct 120 KB failures, below 5 KB after
+  clearing the test cache. Future cleanup must preserve a newer check for the same picture.

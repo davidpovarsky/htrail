@@ -294,3 +294,99 @@ def test_disconnect_releases_queued_pictures(moving, monkeypatch):
         assert len(sent) == gateway.PARALLEL
 
     drive(moving, work, judge)
+
+
+@pytest.mark.parametrize("ending", ["before_headers", "write", "origin_reset", "mp4_cleaner", "ts_cleaner", "ump_cleaner"])
+def test_sent_refusal_closes_the_next_piece(site, monkeypatch, ending):
+    from test_ump import build, take_apart
+    from cleaner import Gate
+
+    ts, mixed = ending == "ts_cleaner", ending == "ump_cleaner"
+    sent, release, finished, preparing = (asyncio.Event() for _ in range(4))
+    original_serve = gateway.Gateway.serve
+    original_stream = gateway.Gateway.stream
+    original_wait = Gate.wait_one
+    gates = []
+
+    async def serve(gate, request):
+        gate.limit.current = lambda: dict(enabled=True, share=.3, at_least=1)
+        gates.append(gate)
+        try:
+            return await original_serve(gate, request)
+        finally:
+            finished.set()
+
+    async def judge(body):
+        if release.is_set():
+            return "allow"
+        sent.set()
+        await release.wait()
+        return "blur"
+
+    async def stream(gate, request, *args):
+        if not release.is_set() and ending == "before_headers":
+            await sent.wait()
+            preparing.set()
+            while request.transport and not request.transport.is_closing():
+                await asyncio.sleep(.01)
+        out = await original_stream(gate, request, *args)
+        if not release.is_set() and ending == "write":
+            async def failed_write(data):
+                await sent.wait()
+                raise ConnectionResetError
+            out.write = failed_write
+        return out
+
+    async def wait_one(gate):
+        if not release.is_set() and ending.endswith("_cleaner"):
+            await sent.wait()
+            raise gateway.Unsupported("interrupted cleaner")
+        await original_wait(gate)
+
+    async def origin(request, path):
+        if mixed and path.suffix == ".ump":
+            segment = site / f"dseg0-0000{path.stem}.m4s"
+            data = build(b"video/mp4", (site / "dinit0.m4s").read_bytes(), [segment.read_bytes()], b"sound")
+            return web.Response(body=data, content_type=gateway.UMP)
+        if ending == "origin_reset" and path.name == "f0.m4s":
+            out = web.StreamResponse()
+            out.content_length = path.stat().st_size + 1
+            await out.prepare(request)
+            await out.write(path.read_bytes())
+            await sent.wait()
+            request.transport.abort()
+            return out
+
+    monkeypatch.setattr(gateway.Gateway, "serve", serve)
+    monkeypatch.setattr(gateway.Gateway, "stream", stream)
+    monkeypatch.setattr(Gate, "wait_one", wait_one)
+
+    async def work(get):
+        async with asyncio.timeout(20):
+            if not mixed:
+                await get("/ts.m3u8" if ts else "/f.m3u8")
+            finished.clear()
+            first = asyncio.create_task(get("/1.ump" if mixed else "/ts0.ts" if ts else "/f0.m4s"))
+            try:
+                await sent.wait()
+                if ending == "before_headers":
+                    await preparing.wait()
+                    first.cancel()
+                await finished.wait()
+                first.cancel()
+                await asyncio.gather(first, return_exceptions=True)
+            finally:
+                release.set()
+            gate = gates[0]
+            await asyncio.gather(*gate.verdicts.values())
+            status, _, data = await get("/4.ump" if mixed else "/ts3.ts" if ts else "/f3.m4s")
+            assert status == 200
+            if mixed:
+                data = take_apart(data)[0]
+            elif not ts:
+                data = (site / "init.mp4").read_bytes() + data
+            red, green, count = look(data)
+            assert count and not red and not green
+            assert any(gate.limit.closed(name) for name in gate.limit.videos)
+
+    drive(site, work, judge, origin)

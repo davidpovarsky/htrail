@@ -661,3 +661,13 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
   the relay. Hold the place through a short retry delay to bound traffic when a restart refuses calls.
 - Use a bounded anonymous response history on the authenticated local health route. A fresh random key
   groups playlist siblings within the gateway process. Stage times may overlap. Never persist the history.
+
+## 2026-12-27 — Record whole-video decisions when the picture check finishes (NOT live)
+
+- With the optional rule enabled, register distinct video and moment pairs on the shared check.
+  Apply its answer before waking callers. Account for a cached answer at lookup. Keep the existing
+  policy thresholds and moment sets. Failed checks produce no decision.
+- Supersedes keeping the request alive for this rule. Shielding the handler cannot prevent a
+  failed response write, interrupted origin or cleaner exception from cancelling the waiter.
+  The sent check already owns a place until completion and can update every interested video
+  without retaining the HTTP handler. Drop unsent work when its last viewer leaves.
