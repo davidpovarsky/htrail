@@ -48,6 +48,8 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   a release through: a disk that fills up during the switch is what makes a return hard.
 - **Regression tests** exit processes at refresh boundaries and partway through compensation, preserve
   an edit that ignores the lock, and race the manual installer against activation and both return paths.
+- **Return** keep neighbor edits beside an intact known block. For ambiguous writes, name the files and limit hand repair to the markers.
+  Once the active pointer moves, a failed directory sync needs only `sync`. The completed return cannot be replayed.
 
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 

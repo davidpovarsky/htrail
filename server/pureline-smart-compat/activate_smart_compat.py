@@ -479,8 +479,10 @@ with release_lock(B) as lock:
     except BaseException as e:
         receipt["error"] = f"{type(e).__name__}: {str(e)[:300]}"
 
-        def record_return(state):
+        def record_return(state, warning=None):
             receipt["state"] = state
+            if warning:
+                receipt["warning"] = warning
             try:
                 save()
             except OSError:

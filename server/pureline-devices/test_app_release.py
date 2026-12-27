@@ -188,6 +188,48 @@ class Opening(unittest.TestCase):
         return tuple(b'a.test { respond "first" }\r\n' + data + b'b.test { respond "second" }\r\n'
                      for data in (live(block).encode(), (SMART.parents[1] / block).read_bytes()))
 
+    def test_whole_pending_block_preserves_later_neighbor_edits(self):
+        old, new = self.caddy_pair()
+        old_block, new_block = map(open_choices.marked, (old, new))
+        for forward in (True, False):
+            for refreshed in (False, True):
+                for cut in ("before", "after", "failed"):
+                    with self.subTest(forward=forward, refreshed=refreshed, cut=cut), tempfile.TemporaryDirectory() as tmp:
+                        root = Path(tmp)
+                        here = root / "new"
+                        here.mkdir()
+                        path = root / "Caddyfile"
+                        (here / "Caddyfile.block").write_bytes(new_block)
+                        (root / "Caddyfile.block").write_bytes(old_block)
+                        (root / "rollback-join.service").write_text(f"ExecStart=/usr/bin/python3 -B {root}/service.py --db db")
+                        (root / "rollback-join.caddy").write_bytes(old_block)
+                        release_ops.save_caddy(root, old, new)
+                        release_ops.finish_caddy(root)
+                        prior = b"other site\r\n" if refreshed else b""
+                        path.write_bytes(prior + (old if forward else new))
+                        inode = path.stat().st_ino
+                        edit = b"# later neighbor edit\r\n"
+                        with patch.multiple(open_choices, CADDY=path, HERE=here), patch.object(os, "geteuid", return_value=0), \
+                                patch.object(open_choices, "validate") as validate, patch.object(subprocess, "check_call") as reload:
+                            error = subprocess.CalledProcessError(1, "reload") if cut == "failed" else KeyboardInterrupt()
+                            with patch.object(open_choices, "finish_caddy", wraps=open_choices.finish_caddy) as finish:
+                                (finish if cut == "after" else reload).side_effect = error
+                                with self.assertRaises(type(error)):
+                                    open_choices.install_caddy(path.read_bytes(), new_block if forward else old_block, root)
+                            self.assertIsNotNone(release_ops.pending_caddy(root))
+                            self.assertEqual(release_ops.caddy_folder(root) != root, refreshed)
+                            self.assertEqual(path.read_bytes(), prior + (new if forward else old))
+                            with path.open("ab") as f:
+                                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                                f.write(edit)
+                            reload.side_effect = None
+                            reload.reset_mock()
+                            open_choices.main("restore-public", "-", root)
+                            self.assertEqual((path.read_bytes(), path.stat().st_ino), (prior + old + edit, inode))
+                            validate.assert_called_with(prior + old + edit)
+                            reload.assert_called_once()
+                            self.assertIsNone(release_ops.pending_caddy(root))
+
     def test_refresh_survives_exit_at_each_publication_step(self):
         old, new = self.caddy_pair()
         neighbor = b"changed.example {}\r\n"
@@ -1082,6 +1124,10 @@ class Activation(unittest.TestCase):
                     try:
                         with contextlib.redirect_stdout(io.StringIO()):
                             open_choices.main(*args[3:])
+                    except open_choices.CaddyChanged as error:
+                        if args[3] != "restore-public":
+                            raise
+                        return subprocess.CompletedProcess(args, 1, "", str(error))
                     except OSError:
                         code = 1
                 return subprocess.CompletedProcess(args, code, out, "")
@@ -1316,6 +1362,35 @@ class Activation(unittest.TestCase):
                     rollback()
                 assert_set(OLD)
                 return
+            if fault == "pointer-sync":
+                sync = release_ops.sync
+                def fail_after_move(path):
+                    if recovering and path == active.parent and active.read_text() == str(prior):
+                        raise OSError(5, "directory sync failed")
+                    sync(path)
+
+                with patch.object(release_ops, "sync", fail_after_move):
+                    if fail:
+                        with self.assertRaises(SystemExit) as error:
+                            exec(script, {})
+                        receipt = json.loads((back / "activation-receipt.json").read_text())
+                        self.assertEqual(receipt["state"], "rolled_back")
+                        self.assertNotIn("resume", receipt)
+                        message = receipt["warning"]
+                    else:
+                        exec(script, {})
+                        with self.assertRaises(SystemExit) as error:
+                            rollback()
+                        message = str(error.exception)
+                self.assertNotEqual(error.exception.code, 0)
+                self.assertIn("return complete", message.lower())
+                self.assertIn("directory", message)
+                self.assertTrue(message.endswith("sync"))
+                self.assertNotIn("resume", (message + output.getvalue()).lower())
+                self.assertEqual(set(json.loads((back / "recovery.json").read_text()).values()), {"ok"})
+                assert_set(OLD)
+                refuse_replay(back / "rollback.py")
+                return
             if fault == "damaged-preflight":
                 save = open_choices.save_caddy
                 def damage(folder, old, new):
@@ -1357,8 +1432,16 @@ class Activation(unittest.TestCase):
                     torn = original[:n] + source[n:]
                     self.assertEqual(caddy.read_bytes(), torn)
                     caddy.write_bytes(torn[:-1] + b"!")
-                    with self.assertRaisesRegex(SystemExit, "Resume with"):
+                    with self.assertRaisesRegex(SystemExit, "Resume with") as error:
                         rollback()
+                    report = output.getvalue() + str(error.exception)
+                    self.assertIn("shared file differs", report)
+                    for file in (caddy, back / "caddy-before", back / "caddy-after"):
+                        self.assertIn(str(file), report)
+                    self.assertIn("between the markers", report)
+                    self.assertIn("keep the rest", report)
+                    self.assertNotIn(host + " {", report)
+                    self.assertTrue(report.endswith(release_ops.switch_command(back / "rollback.py")))
                     self.assertEqual(caddy.read_bytes(), torn[:-1] + b"!")
                     self.assertNotIn("Caddy reload", operations["recover"])
                     caddy.write_bytes(torn)
@@ -1369,6 +1452,10 @@ class Activation(unittest.TestCase):
                     target.write_bytes(damaged)
                     with self.assertRaisesRegex(SystemExit, "Resume with"):
                         rollback()
+                    reason = ("join address changed outside activation" if fault == "foreign-return"
+                              else f"damaged Caddy write backup {target}")
+                    self.assertIn(reason, output.getvalue())
+                    self.assertNotIn("foreign.example", output.getvalue())
                     self.assertEqual(target.read_bytes(), damaged)
                     self.assertNotIn("Caddy reload", operations["recover"])
                     target.write_bytes(intact)
@@ -1701,6 +1788,11 @@ class Activation(unittest.TestCase):
                     with self.subTest(accounts=accounts, phase=phase, kind=kind):
                         self.exercise("timer" if phase == "automatic" else None, accounts=accounts,
                                       race=(kind, phase != "activation"))
+
+    def test_failed_sync_after_pointer_move_only_needs_sync(self):
+        for fail in (None, "timer"):
+            with self.subTest(automatic=bool(fail)):
+                self.exercise(fail, fault="pointer-sync")
 
     def test_changed_block_on_a_full_disk(self):
         for fault in ("copies", "damaged-preflight", "torn-forward", "torn-return", "before-truncate",

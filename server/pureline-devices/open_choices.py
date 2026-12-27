@@ -15,7 +15,7 @@ import sqlite3
 import subprocess
 import sys
 import time
-from contextlib import closing
+from contextlib import closing, suppress
 from pathlib import Path
 
 from check_app_release import check
@@ -70,7 +70,7 @@ def checked_caddy(previous_unit, restore=None, back=None):
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         data = file.read()
     if back:
-        data = repair_image(back, data)
+        data = repair_image(back, data, known)
     if marked(data) not in known:
         raise RuntimeError("join address changed outside activation")
     return data
@@ -90,10 +90,15 @@ class CaddyChanged(RuntimeError):
 
 
 def caddy_images(marker):
-    before, after = [(marker.parent / name).read_bytes() for name in ("caddy-before", "caddy-after")]
-    if [hashlib.sha256(x).hexdigest() for x in (before, after)] != json.loads(marker.read_text()):
-        raise CaddyChanged("damaged Caddy write backup")
-    return before, after
+    paths = marker.parent / "caddy-before", marker.parent / "caddy-after"
+    images = tuple(path.read_bytes() for path in paths)
+    hashes = json.loads(marker.read_text())
+    if not isinstance(hashes, list) or len(hashes) != 2:
+        raise CaddyChanged(f"invalid Caddy write hashes in {marker}")
+    for path, data, digest in zip(paths, images, hashes):
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise CaddyChanged(f"damaged Caddy write backup {path}")
+    return images
 
 
 def written_prefix(marker, images, data):
@@ -117,22 +122,26 @@ def written_prefix(marker, images, data):
     return after, n
 
 
-def repair_image(back, data):
+def repair_image(back, data, known=()):
     marker = pending_caddy(back)
     if not marker:
         return data
     images = caddy_images(marker)
+    # Reload may have stopped after a complete write. Other sites can legitimately have changed since.
+    with suppress(RuntimeError):
+        if marked(data) in known:
+            return data
     target, _ = written_prefix(marker, images, data)
     return data if data in images else target
 
 
-def begin_caddy(back, actual, proposed):
+def begin_caddy(back, actual, proposed, *, whole=False):
     pending = pending_caddy(back)
     marker = pending or caddy_folder(back) / "caddy-hashes.json"
     if not marker.exists() and not (back / "complete.json").exists():
         return save_caddy(back, actual, proposed)
     images = caddy_images(marker)
-    if proposed not in images or (actual not in images and not pending):
+    if proposed not in images or (actual not in images and (whole or not pending)):
         # A manual mode switch or neighboring site edit can require a different pair.
         return save_caddy(back, actual, proposed)
     if actual in images:
@@ -174,14 +183,14 @@ def install_caddy(before, block, back=None):
 
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         actual = f.read()
-        logical = repair_image(back, actual) if back else actual
+        logical = repair_image(back, actual, (marked(before),)) if back else actual
         if logical != before:
             raise CaddyChanged("Caddyfile changed before installation")
         verify(actual)
         validate(proposed)
         if proposed != actual:
             if back:
-                begin_caddy(back, actual, proposed)
+                begin_caddy(back, actual, proposed, whole=actual == before)
             verify(actual)
             expected = actual
             try:
@@ -285,11 +294,17 @@ def main(action, host=None, attempt=None):
         else:
             previous = (back / "rollback-join.service").read_text()
         block = (back / "rollback-join.caddy").read_bytes()
-        before = checked_caddy(previous, block, back)
-        if block != block_for(previous):
-            raise RuntimeError("rollback block does not match the join unit")
-        if action == "restore-public":
-            install_caddy(before, block, back)
+        try:
+            before = checked_caddy(previous, block, back)
+            if block != block_for(previous):
+                raise RuntimeError("rollback block does not match the join unit")
+            if action == "restore-public":
+                install_caddy(before, block, back)
+        except RuntimeError as error:
+            folder = caddy_folder(back)
+            raise CaddyChanged(f"Caddy: {error}. Shared file {CADDY}, saved pair {folder / 'caddy-before'} "
+                               f"and {folder / 'caddy-after'}. If repairing by hand, restore only the block "
+                               "between the markers and keep the rest of the shared file unchanged.") from None
         return
     if action == "close":
         close(saved_unit.read_text(), saved_block)
@@ -320,4 +335,7 @@ def main(action, host=None, attempt=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    try:
+        main(*sys.argv[1:])
+    except CaddyChanged as error:
+        raise SystemExit(str(error)) from None
