@@ -4,7 +4,7 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: Never read a video header by halves (NOT live, prepared as v20)
+## 2026-12-27: Never read a video header by halves (live since 2026-12-27, v20)
 
 Area: `server/pureline-video-apps/gateway.py`.
 
@@ -14,7 +14,7 @@ Area: `server/pureline-video-apps/gateway.py`.
 - **Must not break:** never go back to a single `content.read(n)`. It returns what has arrived, not `n` bytes.
 - **Tests:** `test_header_arriving_in_pieces_still_hides` fails on the old code.
 
-## 2026-12-27: Activation moves the join service too (NOT live, prepared as v20)
+## 2026-12-27: Activation moves the join service too (live since 2026-12-27, v20)
 
 Area: `server/pureline-smart-compat/activate_smart_compat.py`.
 
