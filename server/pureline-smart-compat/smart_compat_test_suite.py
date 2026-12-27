@@ -35,7 +35,7 @@ def run_unit_tests():
     results = {}
 
     refused = unittest.defaultTestLoader.loadTestsFromNames(
-        ["test_tls_catalog.RefusedAddresses", "test_tls_catalog.ChatGPTFiles"])
+        ["test_tls_catalog.RefusedAddresses", "test_tls_catalog.ChatGPTFiles", "test_tls_catalog.LearnedOpenings"])
     review = unittest.TextTestRunner().run(refused)
     results["refused_addresses"] = review.testsRun > 0 and review.wasSuccessful()
 
@@ -203,21 +203,20 @@ def run_unit_tests():
     assert compat.decision(ctx1, "unknown.example.org") == "inspect"
     results["unknown_host_never_promotes"] = True
 
-    # 1st unknown_ca -> pending, still inspect; successful_inspection clears pending
+    # A drop with no TLS evidence still needs repeats until a success clears it.
     c1 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="a1", sni=host)
-    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is False
+    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), tc.DISCONNECT) is False
     assert compat.decision(c1, host) == "inspect"
     compat.successful_inspection(types.SimpleNamespace(conn=c1.client, context=c1))
     assert compat.snapshot()["adaptive_pending_entries"] == 0
     results["success_clears_pending"] = True
 
-    # 2 distinct connection IDs with unknown_ca -> promoted for device 10.0.0.2 only
+    # A single alert opens only this device. Repeats do not extend the day.
     c1 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="p1", sni=host)
     c2 = mk_ctx("93.184.216.34", client_ip="10.0.0.2", cid="p2", sni=host)
+    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is True
     assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is False
-    # Duplicate cid must not count as 2nd failure
-    assert compat.failure(types.SimpleNamespace(conn=c1.client, context=c1, is_dtls=False), "unknown_ca") is False
-    assert compat.failure(types.SimpleNamespace(conn=c2.client, context=c2, is_dtls=False), "certificate_rejected") is True
+    assert compat.failure(types.SimpleNamespace(conn=c2.client, context=c2, is_dtls=False), "certificate_rejected") is False
     assert compat.decision(c1, host) == "adaptive_opaque"
     # Different device IP remains inspect
     c_other = mk_ctx("93.184.216.34", client_ip="10.0.0.99", cid="o1", sni=host)
@@ -436,21 +435,19 @@ def run_staging_integration(mode="staging"):
             # 1) Inspected when client trusts Pureline CA
             ad_host = "cdn.workos.com"
             ad_inspected = curl_probe(proxy, f"https://{ad_host}/", ca=ca)
-            # 2) Simulated pinned client rejecting Pureline CA twice -> promoted -> 3rd succeeds with system CA
+            # 2) One certificate alert permits the next attempt with the system CA.
             ad_fail1 = curl_probe(proxy, f"https://{ad_host}/")
-            ad_fail2 = curl_probe(proxy, f"https://{ad_host}/")
             ad_after = curl_probe(proxy, f"https://{ad_host}/")
             health_after_ad, _ = get_health(proxy)
             report["adaptive_lifecycle"] = {
                 "host": ad_host,
                 "inspected_with_pureline_ca": ad_inspected,
                 "pin_reject_1": ad_fail1,
-                "pin_reject_2": ad_fail2,
                 "after_promotion_system_ca": ad_after,
                 "adaptive_active_count": health_after_ad["coverage"]["tls_adaptive_active"],
             }
             assert ad_inspected["rc"] == 0 and ad_inspected["ssl_verify"] == "0"
-            assert ad_fail1["rc"] == 60 and ad_fail2["rc"] == 60
+            assert ad_fail1["rc"] == 60
             assert ad_after["rc"] == 0 and ad_after["ssl_verify"] == "0" and ad_after["http"] != "000"
             assert health_after_ad["coverage"]["tls_adaptive_active"] >= 1
 

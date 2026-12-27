@@ -4,6 +4,35 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep learned TLS openings across proxy restarts (NOT live)
+
+Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.
+
+- **Was:** restarting the proxy lost every learned opening. A tunnel address alone could identify a
+  different enrollment after a registry restore.
+- **Changed:** save up to 512 authenticated, expiring HMAC entries at `PURELINE_OPENINGS_PATH` with a
+  separate random key. Bind registered clients to their enrollment as well as their address. Load and
+  replace private files off the event loop. Stage the store and set the path in the proxy unit.
+- **Why:** a restart should spare the same device another failed request without writing a readable list.
+- **Must not break:** current policy, destination and app checks, withdrawal, isolation after removal and
+  address reuse. Store no successes or pending refusals. Unsafe or broken files grant nothing.
+- **Tests:** `LearnedOpenings`, `Connections` and the activation suite cover restarts, expiry, privacy,
+  corruption, file limits, slow storage, enrollment reuse, blocks, changed approvals and unit configuration.
+
+## 2026-12-27: Learn an adaptive TLS refusal on the first clear signal (NOT live)
+
+Area: `server/pureline-smart-compat/`.
+
+- **Was:** even a certificate alert needed a second failure. A silent close usually needed three.
+- **Changed:** a clear client certificate alert opens the route for that device for a day. A first silent
+  close after the certificate was sent gives one hour if the device has no recent success. A qualifying
+  repeat after that hour can give a day. Count successes even before background DNS returns.
+- **Why:** most observed app refusals closed the handshake silently and some apps never retried.
+- **Must not break:** a pre-certificate close opens nothing. Keep the stronger rule after success, the
+  existing unlisted reporting thresholds, app blocks, destination checks and certificate validation.
+- **Tests:** real TLS 1.2 and 1.3 client failure hooks, simulated time, family and device isolation,
+  success resets, the protected host catalog and the staged unit checks.
+
 ## 2026-12-27: Keep Apple sign-in working with a different cached address (NOT live)
 
 Area: `server/pureline-smart-compat/`.

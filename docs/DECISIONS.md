@@ -427,3 +427,43 @@ Append-only. Major product and architecture choices, with the alternatives that 
   Private Relay names remain denied. The proxy learns no new binding or adaptive exception from this.
 - Reject hard-coding the two observed addresses because answers rotate. Reject granting the fallback
   to every Apple name or every opaque rule, or treating a match at one endpoint as proof of the other.
+
+## 2026-12-27: Distinguish a silent refusal from an early close (NOT live)
+
+- A downstream `unknown_ca` or `certificate_rejected` opens a bound adaptive route for one device
+  for 24 hours. Most observed failures had no alert. Reject treating every close as a refusal.
+  In pinned mitmproxy 12.2.3 the client layer drains the OpenSSL output BIO into send commands
+  before reporting a disconnect. Require a full, non-resumed TLS 1.2 server flight through ServerDone
+  or TLS 1.3 through the server Finished message, a certificate and an empty output BIO. Selecting
+  a certificate alone proves too little. This establishes handoff to the transport, not delivery.
+  Ignore known early closes. Where evidence is unavailable keep the old repeat threshold.
+- Someone leaving a page at that moment, including a browser abandoning a spare connection, can
+  open a listed host for their device for an hour if it has no success in the last day. This covers
+  the reviewed ChatGPT file family together. A later qualifying refusal after expiry during the
+  first day gives a day, as does an alert during the hour. Success resets the streak. After success
+  exact entries and that family need five distinct silent closes in two minutes. Other suffixes
+  still cannot open silently after success. Unknown hosts retain the separate review thresholds.
+- Reject a day for one silent close. An app and a browser can produce the same evidence. Picture,
+  video and webmail sites stay out of the adaptive list because passing their encrypted traffic
+  through would hide that content from inspection. Keep the explicit protected-host tests.
+
+## 2026-12-27: Persist only active openings, bound to the enrollment (NOT live)
+
+- The registry normally assigns a tunnel address by indexing the network with an increasing device
+  row ID. A restore can reuse both. Include the ID and a separate digest derived from the random
+  enrollment token digest in the in-memory device key. Disconnect old clients when enrollment changes.
+  Reject address-only identity for registered devices. Legacy WireGuard retains its source address.
+- Use HMAC-SHA256 over the policy identity, approval generation, host or family and device key.
+  Authenticate the entire set including expiries and the one-hour marker. Reject plain hashes since
+  the catalog and address range are easy to enumerate. Protect the separate random key as carefully
+  as the cache. Possession of both allows testing candidate identities.
+- `PURELINE_OPENINGS_PATH` selects the file and its sibling with `.key` appended. Both are private
+  0600 files replaced atomically without following links. Limit the cache to 512 openings. Read and
+  write off the event loop, combining bursts and flushing at orderly shutdown. A crash can lose the
+  latest updates. Unset paths use RAM only. A broken file or key starts empty. Loopback release probes
+  start fresh on restart.
+- Check the current rule, app choice and destination before looking up an opening. A changed approval
+  token invalidates old entries even after reapproval. Reject persisting a device history. Successes,
+  pending counts and the memory of an expired hour stay in RAM. A restart drops expired openings, so
+  a new silent close after such a restart can receive another hour. A restart also clears the success
+  window. An active opening keeps only its remaining time.

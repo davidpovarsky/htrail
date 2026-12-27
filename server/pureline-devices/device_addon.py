@@ -87,6 +87,7 @@ class PurelineDevices:
                 or not allowed_target(top.context.server.address)):
             client.error = "refused by device policy"
             return
+        client.pureline_enrollment = self.levels.enrollments[client.peername[0]]
         if level == "high":
             client.pureline_app_choices = self.levels.choices.get(client.peername[0], {})
             client.pureline_block_undecided = self.levels.undecided[client.peername[0]] != "today"

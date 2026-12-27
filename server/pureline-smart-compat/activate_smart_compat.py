@@ -69,6 +69,7 @@ After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
 Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261227-v20-refused/transport.json
+Environment=PURELINE_OPENINGS_PATH=/srv/pureline-poc/cache/20261227-v20-refused/openings.json
 Environment=PURELINE_REFUSED_ADDRESSES_PATH=/srv/pureline-poc/diagnostics/20261227-v20-refused/refused.json
 Environment=PURELINE_DEVICES_DB=/srv/pureline-poc/devices/devices.sqlite3
 # The new entrance needs this one device node; every other one stays closed.

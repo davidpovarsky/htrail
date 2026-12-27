@@ -15,7 +15,7 @@ PREV = B / "releases/20261227-v19-renewal"
 REL = B / "releases" / NAME
 WORK = B / "modal-client/v20-refused-20261227"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
-         "refused_addresses.py", "refusal_store.py",
+         "refused_addresses.py", "refusal_store.py", "opening_store.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py", "pureline_health.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
          "downstream/http_input.py", "downstream/modal_pipe_worker.py"]

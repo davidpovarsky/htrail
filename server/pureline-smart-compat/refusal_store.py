@@ -53,11 +53,11 @@ def replace_json(folder, name, data, mode=0o600):
             pass
 
 
-def read_rows(folder, name, today, host_name, kinds):
+def private_json(folder, name):
     try:
         fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=folder)
     except FileNotFoundError:
-        return {}, False
+        return None
     with os.fdopen(fd, "rb") as src:
         info = os.fstat(fd)
         if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or stat.S_IMODE(info.st_mode) != 0o600
@@ -66,7 +66,16 @@ def read_rows(folder, name, today, host_name, kinds):
         raw = src.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("oversized refusals file")
-    rows = json.loads(raw)
+    value = json.loads(raw)
+    if value is None:
+        raise ValueError("unexpected null")
+    return value
+
+
+def read_rows(folder, name, today, host_name, kinds):
+    rows = private_json(folder, name)
+    if rows is None:
+        return {}, False
     if not isinstance(rows, dict) or len(rows) > MAX_ROWS:
         raise ValueError("invalid refusals file")
     original = len(rows)

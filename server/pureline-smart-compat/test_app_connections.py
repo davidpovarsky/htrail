@@ -10,6 +10,11 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
 
+from OpenSSL import SSL
+from mitmproxy import certs, connection, options
+from mitmproxy.proxy.context import Context
+from mitmproxy.proxy.layers.tls import ClientTLSLayer, TlsFailedClientHook
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "deploy/pureline-wireguard-20261128"))
 sys.path.insert(0, str(ROOT / "server/pureline-devices"))
@@ -38,17 +43,103 @@ class Connections(unittest.TestCase):
         key = base64.b64encode(bytes([number]) * 32).decode()
         return self.db.enroll(self.db.make_code(self.person), key, "Phone", "ios", app_choices=app_choices)
 
-    def connect(self, device):
+    def connect(self, device, port=993):
         client = Mock(id=len(self.server.connections), proxy_mode=device_addon.ProxyMode.parse("tun"),
                       peername=(device["address"], 123), transport_protocol="tcp", error=None)
         top = Mock(spec=device_addon.TransparentProxy)
-        top.context = SimpleNamespace(client=client, server=SimpleNamespace(address=("8.8.8.8", 993)), layers=[])
+        top.context = SimpleNamespace(client=client, server=SimpleNamespace(address=("8.8.8.8", port)), layers=[])
         task = Mock()
         handler = SimpleNamespace(client=client, layer=top, transports={client: SimpleNamespace(handler=task)})
         self.server.connections[client.id] = handler
         self.devices.client_connected(client)
         self.network.client_connected(client)
         return handler, task
+
+    def test_only_drained_certificate_flight_counts_as_one_silent_refusal(self):
+        key, leaf = certs.create_ca("Test", "Local", 2048)
+        for version, host in ((SSL.TLS1_2_VERSION, "i.instagram.com"), (SSL.TLS1_3_VERSION, "claude.ai")):
+            server = SSL.Context(SSL.TLS_SERVER_METHOD)
+            server.use_certificate(leaf)
+            server.use_privatekey(key)
+            tls = SSL.Connection(server, None)
+            tls.set_accept_state()
+            client = SSL.Context(SSL.TLS_CLIENT_METHOD)
+            client.set_max_proto_version(version)
+            peer = SSL.Connection(client, None)
+            peer.set_connect_state()
+            conn = connection.Client(peername=("10.0.0.2", 5), sockname=("127.0.0.1", 443))
+            context = Context(conn, options.Options())
+            context.server.address = ("8.8.8.8", 443)
+            device_addon.TransparentProxy(context)
+            layer = ClientTLSLayer(context)
+            layer.tls = tls
+            conn.sni = host
+
+            def failure_hook():
+                return next(cmd.data for cmd in layer.on_handshake_error("connection closed")
+                            if isinstance(cmd, TlsFailedClientHook))
+
+            data = failure_hook()
+            compat = self.network.tls_compat
+            compat.observe(host, ["8.8.8.8"])
+            self.network.tls_failed_client(data)
+            self.assertFalse(compat.pending)
+            self.assertEqual(compat.decision(context, host), "inspect")
+            with self.assertRaises(SSL.WantReadError):
+                peer.do_handshake()
+            tls.bio_write(peer.bio_read(65535))
+            with self.assertRaises(SSL.WantReadError):
+                tls.do_handshake()
+            self.assertFalse(network_policy.certificate_sent(data))
+            flight = list(layer.tls_interact())
+            self.assertTrue(flight[0].data)
+            data = failure_hook()
+            self.assertTrue(network_policy.certificate_sent(data))
+            self.network.tls_failed_client(data)
+            self.assertEqual(compat.decision(context, host), "adaptive_opaque")
+
+    def test_reused_registry_address_and_row_do_not_inherit_openings(self):
+        host = "i.instagram.com"
+        first = self.join(1)
+
+        def connect(device):
+            handler, task = self.connect(device, 443)
+            ctx = handler.layer.context
+            ctx.client.sni, ctx.client.tls_established = host, False
+            return ctx, task
+
+        with tempfile.TemporaryDirectory() as folder, patch.dict(
+                os.environ, PURELINE_OPENINGS_PATH=str(Path(folder) / "openings")):
+            def start():
+                tls = network_policy.PurelineNetworkPolicy().tls_compat
+                tls.approved_path = None
+                tls.resolve = lambda h: {"8.8.8.8"}
+                tls.start()
+                self.addCleanup(tls.stop)
+                tls.observe(host, ["8.8.8.8"])
+                return tls
+
+            original, task = connect(first)
+            self.addCleanup(self.devices.levels.db.close)
+            tls = start()
+            self.assertTrue(tls.failure(SimpleNamespace(context=original, conn=original.client), "unknown_ca"))
+            tls.stop()
+            tls = start()
+            self.assertEqual(tls.decision(connect(first)[0], host), "adaptive_opaque")
+            self.db.remove_device(first["device"])
+            # Model a database restore that reuses an AUTOINCREMENT value.
+            with self.db.write() as db:
+                db.execute("DELETE FROM sqlite_sequence WHERE name='devices'")
+            second = self.join(2)
+            self.assertEqual(first["address"], second["address"])
+            replacement, _ = connect(second)
+            task.cancel.assert_called_once()
+            self.assertNotEqual(original.client.pureline_enrollment, replacement.client.pureline_enrollment)
+            self.assertEqual(tls.decision(replacement, host), "inspect")
+            tls.stop()
+            tls = start()
+            self.assertEqual(tls.decision(replacement, host), "inspect")
+            tls.stop()
 
     def test_release_capability_requires_the_reader_and_a_complete_snapshot(self):
         self.addCleanup(self.devices.levels.db.close)

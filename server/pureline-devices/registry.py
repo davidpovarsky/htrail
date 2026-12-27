@@ -254,12 +254,18 @@ class Registry:
         return self.read("SELECT public_key,address FROM devices ORDER BY id")
 
 
+def enrollment_id(device, token_digest):
+    # A restored registry can reuse both a row number and its tunnel address.
+    return f"{device}-" + hashlib.sha256(b"opening-id" + token_digest).hexdigest()
+
+
 class Levels:
     """The proxy's read-only view: tunnel address -> level, reloaded only after a change."""
 
     def __init__(self, path):
         self.path, self.db, self.version, self.known = str(path), None, None, {}
         self.identity = None
+        self.enrollments = {}
         self.choices = {}
         self.undecided = {}
         self.has_choices = False
@@ -293,7 +299,7 @@ class Levels:
         version = self.db.execute("PRAGMA data_version").fetchone()[0]
         if version == self.version:
             return set()
-        choices, cache, fresh, undecided = {}, {}, {}, {}
+        choices, cache, fresh, undecided, enrollments = {}, {}, {}, {}, {}
         # Publish one complete snapshot. After upgrade a missing table is a read failure.
         with self.db:
             self.db.execute("BEGIN")
@@ -302,9 +308,10 @@ class Levels:
                 "SELECT 1 FROM sqlite_master WHERE name IN ('device_app_choices','person_app_choices')"
             ).fetchone():
                 check_schema(self.db)
-                rows = self.db.execute("SELECT d.address,p.level,d.undecided,d.id,d.choice_version,p.id,p.choice_version"
+                rows = self.db.execute("SELECT d.address,p.level,d.undecided,d.id,d.choice_version,p.id,p.choice_version,d.token"
                                        " FROM devices d JOIN people p ON p.id=d.person")
-                for address, level, start, device, dv, person, pv in rows:
+                for address, level, start, device, dv, person, pv, token in rows:
+                    enrollments[address] = enrollment_id(device, token)
                     fresh[address], undecided[address] = level, start
                     own = self.owner_choices(cache, "device", device, dv)
                     managed = self.owner_choices(cache, "person", person, pv)
@@ -312,14 +319,19 @@ class Levels:
                         choices[address] = own | managed if managed else own
                 has_choices = True
             else:
-                fresh = dict(self.db.execute("SELECT d.address,p.level FROM devices d JOIN people p ON p.id=d.person"))
+                rows = self.db.execute("SELECT d.address,p.level,d.id,d.token FROM devices d JOIN people p ON p.id=d.person")
+                for address, level, device, token in rows:
+                    fresh[address] = level
+                    enrollments[address] = enrollment_id(device, token)
                 undecided = dict.fromkeys(fresh, "today")
                 has_choices = False
         if self.file_identity() != identity:
             raise sqlite3.OperationalError("registry replaced during refresh")
         changed = {a for a, level in self.known.items()
-                   if fresh.get(a) != level or choices.get(a) != self.choices.get(a)
+                   if enrollments.get(a) != self.enrollments.get(a) or fresh.get(a) != level
+                   or choices.get(a) != self.choices.get(a)
                    or undecided.get(a) != self.undecided.get(a)}
+        self.enrollments = enrollments
         self.choices, self.undecided, self.cache = choices, undecided, cache
         self.has_choices = has_choices
         self.known, self.version = fresh, version

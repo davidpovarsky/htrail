@@ -224,6 +224,7 @@ class Activation(unittest.TestCase):
             else:
                 exec(script, {})
                 self.assertEqual(join.read_text(), before.replace(previous, NEW))
+                self.assertIn(f"PURELINE_OPENINGS_PATH={root}/cache/{NEW}/openings.json", main.read_text())
                 self.assertIn(f"PURELINE_REFUSED_ADDRESSES_PATH={root}/diagnostics/{NEW}/refused.json", main.read_text())
                 self.assertEqual(caddy.read_text(), "other\n" + block)
                 self.assertIn(("probe", "local", True), calls)

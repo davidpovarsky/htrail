@@ -22,6 +22,7 @@ import sys
 import threading
 import time
 
+from opening_store import OpeningStore, policy_id
 from refusal_store import Refusals
 
 HOST_RE = re.compile(
@@ -47,8 +48,7 @@ GEMINI_BACKENDS = frozenset(
     f"{label}.{parent}" for label in ("robinfrontend-pa", "proactivebackend-pa")
     for parent in ("googleapis.com", "clients6.google.com")
 )
-# A silent disconnect is weaker evidence than a TLS alert (browsers also drop
-# spare connections), so it needs more repeats.
+# Reporting unlisted names remains independent of adaptive routing.
 DISCONNECT = "client_disconnected"
 FAILURES_REQUIRED = {"unknown_ca": 2, "certificate_rejected": 2, DISCONNECT: 3}
 # A browser that opened the same address earlier used to block an app's silent refusals for a
@@ -68,6 +68,7 @@ MAX_RESOLVE_QUEUE = 64
 FAIL_WINDOW = 120
 # A day, so a pinned app does not have to fail again after every short pause.
 CACHE_TTL = 86400
+SINGLE_DROP_TTL = 3600
 SUCCESS_TTL = 86400
 DNS_TTL = 180
 # iOS may keep using an address well after its DNS answer.
@@ -478,7 +479,13 @@ class TLSCompatibility:
         self.addresses = {}
         self.pending = OrderedDict()
         self.cache = OrderedDict()
+        self.short = OrderedDict()
+        path = os.environ.get("PURELINE_OPENINGS_PATH")
+        self.store = OpeningStore(path, MAX_CACHE, CACHE_TTL) if path else None
+        self.policy_id = policy_id(self.base_policy)
+        self.writer = None
         self.succeeded = OrderedDict()
+        self.evicted_success = {}
         # Why refusals did not open an address: fixed reasons and a company, never a host name.
         self.refusals = Counter()
         self.last_refusal = None
@@ -621,10 +628,12 @@ class TLSCompatibility:
                 return
             # An approval token changes even if withdraw and reapprove occur between polls.
             removed = {h for h, token in self.approved.items() if approved.get(h) != token}
-            for entries in (self.cache, self.pending, self.succeeded):
+            for entries in (self.cache, self.short, self.pending, self.succeeded):
                 for key in list(entries):
                     if key[0] in removed:
                         del entries[key]
+            if removed and self.store:
+                self.store.dirty.set()
             for host in removed:
                 self.addresses.pop(host, None)
                 self.observed.pop(host, None)
@@ -647,7 +656,35 @@ class TLSCompatibility:
                 pass  # Diagnostics must not interrupt routing or print a host.
             self.stop_event.wait(1)
 
+    def opening_loop(self):
+        while True:
+            # Coalesce bursts without delaying the final flush on orderly shutdown.
+            if self.store.dirty.wait(60):
+                self.stop_event.wait(0.25)
+            ending = self.stop_event.is_set()
+            with self.lock:
+                self.prune()
+                if self.store.dirty.is_set():
+                    self.store.dirty.clear()
+                    snapshot = (self.clock(), self.policy_id, self.approved, list(self.store.restored.items()),
+                                [(k, expiry, k in self.short) for k, expiry in self.cache.items()])
+                else:
+                    snapshot = None
+            if snapshot:
+                try:
+                    self.store.save(snapshot)
+                except Exception:
+                    if not ending:
+                        self.stop_event.wait(5)
+                        self.store.dirty.set()
+            if ending:
+                return
+
     def start(self):
+        if self.store:
+            self.store.load(self.clock(), self.policy_id)
+            self.writer = threading.Thread(target=self.opening_loop, daemon=True, name="pureline-openings")
+            self.writer.start()
         self.refresh()
 
         def loop():
@@ -673,6 +710,23 @@ class TLSCompatibility:
     def stop(self):
         self.stop_event.set()
         self.wakeup.set()
+        if self.writer:
+            self.store.dirty.set()
+            self.writer.join(timeout=3)
+
+    def reset_learning(self):
+        self.approved = {}
+        self.pending.clear()
+        self.cache.clear()
+        self.short.clear()
+        self.policy_id = policy_id(self.base_policy)
+        if self.store:
+            self.store.restored.clear()
+            self.store.dirty.set()
+        self.succeeded.clear()
+        self.evicted_success.clear()
+        self.observed.clear()
+        self.addresses = {h: v for h, v in self.addresses.items() if h in self.policy.dns_hosts}
 
     def install(self, policy):
         if not isinstance(policy, Policy):
@@ -682,12 +736,7 @@ class TLSCompatibility:
                 return False
             self.previous_policy = self.base_policy
             self.policy = self.base_policy = policy
-            self.approved = {}
-            self.pending.clear()
-            self.cache.clear()
-            self.succeeded.clear()
-            self.observed.clear()
-            self.addresses = {h: v for h, v in self.addresses.items() if h in policy.dns_hosts}
+            self.reset_learning()
         self.refresh_due = True
         self.wakeup.set()
         return True
@@ -704,12 +753,7 @@ class TLSCompatibility:
                 return False
             self.policy = self.base_policy = self.previous_policy
             self.previous_policy = None
-            self.approved = {}
-            self.pending.clear()
-            self.cache.clear()
-            self.succeeded.clear()
-            self.observed.clear()
-            self.addresses = {h: v for h, v in self.addresses.items() if h in self.policy.dns_hosts}
+            self.reset_learning()
         self.refresh_due = True
         self.wakeup.set()
         return True
@@ -735,6 +779,11 @@ class TLSCompatibility:
         for k, v in list(self.cache.items()):
             if v <= now:
                 self.cache.pop(k, None)
+                if self.store:
+                    self.store.dirty.set()
+        for k, expiry in list(self.short.items()):
+            if expiry + CACHE_TTL - SINGLE_DROP_TTL <= now:
+                del self.short[k]
         for k, v in list(self.succeeded.items()):
             if v <= now:
                 self.succeeded.pop(k, None)
@@ -744,12 +793,18 @@ class TLSCompatibility:
         try:
             if context.client.transport_protocol != "tcp" or context.server.address[1] != 443:
                 return None
-            return scope, str(ipaddress.ip_address(context.client.peername[0]))
+            source = str(ipaddress.ip_address(context.client.peername[0]))
+            enrollment = getattr(context.client, "pureline_enrollment", None)
+            if enrollment is None:
+                if hasattr(context.client, "pureline_tun_mode"):
+                    return None
+                return scope, source
+            return scope, (source, enrollment)
         except (ValueError, TypeError, AttributeError, IndexError):
             return None
 
     def target_key(self, context, host):
-        """Validate destination and return an ephemeral per-client key."""
+        """Validate the destination before constructing the device lookup key."""
         try:
             server = context.server
             mode, entry = self.policy.match(host)
@@ -846,7 +901,7 @@ class TLSCompatibility:
             if choice == "open":
                 return "adaptive_opaque"
             self.prune()
-            if key in self.cache:
+            if self.learned(key):
                 self.cache.move_to_end(key)
                 return "adaptive_opaque"
             return "inspect"
@@ -866,7 +921,44 @@ class TLSCompatibility:
         if key is not None:
             self.recorder.event(key, str(getattr(client, "id", "") or ""), category, self.clock())
 
-    def failure(self, data, category):
+    def learned(self, key):
+        if key not in self.cache and self.store:
+            saved = self.store.take(key, self.policy_id, self.approved)
+            if saved:
+                expiry, short = saved
+                if short and expiry + CACHE_TTL - SINGLE_DROP_TTL > self.clock():
+                    self.mark_short(key, expiry)
+                if expiry > self.clock():
+                    self.cache[key] = expiry
+                else:
+                    self.store.dirty.set()
+        return key in self.cache
+
+    def mark_short(self, key, expiry):
+        # Keep the first opening's history in RAM for a day, never a list of failed attempts.
+        self.short[key] = expiry
+        self.short.move_to_end(key)
+        while len(self.short) > MAX_CACHE:
+            self.short.popitem(last=False)
+
+    def promote(self, key, short=False):
+        self.pending.pop(key, None)
+        expiry = self.clock() + (SINGLE_DROP_TTL if short else CACHE_TTL)
+        if short:
+            self.mark_short(key, expiry)
+        else:
+            self.short.pop(key, None)
+        self.cache[key] = expiry
+        self.cache.move_to_end(key)
+        if self.store:
+            while self.store.restored and len(self.store.restored) + len(self.cache) > MAX_CACHE:
+                self.store.restored.popitem(last=False)
+            self.store.dirty.set()
+        while len(self.cache) > MAX_CACHE:
+            self.cache.popitem(last=False)
+        return True
+
+    def failure(self, data, category, *, certificate_sent=None):
         self.last_refusal = None
         # Only downstream certificate rejections, never timeouts or upstream errors.
         if category not in FAILURES_REQUIRED:
@@ -887,35 +979,28 @@ class TLSCompatibility:
             if key is None:
                 return self.refused("refusal_address_unknown")
             self.prune()
-            if key in self.cache:
+            opened = self.learned(key)
+            if category != DISCONNECT:
+                return self.promote(key) if not opened or key in self.short else False
+            if opened or certificate_sent is False:
                 return False
-            family = key[0].startswith("*.")
-            required = FAILURES_REQUIRED[category]
-            if category == DISCONNECT and key in self.succeeded:
-                if not family and not self.policy.names_exactly(host):
+            required = FAILURES_REQUIRED[DISCONNECT]
+            if key in self.succeeded or self.evicted_success.get(hash(key) % MAX_CACHE, 0) > self.clock():
+                if not key[0].startswith("*.") and not self.policy.names_exactly(host):
                     return self.refused("refusal_after_success")
                 required = DISCONNECTS_AFTER_SUCCESS
-            now = self.clock()
-            cid = str(getattr(conn, "id", ""))
+            elif certificate_sent is True:
+                prior = self.short.get(key)
+                return self.promote(key, short=prior is None or prior > self.clock())
+
+            # Unknown TLS evidence retains the existing repeat threshold.
+            cid = str(getattr(conn, "id", "") or "")
             if not cid:
                 return False
-            expires, ids = self.pending.get(key, (now + FAIL_WINDOW, {}))
-            if cid in ids:
-                return False
-            # A sibling's spare connection cannot substitute for a certificate alert.
-            silent = category == DISCONNECT
-            ids[cid] = silent
-            enough = len(ids) >= required
-            if family and enough:
-                drops = list(ids.values())
-                enough = all(drops[-required:]) if silent else drops.count(False) >= required
-            if enough:
-                self.pending.pop(key, None)
-                self.cache[key] = now + CACHE_TTL
-                self.cache.move_to_end(key)
-                while len(self.cache) > MAX_CACHE:
-                    self.cache.popitem(last=False)
-                return True
+            expires, ids = self.pending.get(key, (self.clock() + FAIL_WINDOW, set()))
+            ids.add(cid)
+            if len(ids) >= required:
+                return self.promote(key)
             self.pending[key] = (expires, ids)
             self.pending.move_to_end(key)
             while len(self.pending) > MAX_CACHE:
@@ -931,20 +1016,18 @@ class TLSCompatibility:
                 if conn is context.client and not getattr(data, "is_dtls", False):
                     self.unlisted_event(context, host, None)
                 return
-            scope = self.policy.learning_scope(host, entry) if mode == "adaptive" else host
-            if scope != host:
-                # A successful inspection before DNS arrives can only make learning stricter.
-                if conn is not context.client or getattr(data, "is_dtls", False):
-                    return
-                key = self.device_key(context, scope)
-            else:
-                key = self.target_key(context, host)
+            if mode != "adaptive" or conn is not context.client or getattr(data, "is_dtls", False):
+                return
+            # A success before DNS arrives can only make learning stricter.
+            key = self.device_key(context, self.policy.learning_scope(host, entry))
             if key is not None:
                 self.pending.pop(key, None)
                 self.succeeded.pop(key, None)
                 self.succeeded[key] = self.clock() + SUCCESS_TTL
                 while len(self.succeeded) > MAX_CACHE:
-                    self.succeeded.popitem(last=False)
+                    # Overflow may require extra evidence, never forget a browser success early.
+                    old, expiry = self.succeeded.popitem(last=False)
+                    self.evicted_success[hash(old) % MAX_CACHE] = expiry
 
 
 if __name__ == "__main__":
