@@ -694,3 +694,27 @@ A device token used to be enough to leave. The parent now removes a connected su
 from the account. Adults can use `free`. Reject a blanket ban because installed apps use DELETE
 to undo an unfinished join. Remember the first observed handshake across restarts. Keep existing
 people `free` until marked and test migration and rollback with v21 at registry version 1.
+
+## 2026-12-27: Family management inside Pureline (NOT live)
+
+The owner approved managing the family inside the app. This replaces “Reject parent bearer
+sessions in apps” in the earlier parent sign-in decision. A separate private-browser sign-in
+gives the parent a fixed 30-day or ten-minute app session. The connection-only flow still
+hands out one code. Waiting requests and approvals stay on the owner's website.
+
+The earlier rejection kept a parent's access off a child's device, where a stored session could
+turn filtering off. Its other parts stand: connecting a device still gives only one code, and the
+app must confirm joining. What covers the risk now:
+
+- On a child's device the app keeps nothing. The session lives in memory, for ten minutes at most,
+  opens only that device's page, and ends when the app is left.
+- On a parent's own device the 30-day session is in the keychain and opens only with Face ID or
+  Touch ID, never with the device passcode. A new face or finger makes it unreadable.
+- A session reaches only its own family. It cannot see or answer requests to manage, and closing,
+  disabling or signing out everywhere ends it on the server.
+
+Return to a same-origin page so form-action checks do not block the provider callback.
+Only a one-use ticket goes into the app link. Bind it to the initiating app's verifier because
+another app may receive the link. Reject putting a bearer token in a URL or reusing a browser
+cookie as a bearer. Separate digest prefixes preserve this boundary on rollback. Use the same
+session deletion and registry transactions so sign-out, account closure and filtering still apply.
