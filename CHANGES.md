@@ -4,7 +4,7 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: The first pictures in Google Images were visible until the filtered ones arrived (NOT live)
+## 2026-12-27: The first pictures in Google Images were visible until the filtered ones arrived (live since 2026-12-27, v17)
 
 Area: `server/pureline-video/image_guard.js`, `video_addon.py`.
 
@@ -18,7 +18,7 @@ Area: `server/pureline-video/image_guard.js`, `video_addon.py`.
   - A file that fails to load removes the mark, so nothing stays grey for ever.
 - **Tests:** `handover` and `handover-missing` in `server/pureline-video/e2e_images.py`. Both look at the pixels.
 
-## 2026-12-27: Apps that refuse our certificate were not recognised: TestFlight and Gemini (NOT live)
+## 2026-12-27: Apps that refuse our certificate were not recognised: TestFlight and Gemini (live since 2026-12-27, v17)
 
 Area: `server/pureline-smart-compat/tls_compatibility.py`, `tls-compatibility.json`, `network_policy.py`.
 
@@ -36,7 +36,7 @@ Area: `server/pureline-smart-compat/tls_compatibility.py`, `tls-compatibility.js
 - **Tests:** `test_testflight_and_the_app_store_can_install`, `test_an_app_is_recognised_although_the_browser_opened_the_same_address`,
   `test_a_working_browser_that_drops_spare_connections_opens_nothing`, `test_refusals_are_counted_without_host_names`.
 
-## 2026-12-26: Devices divided between several proxy processes (NOT live)
+## 2026-12-26: Devices divided between several proxy processes (live since 2026-12-27, v17)
 
 Area: `server/pureline-devices/tunnel.py`, `server/pureline-relay-recovery/modal_relay.py`,
 `server/pureline-smart-compat/downstream/pureline_addon_v2.py`.
@@ -53,7 +53,7 @@ Area: `server/pureline-devices/tunnel.py`, `server/pureline-relay-recovery/modal
 - **Tests:** `PartsTest` in `server/pureline-devices/test_devices.py`; the whole path with `RIG_CHECK=1` in
   `server/pureline-load/rig.py`.
 
-## 2026-12-26: Two proxies starting together kept different keys (NOT live)
+## 2026-12-26: Two proxies starting together kept different keys (live since 2026-12-27, v17)
 
 Area: `server/pureline-verdict-cache/downstream/verdict_store.py`.
 
