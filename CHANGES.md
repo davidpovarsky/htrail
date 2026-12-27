@@ -4,11 +4,11 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27 — Release pair v23-video to v24-movies
+## 2026-12-27 — Release pair v23-video to v24-muse
 
 - **Was** v23-video, live since 19:42 UTC from `104912a`, so the app video entries below that say "NOT live" are live.
   **Changed** the release pair and the switch tests now start from v23. Nothing else in the release tools differs.
-- **Why** a small app video fix must go out alone, with a return to v23.
+- **Why** the Muse fix must go out alone, with a return to v23.
 - **Must not break** keep the account options, `--signups invited`, both databases, the engine and the address lists.
   The family accounts release comes after this one and must be put on top of it.
 

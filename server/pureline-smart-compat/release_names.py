@@ -1,7 +1,7 @@
 """Edit this pair for the next release. Recovery keeps the pair saved at activation."""
 import re
 
-NAME = "20261227-v24-movies"
+NAME = "20261227-v24-muse"
 PREVIOUS = "20261227-v23-video"
 
 
