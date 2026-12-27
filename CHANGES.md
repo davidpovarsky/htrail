@@ -21,6 +21,27 @@ Area: `linuxapp/`, `windowsapp/`, `androidapp/`, `macapp/`, `iosapp/WireGuardInt
   iOS does not tell which certificates are trusted, so `probeCertificate` opens a real secure page through the filter; a missing answer says nothing.
   The VPN profile must go when leaving: when it stayed, the Mac showed a dead connection and had no place for a new code.
 - **Tests:** `test_app.py` (Linux), `PurelineTests.cs` (Windows), `DeviceTest.kt` and `UnfilteredAppsTest.kt` (Android), `PurelineMacTests.swift` (Mac), against the real service; `PurelineUnfilteredAppsUITests` (iPad, sample data).
+## 2026-12-27: The last old pages on the iPad are gone
+
+Area: `iosapp/WireGuardIntegration/App/PurelineConnectionView.swift`, `PurelineHelpView.swift` (new),
+`iosapp/Sources/PurelineRootConnectionView.swift`, `iosapp/WireGuardValidation/ValidationApp.swift`,
+`.github/workflows/build-ios-testflight.yml`.
+
+- **Was:** "Connection settings" was still the old home screen, with a second connect button, IPv4 and IPv6 rows and links to
+  developer tools. "Something not working?" was a page of figures. In on-device mode, "On-device filter settings" opened the
+  inherited dark developer workspace, also in released builds.
+- **Changed:** the settings hold only where pictures are checked, the connection file and the certificate (or the on-device
+  setup), and are locked while filtering is on. The help page says what to try and what is not filtered; figures for support
+  are one level deeper, under "Technical details". Settings that turned on-device filtering off can be put back to the
+  default from the message itself. The inherited workspace opens only in development builds with `-htInitialTab`, and the
+  filtering test browser is compiled only into development builds.
+- **Why:** the owner asked why old screens still appear in a product that moved to a clean, new interface.
+- **Release:** the TestFlight workflow uses the `xcode-27` machine, and stops an upload without the iOS 27 SDK or without
+  ScreenCaptureKit in the app. Build 1301 lost the screen check that way.
+- **Must not break:** one on/off button in the app, on the device page. Importing a connection file, the certificate steps,
+  choosing where pictures are checked, and the screen check stay reachable. Neither the mode nor the file can change while
+  filtering is on. Delayed figures are marked as such.
+- **Tests:** `iosapp/WireGuardUITests/PurelineConnectionUITests.swift`.
 
 ## 2026-12-27: Shorter and clearer texts in all apps
 

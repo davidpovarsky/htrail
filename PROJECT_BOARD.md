@@ -12,7 +12,7 @@ Branch `feature/pureline-gotatun-20261226` runs the iPad and Mac tunnel on GotaT
 - [ ] A Mac that builds the apps needs rustup now, and no longer needs Go.
 - GitHub had no free Apple silicon Macs that evening. `macos-26-intel` started at once and builds the arm64 apps too, but cannot run their tests.
 - [x] TestFlight build 1301 (504a7a20, 26 December 2026) carries the new engine.
-- [ ] Build 1301 has no screen check: it was built with Xcode 26.6, and without the iOS 27 SDK `canImport(ScreenCaptureKit)` is false, so the feature drops out without an error. `macos-latest` has the same Xcode. Build the next one with Xcode 27, and let the TestFlight workflow stop when that SDK is missing.
+- [ ] Build 1301 has no screen check: it was built with Xcode 26.6, and without the iOS 27 SDK `canImport(ScreenCaptureKit)` is false, so the feature drops out without an error. `macos-latest` has the same Xcode. The TestFlight workflow now builds with Xcode 27 and stops an upload without that SDK.
 - [ ] The Intel fallback in the TestFlight workflow takes its model weights from an artifact that expires on 10 January 2027.
 
 ## Screen check prototype — 24 December 2026
