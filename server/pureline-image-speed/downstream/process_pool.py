@@ -172,12 +172,16 @@ class BoundedProcessPool:
         key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
         cached = self.cache.pop(key, None)
         if cached is not None:
-            expires, size, value = cached
-            if expires > time.monotonic():
-                self.cache[key] = cached
-                self.metrics["parent_cache_hits"] += 1
+            expires, size, value, integrity = cached
+            # Valid JSON can still be a damaged verdict or belong to another cache key.
+            result = None
+            if (expires > time.monotonic() and len(value) == size
+                    and integrity == (key, expires, hashlib.sha256(value).digest())):
                 result = json.loads(value)
+            if result is not None and expires > time.monotonic():
+                self.cache[key] = cached
                 check_deadline()
+                self.metrics["parent_cache_hits"] += 1
                 result["cache_hit"] = True
                 result["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0,
                                                "cache_state": "parent-hit"}
@@ -249,7 +253,9 @@ class BoundedProcessPool:
             _, (_, removed, _) = self.cache.popitem(last=False)
             self.cache_bytes -= removed
             self.metrics["parent_cache_evictions"] += 1
-        self.cache[key] = (time.monotonic() + self.cache_seconds, size, encoded)
+        expires = time.monotonic() + self.cache_seconds
+        integrity = (key, expires, hashlib.sha256(encoded).digest())
+        self.cache[key] = (expires, size, encoded, integrity)
         self.cache_bytes += size
         self.metrics["parent_cache_bytes"] = self.cache_bytes
         self.metrics["peak_parent_cache_bytes"] = max(

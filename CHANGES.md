@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Recheck in-memory verdicts before delivery (not live)
+
+- A swapped entry or damaged JSON that still parsed could return an allow for a hidden picture.
+  A verdict could also expire while being decoded.
+- In `server/pureline-image-speed/downstream/process_pool.py` check the original key, expiry,
+  payload size and checksum and recheck age after decoding. Treat a mismatch as a miss.
+  Preserve the configured byte, entry and lifetime limits and charge a replacement only once.
+- `test_image_queue.py` changes a verdict without changing its length, swaps two entries and
+  advances the clock to the expiry boundary during decoding. All three require reinspection.
+
 ## 2026-12-27 — Enforce the image subscriber deadline through delivery (not live)
 
 - Hashing ran before the subscriber clock started. A cache decode or a copy of a shared verdict

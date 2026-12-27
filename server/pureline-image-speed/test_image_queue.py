@@ -10,6 +10,7 @@ from unittest.mock import AsyncMock, patch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "tools/filter-quality")]
+from downstream import process_pool
 from downstream.process_pool import BoundedProcessPool, InspectionTimeout
 
 
@@ -19,6 +20,48 @@ def verdict(body):
 
 
 class Queue(unittest.IsolatedAsyncioTestCase):
+    async def test_damaged_and_swapped_memory_entries_require_fresh_inspection(self):
+        pool = BoundedProcessPool((), workers=1)
+        self.addAsyncCleanup(pool.close)
+        hidden = verdict(b"hidden")
+        hidden["decision"]["action"] = "replace"
+        worker = pool.workers[0]
+        worker.exchange = AsyncMock(side_effect=[hidden, verdict(b"other"), hidden, hidden])
+        await pool.inspect(b"hidden", "image/png")
+        await pool.inspect(b"other", "image/png")
+        first, second = pool.cache
+        # Still valid JSON, with the same byte count and content hash.
+        entry = pool.cache[first]
+        damaged = entry[2].replace(b'"replace"', b'"allow"  ')
+        pool.cache[first] = (*entry[:2], damaged, *entry[3:])
+        with self.subTest("damaged"):
+            result = await pool.inspect(b"hidden", "image/png")
+            self.assertEqual(result["decision"]["action"], "replace")
+        pool.cache[first], pool.cache[second] = pool.cache[second], pool.cache[first]
+        with self.subTest("swapped"):
+            result = await pool.inspect(b"hidden", "image/png")
+            self.assertEqual(result["decision"]["action"], "replace")
+        self.assertEqual(worker.exchange.await_count, 4)
+        self.assertEqual(pool.cache_bytes, sum(entry[1] for entry in pool.cache.values()))
+
+    async def test_expiry_during_memory_decode_requires_a_new_verdict(self):
+        pool = BoundedProcessPool((), workers=1)
+        self.addAsyncCleanup(pool.close)
+        worker = pool.workers[0]
+        worker.exchange = AsyncMock(side_effect=[verdict(b"image"), verdict(b"image")])
+        decode = json.loads
+        with patch.object(process_pool, "time") as clock:
+            clock.monotonic.return_value = 10
+            await pool.inspect(b"image", "image/png")
+
+            def expire(value):
+                clock.monotonic.return_value += pool.cache_seconds
+                return decode(value)
+
+            with patch.object(json, "loads", expire):
+                await pool.inspect(b"image", "image/png")
+        self.assertEqual(worker.exchange.await_count, 2)
+
     async def test_deadline_includes_delivery_of_worker_and_cache_results(self):
         pool = BoundedProcessPool((), workers=1)
         self.addAsyncCleanup(pool.close)
