@@ -590,3 +590,16 @@ Area: `server/pureline-verdict-cache/downstream/verdict_store.py`.
 - **Must not break:** a damaged store is still replaced, and a locked or full one still raises an error.
 - **Test:** `test_two_proxy_processes_start_together` in `server/pureline-verdict-cache/test_verdict_store.py`. It fails
   on the old code.
+
+## 2026-12-27 — App video inspection places and anonymous piece timings (NOT live)
+
+- Three gateway checks could hold up playback, and a disconnected request could keep its queued checks alive.
+  Admit four across all app videos. Set `PURELINE_VIDEO_PLACES=3` and restart the gateway to restore three.
+  Other unrecognized values also select three.
+- Keep FIFO. On disconnect, drop queued checks only after the last caller leaves. Sent calls keep their place
+  until they finish. Pace the one retry by 500 ms inside that place and skip it when nobody needs the answer.
+- Authenticated, origin-free `/health?pieces=1` returns the last 256 media response timings in memory.
+  Preserve the ordinary health response, process-local labels and absence of addresses, images and timing logs.
+- Keep page ordering, relay limits, idle policy, sample selection, verdict checks, byte order and concealment intact.
+  Cover shared work, actual disconnects, timing privacy, restart, missing evidence, partial replies and deadlines
+  in `test_gateway.py` and `test_places.py`.

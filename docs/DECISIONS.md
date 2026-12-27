@@ -647,3 +647,17 @@ Reject a durable list of successful hosts. A process loss during a disk outage c
 lose a pending deletion. For the optional verdict cache, supplement timed checks with
 write volume, allocation growth including the WAL, and disk-full errors. Sampling on
 the worker avoids a filesystem probe on every request and cannot reserve free space.
+
+## 2026-12-27 — Four app video checks and cancellation at the gateway (NOT live)
+
+- Try four FIFO places, matching the relay's four calls. On generated feeds, dropping abandoned work helped
+  even at three. Four reduced waits further. Six and above bought less extra throughput, delayed page pictures
+  and spent more time waiting inside the engine. The mixed relay trace alone cannot establish a live gain.
+  Keep three as a gateway-only startup override. Keep the existing look-ahead, two decoders, pairing window,
+  page waves, oldest pick and idle window.
+- Reject visible-first ordering. The gateway has no playhead, even an oracle worsened concurrent playback,
+  and reordering at the relay can overtake page pictures. Cancel queued work on a real disconnect only.
+  Keep shared results and let a sent check finish under its place. Releasing it early could oversubscribe
+  the relay. Hold the place through a short retry delay to bound traffic when a restart refuses calls.
+- Use a bounded anonymous response history on the authenticated local health route. A fresh random key
+  groups playlist siblings within the gateway process. Stage times may overlap. Never persist the history.

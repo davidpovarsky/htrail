@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
+import time
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 
@@ -126,6 +127,7 @@ class Gate:
     def __init__(self, codec, extra, hide, classify, show=lambda p: None):
         # hide(picture) gives its hidden bytes; show(picture) is told what was released.
         self.hide, self.show, self.classify = hide, show, classify
+        self.timing = getattr(classify, "timing", None)
         self.decoder = Decoder(codec, extra)
         self.waiting = deque()      # pictures without a result, in stream order
         self.verdicts = deque()     # (pts, group, task)
@@ -163,6 +165,7 @@ class Gate:
             if batch[-1] is None:
                 self.decoder.restart()
             return
+        start = time.monotonic()
         try:
             picked = await asyncio.get_running_loop().run_in_executor(WORKERS, self.decoder.feed, batch)
         except Exception as error:
@@ -170,6 +173,11 @@ class Gate:
             self.blocked.add(self.group)
             self.decoder.restart()
             return
+        finally:
+            if self.timing:
+                self.timing.seconds["decode"] += time.monotonic() - start
+                if self.decoder.shape:
+                    self.timing.quality = "%dx%d" % self.decoder.shape[:2]
         for pts, body in picked:
             self.verdicts.append((pts, self.group, asyncio.ensure_future(
                 self.classify(body, pts) if hasattr(self.classify, "thorough") else self.classify(body))))
@@ -202,6 +210,13 @@ class Gate:
 
     def ready(self):
         """Results that are final, in stream order."""
+        if self.timing:
+            with self.timing.measure("rebuild"):
+                yield from self._ready()
+        else:
+            yield from self._ready()
+
+    def _ready(self):
         open_groups = {group for _, group, _ in self.verdicts}
         while self.waiting:
             p = self.waiting[0]

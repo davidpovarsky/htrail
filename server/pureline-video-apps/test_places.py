@@ -1,0 +1,144 @@
+"""Local gateway and real bounded relay, with only the remote engine replaced."""
+import asyncio
+from collections import Counter
+import hashlib
+from pathlib import Path
+import threading
+import time
+
+import pytest
+
+import gateway
+
+
+def test_cancel_only_last_waiter_and_keep_sent_places():
+    async def run():
+        sent = []
+        hold = asyncio.Event()
+
+        async def judge(body):
+            sent.append(body)
+            await hold.wait()
+            if body == b"gone":
+                raise ConnectionError
+            return "allow"
+
+        gate = gateway.Gateway(judge, "test")
+        gate.places = asyncio.Semaphore(1)
+        first, left, shared, kept = [asyncio.create_task(gate.classify(b))
+                                     for b in (b"gone", b"unused", b"same", b"same")]
+        while not sent:
+            await asyncio.sleep(0)
+        for t in (first, left, shared):
+            t.cancel()
+        await asyncio.gather(first, left, shared, return_exceptions=True)
+        assert sent == [b"gone"] and gate.places.locked()
+        hold.set()
+        assert await kept == "allow"
+        assert await gate.classify(b"same") == "allow"
+        assert sent == [b"gone", b"same"] and not gate.waiters and not gate.sent
+        assert await gate.classify(b"unused") == "allow"
+
+    asyncio.run(run())
+
+
+def test_waiting_on_slow_engine_has_one_bounded_retry(monkeypatch):
+    monkeypatch.setattr(gateway, "FRAME_SECONDS", .02)
+
+    async def run():
+        attempts = []
+
+        async def judge(body):
+            attempts.append(time.monotonic())
+            await asyncio.Event().wait()
+
+        gate = gateway.Gateway(judge, "test")
+        with pytest.raises(TimeoutError):
+            await gate.classify(b"late")
+        assert len(attempts) == 2 and attempts[1] - attempts[0] >= .49
+        assert not gate.places.locked()
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("mode", ["slow", "failed", "partial", "incomplete", "restart"])
+def test_gateway_and_relay_limits(monkeypatch, mode):
+    root = Path(__file__).resolve().parents[2]
+    for path in ("server/pureline-relay-recovery", "server/pureline-image-speed", "tools/filter-quality"):
+        monkeypatch.syspath_prepend(str(root / path))
+    from test_cold_start import relay
+    from downstream.relay_pool import RelaySlot
+
+    attempts, events = Counter(), Counter()
+    hold = threading.Event()
+    sizes = []
+
+    def remote(items):
+        sizes.append(len(items))
+        rows = []
+        for body, _, _ in items:
+            attempts[body] += 1
+            decision = dict(action="allow", modelEvidenceComplete=mode != "incomplete")
+            rows.append(dict(ok=True, backend=relay.BACKEND, model_ms=1,
+                             outcome=dict(content_hash=hashlib.sha256(body).hexdigest(), decision=decision)))
+        if mode == "failed" or mode == "restart" and attempts[items[0][0]] == 1:
+            raise ConnectionError
+        if mode == "partial":
+            rows.pop()
+        return dict(backend=relay.BACKEND, rows=rows)
+
+    def record(event, **fields):
+        events[event, fields.get("reason")] += 1
+
+    monkeypatch.setattr(relay, "emit", record)
+    batch = relay.Batcher(remote, ready=lambda: hold.wait(15))
+    batch.last_ok = float("-inf")
+    monkeypatch.setattr(relay, "BATCHER", batch, raising=False)
+    server = relay.BoundedHTTP(("127.0.0.1", 0), relay.Handler)
+    monkeypatch.setenv("PURELINE_RELAY_PORT", str(server.server_port))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    async def run():
+        gate = gateway.Gateway(gateway.relay_classifier(relay.TOKEN), "test")
+        count = gateway.PARALLEL
+        assert count in (3, 4)
+        pages = 30 if mode == "slow" else 0  # 28 stills and two web frames
+        tasks = [asyncio.create_task(gate.classify(bytes([i]))) for i in range(2 * count)]
+        page = [asyncio.create_task(RelaySlot(relay.TOKEN).exchange(bytes([100+i]), "image/jpeg", 1))
+                for i in range(pages)]
+        async with asyncio.timeout(10):
+            while len(batch.waiting) < count + pages:
+                await asyncio.sleep(.01)
+        assert len(batch.waiting) == count + pages < relay.MAX_WAITING
+        assert batch.healthy() and relay.watchdog_status(batch, 0) is None
+        assert relay.SLOTS.acquire(blocking=False)
+        relay.SLOTS.release()
+        hold.set()
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        await asyncio.gather(*page)
+        if mode in ("slow", "restart"):
+            assert results == ["allow"] * len(tasks)
+        else:
+            assert all(isinstance(x, Exception) for x in results)
+        assert len(attempts) == len(tasks) + pages and max(attempts.values()) <= 2
+        assert max(sizes) == 2 and not batch.waiting
+        assert not any(reason in ("Full", "TimeoutError", "RemoteDeadlineExceeded") for _, reason in events)
+        assert batch.healthy() and relay.watchdog_status(batch, 0) is None
+
+    try:
+        asyncio.run(run())
+    finally:
+        hold.set()
+        server.shutdown()
+        server.server_close()
+
+
+def test_places_override_is_bounded(monkeypatch):
+    import runpy
+
+    for value, expected in ((None, 4), ("3", 3), ("4", 4), ("12", 3), ("invalid", 3)):
+        if value is None:
+            monkeypatch.delenv("PURELINE_VIDEO_PLACES", raising=False)
+        else:
+            monkeypatch.setenv("PURELINE_VIDEO_PLACES", value)
+        assert runpy.run_path(gateway.__file__)["PARALLEL"] == expected
