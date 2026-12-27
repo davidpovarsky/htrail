@@ -4,7 +4,7 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: One script opens the app choices and closes them again (NOT live)
+## 2026-12-27: One script opens the app choices and closes them again (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`, `server/pureline-image-speed/`.
 
@@ -17,7 +17,7 @@ Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`
 - **Must not break:** other projects' parts of the shared web server file, and the order: close first, then roll back.
 - **Tests:** `Opening` in `server/pureline-devices/test_app_release.py`.
 
-## 2026-12-27: Keep app choices effective through restores and temporary failures (NOT live)
+## 2026-12-27: Keep app choices effective through restores and temporary failures (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
 
@@ -35,7 +35,7 @@ Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
   `test_devices` covers replacement, read failure, recovery and all three app operations. `test_app_connections`
   checks the loopback probe and full release health during a simulated relay outage.
 
-## 2026-12-27: Keep app choices in force with the TestFlight and Gemini rules (NOT live)
+## 2026-12-27: Keep app choices in force with the TestFlight and Gemini rules (live since 2026-12-27, v18)
 
 - **Changed:** the proxy checks the app choice before counting refusals. It keeps the anonymous counters and
   the five-drop rule for eligible hosts. The catalog rejects system entries, including app installation.
@@ -43,7 +43,7 @@ Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
 - **Tests:** `AppChoices` in `server/pureline-smart-compat/test_tls_catalog.py` checks both defaults, explicit
   blocks, previously learned exceptions and system routes.
 
-## 2026-12-27: Per-device and family choices for apps that cannot be filtered (NOT live)
+## 2026-12-27: Per-device and family choices for apps that cannot be filtered (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/`, `server/pureline-smart-compat/` and `deploy/pureline-devices-join/`.
 
