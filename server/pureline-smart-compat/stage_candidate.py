@@ -24,7 +24,8 @@ SIGLIP_STAGE = ["downstream/svg_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py", "downstream/process_pool.py"]
 MEMORY = ["downstream/verdict_store.py"]
-DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "check_live.py", "check_app_release.py", "open_choices.py"]
+DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "accounts.py", "account_http.py",
+           "provider.py", "check_live.py", "check_app_release.py", "open_choices.py"]
 VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
         "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]
@@ -43,6 +44,11 @@ for folder, names in (("pureline-smart-compat", SMART), ("pureline-siglip2", SIG
                       ("pureline-video-apps", APPS), ("pureline-verdict-cache", MEMORY), ("pureline-devices", DEVICES)):
     for name in names:
         shutil.copyfile(src / folder / name, REL / name)
+site = src / "pureline-devices/site"
+if site.is_dir():
+    (REL / "site").mkdir(exist_ok=True)
+    for name in ("index.html", "connect.html", "join.html", "account.js", "connect.js", "join.js", "account.css", "qr.js"):
+        shutil.copyfile(site / name, REL / "site" / name)
 shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py", REL / "wireguard_lifecycle.py")
 shutil.copyfile(src.parent / "deploy/pureline-devices-join/Caddyfile.block", REL / "Caddyfile.block")
 for p in [REL, *REL.rglob("*")]:

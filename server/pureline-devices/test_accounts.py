@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -616,6 +617,30 @@ class BrowserTest(Case):
         with self.store.transaction() as (db, _):
             self.assertIsNotNone(db.execute("SELECT 1 FROM identities WHERE provider='itorah' AND subject=?",
                                             (subject,)).fetchone())
+
+
+class RoutingTest(unittest.TestCase):
+    def test_exact_proxy_routes_and_staging(self):
+        root = Path(__file__).resolve().parents[2]
+        block = (root / "deploy/pureline-devices-join/Caddyfile.block").read_text()
+        self.assertIn("log_skip", block)
+        self.assertRegex(block, r"handle_errors\s*\{\s*respond ")
+        self.assertIn("header_up X-Real-IP {remote_host}", block)
+        route = next(line for line in block.splitlines() if "@account expression" in line)
+        paths = set(account_http.FILES) | {"/account/signin", "/account/callback", "/v1/account"}
+        self.assertEqual(set(re.findall(r"'(/[^']*)'", route.split(" || ")[0])), paths)
+        self.assertIn("method('GET')", route.split(" || ")[0])
+        self.assertIn("method('POST') && path('/v1/account/people', '/v1/account/codes')", route)
+        self.assertIn("method('DELETE') && (path('/v1/account/session', '/v1/account/sessions')", route)
+        pattern = re.search(r"path_regexp\('device_id', '([^']+)'", route)[1]
+        self.assertRegex("/v1/account/devices/12", pattern)
+        for bad in ("/v1/account/devices/-1", "/v1/account/devices/1/2", "/v1/account/devices/../2"):
+            self.assertNotRegex(bad, pattern)
+        stage = (root / "server/pureline-smart-compat/stage_candidate.py").read_text()
+        compile(stage, "stage_candidate.py", "exec")
+        for name in ("provider.py", "accounts.py", "account_http.py", *account_http.FILES.values()):
+            self.assertIn(f'"{name}"', stage)
+        self.assertNotIn("check_accounts.py", stage)
 
 
 if __name__ == "__main__":

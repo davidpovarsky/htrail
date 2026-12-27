@@ -27,7 +27,8 @@ class Release(unittest.TestCase):
         path = Path(__file__).resolve().parents[2] / "deploy/pureline-devices-join/Caddyfile.block"
         block = path.read_text()
         expression = next(line for line in block.splitlines() if "@device expression" in line)
-        self.assertIn("path('/v1/enroll', '/v1/device')", expression)
+        self.assertIn("(method('POST') && path('/v1/enroll'))", expression)
+        self.assertIn("(method('GET', 'DELETE') && path('/v1/device'))", expression)
         self.assertIn("(method('GET') && path('/v1/apps'))", expression)
         pattern = re.search(r"method\('PUT'\) && path_regexp\('app', '([^']+)'\)", expression)[1]
         for app in app_catalog():

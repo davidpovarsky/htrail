@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Stage the sign-in service and restrict public join routes (NOT live)
+
+Area: `deploy/pureline-devices-join/`, `server/pureline-smart-compat/stage_candidate.py` and device release tests.
+
+- **Was:** staging copied only the v21 join modules. The public block lacked the website and account routes and the installer could only append.
+- **Changed:** stage the account modules and available website, restrict forwarding by method and path, replace the marked block with backup and validation, and suppress access and upstream error logging of callback queries.
+- **Why:** the join service needs the right files and a private callback on its existing origin.
+- **Must not break:** preserve other sites and activation rollback. Enabling accounts still requires explicit join arguments.
+- **Tests:** `RoutingTest`, `test_app_release`, local Caddy validation, loopback route and outage checks and shell syntax. The installer was not run.
+
 ## 2026-12-27: Accept the identity-only iTorah token response (NOT live)
 
 Area: `server/pureline-devices/`.
