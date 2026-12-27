@@ -18,6 +18,8 @@ private final class FakeVPN: PurelineVPNManaging {
     var refuses = false
     var unreadable = false
     var removed = false
+    var removedFromAccount = false
+    func checkRemoval(token: String, confirmed: @escaping () -> Void) { if removedFromAccount { confirmed() } }
     func removeRemote() async throws { removed = true; state.profiles = [] }
     func load() async throws -> PurelineVPNSystemState {
         if unreadable { throw PurelineVPNFailure.message("unreadable") }
@@ -136,6 +138,28 @@ struct LeaveTests {
         #expect(!asked && device.membership != nil)
         #expect(device.error == PurelineJoinService.Failure.unreachable.errorDescription)
     }
+
+    @Test(arguments: [true, false])
+    func onlyAConfirmedRemovalGivesTheInternetBack(removed: Bool) async throws {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = PurelineMembership(token: "t", certificate: "", device: nil)
+        vpn.removedFromAccount = removed
+        try await vpn.start(.remote, whileCurrent: { true })
+        let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
+        await coordinator.refresh()
+        let device = PurelineDevice(coordinator: coordinator, store: memory, service: { try PurelineJoinService(address: "https://127.0.0.1:1") })
+        await device.refreshLevel()
+        for _ in 0..<50 where removed && coordinator.anyActive { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(device.removedElsewhere == removed && coordinator.anyActive == !removed)
+        #expect(device.membership != nil)  // the certificate is still here to clean up
+    }
+}
+
+struct RemovalCheckTests {
+    @Test(arguments: [nil, "", "http://127.0.0.1:1", "https://127.0.0.1:1"])
+    func noAnswerIsNoRemoval(base: String?) async {
+        #expect(await PurelineRemovalCheck(token: "t").answer(base: base, session: .shared) == nil)
+    }
 }
 
 /// Against the real service, started beside the tests; the runner writes its address and codes.
@@ -176,6 +200,14 @@ struct RealServiceTests {
         #expect(device.error == nil && device.membership == nil && memory.value == nil && !device.offersApps)
         #expect(vpn.removed)  // or the window keeps the dead connection and has no place for a new code
         #expect(await device.apps() == nil)
+    }
+
+    @Test func theServiceSaysThatADeviceWasRemoved() async {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = PurelineMembership(token: "no-such-device-token-000000", certificate: "", device: nil)
+        let device = make(vpn, memory)
+        await device.refreshLevel()
+        #expect(device.removedElsewhere)
     }
 
     @Test func failedInstallLeavesNoDeviceBehind() async throws {

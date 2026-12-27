@@ -63,6 +63,15 @@ final class PurelineWireGuardTunnel {
     }
 
     func message(_ data: Data, completion: ((Data?) -> Void)?) {
+        if let check = try? JSONDecoder().decode(PurelineRemovalCheck.self, from: data) {
+            let base = Bundle.main.object(forInfoDictionaryKey: "PurelineJoinURL") as? String
+            Task {
+                let session = URLSession(configuration: .ephemeral)
+                defer { session.invalidateAndCancel() }
+                completion?(await check.answer(base: base, session: session))
+            }
+            return
+        }
         guard data == PurelineWGContract.statisticsMessage else { completion?(nil); return }
         #if targetEnvironment(simulator)
         completion?(nil)

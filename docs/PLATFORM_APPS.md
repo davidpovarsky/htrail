@@ -28,7 +28,8 @@ Keep the private key and the token in the system's protected storage, never in a
 - A blocked device gets no answer through the tunnel either, so it does not hear that its level was raised. Windows, Android and Linux ask
   around the tunnel (`windowsapp/Pureline/Outside.cs`, `Outside` in `AndroidParts.kt`, `_read` in `linuxapp/pureline/device.py`); the Mac app does not yet.
 - A device removed by someone else while connected cannot hear the 401 through the tunnel, for the same reason. Windows, Android and Linux ask
-  around the tunnel; the Mac app shows "not confirmed" and has no internet until filtering is turned off there.
+  around the tunnel. On the Mac, iPad and iPhone the tunnel's own process asks, and after a real 401 the app also disconnects, because the
+  server carries nothing for that device any more.
 - The filter's certificates do not say where a list of revoked certificates is, and Windows' own curl and similar programs refuse such a
   page. Windows accepts a list it already holds, so the app installs the one the filter signs (`windowsapp/Pureline/Revocations.cs`).
   The filter signs it when it starts, for 7 days from two days earlier, so today it runs out when the filter runs longer than about 5 days.

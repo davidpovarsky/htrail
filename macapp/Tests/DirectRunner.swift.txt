@@ -1,0 +1,12 @@
+import AppKit
+import Testing
+
+// Stands in for the app's main program inside a copy of the app, so Bundle.main is the app's own.
+let bundle = Bundle.main.bundlePath + "/Contents/PlugIns/PurelineMacTests.xctest/Contents/MacOS/PurelineMacTests"
+guard dlopen(bundle, RTLD_NOW) != nil else { print("cannot load:", String(cString: dlerror())); exit(3) }
+Task {
+    let code = await Testing.__swiftPMEntryPoint() as CInt
+    print("RUNNER EXIT", code)
+    exit(code)
+}
+NSApplication.shared.run()

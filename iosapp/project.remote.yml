@@ -7,6 +7,11 @@
     },
     "createIntermediateGroups": true
   },
+  "settings": {
+    "base": {
+      "PURELINE_JOIN_URL": "https://pureline-130-110-238-163.nip.io"
+    }
+  },
   "packages": {
     "HTTrail": {
       "path": ".."
@@ -164,7 +169,7 @@
           "UIFileSharingEnabled": true,
           "LSSupportsOpeningDocumentsInPlace": true,
           "PurelineBuildMode": "remote-wireguard",
-          "PurelineJoinURL": "https://pureline-130-110-238-163.nip.io"
+          "PurelineJoinURL": "$(PURELINE_JOIN_URL)"
         }
       },
       "entitlements": {
@@ -232,6 +237,7 @@
         "path": "RemoteIntegration/Extension/Info.plist",
         "properties": {
           "CFBundleDisplayName": "Pureline Remote Tunnel",
+          "PurelineJoinURL": "$(PURELINE_JOIN_URL)",
           "CFBundleShortVersionString": "1.0",
           "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
           "NSExtension": {

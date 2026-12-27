@@ -4,7 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: The Mac app fits TestFlight, and works on a 10.0.0.x home network (NOT released)
+## 2026-12-27: The Mac tests can run on a Mac without a signed-in screen
+
+Area: `macapp/Tests/run_direct.sh`, `DirectRunner.swift.txt`.
+
+- **Was:** the tests ran only on GitHub's Macs, which dropped the run without a free machine. On the build Macs Xcode's test service is missing.
+- **Changed:** a small program inside a copy of the built app loads the test bundle and runs all of it against the real join service.
+- **Must not break:** the run fails without the summary line, because a run that finds no tests also ends with 0. `.txt` keeps the program out of
+  the test target, where its top-level code would not compile.
+
+## 2026-12-27: The Mac app fits TestFlight, and works on a 10.0.0.x home network (in TestFlight since 2026-12-27, Mac build 1)
 
 Area: `macapp/project.yml`, `macapp/Resources/Assets.xcassets`, `MacHomeView.swift`, `App/Join/PurelineJoinService.swift`, `App/Join/PurelineDevice.swift`.
 
@@ -16,6 +25,17 @@ Area: `macapp/project.yml`, `macapp/Resources/Assets.xcassets`, `MacHomeView.swi
 - **Must not break:** a direct download needs a system extension: Apple allows a tunnel inside the app only through TestFlight and the App Store (TN3134).
   Approving the certificate works inside the sandbox by Apple's own sandbox rules; it was not yet tried on a real screen.
 - **Tests:** `answerBecomesAFullProfile` and `joinReadLevelAndLeave` in `PurelineMacTests.swift`.
+
+## 2026-12-27: A Mac, iPad or iPhone removed from the account gets its internet back
+
+Area: `iosapp/WireGuardIntegration/`, `macapp/`.
+
+- **Was:** the server stops carrying a removed device, and the 401 never arrived through the dead tunnel. The app said "not confirmed" and the
+  device had no internet until somebody turned filtering off. Reading the answer also hid a 401 that did arrive, because `try?` swallowed it.
+- **Changed:** when the service does not answer, the app asks the tunnel's own process, whose requests go around the tunnel. After a 401 for this
+  device the app says it was removed and disconnects. The certificate stays until the person removes the device there.
+- **Must not break:** only a 401 from the configured HTTPS address counts. No answer, a redirect, a login page or an error never disconnects.
+- **Tests:** `macapp/Tests/PurelineMacTests.swift` (`onlyAConfirmedRemovalGivesTheInternetBack`, `noAnswerIsNoRemoval`, `theServiceSaysThatADeviceWasRemoved`).
 
 ## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
 
