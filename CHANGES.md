@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Verify iTorah sign-in for Pureline (NOT live)
+
+Area: `server/pureline-devices/provider.py`.
+
+- **Was:** Pureline had no way to verify a parent's iTorah sign-in.
+- **Changed:** exchange the one-use code directly with iTorah, revoke its refresh grant and validate the access claims. Check Ed25519 too when configured.
+- **Why:** only a verified provider and subject belong in the account mapping.
+- **Must not break:** keep the destination fixed and never keep a provider token.
+- **Tests:** `ProviderTest` covers the forms, response limits, refusal, claims and optional signature.
+
 ## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/network_policy.py`.
