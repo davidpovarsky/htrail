@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Preserve SVG delivery for scripts after type detection (not live)
+
+- Scripts fetching an untyped SVG without a filename extension received binary PNG on replacement because only the initial headers identified SVG.
+- Remember SVG detected from bytes in `pureline_addon_v2.py` so the existing script wrapper runs. Never return the rejected original or change normal image delivery.
+- `test_picture_response.py` checks a timeout on a chunked response, including the empty SVG and its headers.
+
 ## 2026-12-27 — Read the XML root after a document type declaration (not live)
 
 - The declared name could hide an untyped SVG from inspection or send a different XML document for replacement.

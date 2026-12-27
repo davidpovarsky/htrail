@@ -79,6 +79,17 @@ class Pictures(unittest.IsolatedAsyncioTestCase):
                 response = await self.send(svg, {"content-type": "image/svg+xml"})
                 self.assertEqual(response.content, expected)
 
+    async def test_script_gets_svg_when_the_type_is_discovered_in_the_body(self):
+        svg = b'<!--icon--><svg xmlns="http://www.w3.org/2000/svg"/>'
+        self.inspect.side_effect = TimeoutError
+        response = await self.send(svg, {"transfer-encoding": "chunked"},
+                                   request={"sec-fetch-dest": "empty", "accept": "image/svg+xml"})
+        self.inspect.assert_awaited_once_with(svg, "image/svg+xml", timeout=unittest.mock.ANY)
+        self.assertEqual(response.headers["x-local-image-filter"], "replace")
+        self.assertEqual(response.headers["content-type"], "image/svg+xml")
+        self.assertEqual(response.content, b'<svg xmlns="http://www.w3.org/2000/svg"></svg>')
+        self.assertNotIn("content-length", response.headers)
+
     async def test_sniff_ambiguous_bodies_after_decoding(self):
         import gzip
         self.inspect.side_effect = TimeoutError

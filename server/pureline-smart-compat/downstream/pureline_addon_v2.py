@@ -218,6 +218,8 @@ class PurelineRemoteFilter(LocalImageFilterAddon):
         elif mime == "image/jxl" or not mime.startswith("image/"):
             if recognized := sniff_image_mime(content):
                 response.headers["content-type"] = recognized
+                if recognized == "image/svg+xml":
+                    flow.metadata["pureline_was_svg"] = True
                 self._count("image_mime_corrected")
             elif content and image_destination(flow.request):
                 # A partial image may have neither a signature nor a trustworthy type.
