@@ -161,16 +161,33 @@ The service discards the access token after verifying the identity. There is no 
 `GET /account/signin` starts a ten-minute browser-bound login. The callback consumes the state
 before contacting iTorah. Both cookies use `__Host-`, Path=/, Secure, HttpOnly and SameSite=Lax.
 The site gets a 30-day session at `/`. With `?for=device` it gets a ten-minute session at
-`/connect` instead. A new login replaces the browser's current session. Neither lifetime slides.
+`/connect` instead. A new website or connection login replaces that browser session. Neither lifetime slides.
 Cookie changes require the exact public Origin. All changes require `Content-Type: application/json`,
 including DELETE. Times are Unix seconds.
 
 For app sign-in, ticket exchange, bearer headers and per-person app choices see
 [the app contract](../../docs/PLATFORM_APPS.md#family-management-in-the-app-not-live).
-The new `app_pending` and `app_grants` tables leave the original pending and session layouts intact.
+Version 2 reserves `for=app` for the parent's device (30 days). On a child's device use only
+`for=app-once` (600 seconds). All lifetimes and freshness start at the provider callback.
+The separate `__Host-pureline-app` handoff cookie lasts ten minutes and leaves the website signed in.
+GET `/v1/account/ticket` reports the kind and seconds left. After consent POST `{}` there for a
+single-use ticket or DELETE to cancel. Both changes clear that cookie. A ticket lasts at most
+60 seconds and cannot extend the session. POST `/v1/account/token` exchanges ticket and verifier.
+Only `app-once` requires the enrolled device token as `device`. Exchange checks ownership in
+the same transaction. A wrong verifier or unrelated device spends the ticket.
+
+The new `app_pending` and `app_sessions` tables leave the original pending and session layouts intact.
 Each handoff cookie, ticket and app token has a distinct digest prefix before hashing, so the
 previous release cannot read one as a browser cookie. Its sign-out everywhere and disable commands
 still clear them. Keep the accounts file through rollback. Restore the matching site and Caddy block.
+
+A scoped session permits only GET the account (one person and one device, no codes), removal of
+that device and sign-out here. Other actions return 403 `not_allowed`. A missing device or one
+that moved to another family returns 404 `not_found` for reads and removal. All management
+sessions report `fresh` seconds left on GET. Setting a different level to `none`, changing
+`leave` to `free` and removing a device require a callback within 600 seconds inclusive,
+as for approvals. After that they return 403 `sign_in_again`. Unchanged and stricter settings
+remain available. The connection-only browser session gets no new permissions or `fresh`.
 
 - `GET /v1/account` returns people with id, name, level, leave and devices (id, name, platform, joined, ref).
   A device's `ref` names the code it finished joining with, also when that code was made by hand while
@@ -183,7 +200,7 @@ still clear them. Keep the accounts file through rollback. Restore the matching 
   `{"approved":true}`. With `{"approve":false}` it deletes only the request and returns
   `{"approved":false}`. Use the permanent row ID in the path. The number can be reused.
   The owner must have signed in to this ordinary session within 600 seconds, inclusive.
-  An older session gets 403 `{"error":"sign_in_again"}`. Everyone else, including a device session,
+  An older session gets 403 `{"error":"sign_in_again"}`. Other callers, except scoped tokens,
   gets 404 `{"error":"not_found"}`, as does a missing, answered or expired ID.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high` with `leave` set to `approval`.
 - `PUT /v1/account/people/1` sets either `leave` or `level`. Ordinary family cookies and app sessions
@@ -197,12 +214,16 @@ still clear them. Keep the accounts file through rollback. Restore the matching 
 - `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.
 
-One process limits sign-in starts, app tickets and token exchanges each to 12 per address and 120 total per minute, code requests
-to 30 and 600 respectively. Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
+One process limits sign-in starts, ticket creation and live ticket exchanges each to 12 per address
+and 120 total per minute. Invalid ticket guesses use a separate 12 per address, tracking up to
+256 addresses. Excess calls return 429 `slow_down`. Code requests allow 30 and 600 respectively.
+Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
 
-The join listener allows 16 request threads. When 12 are busy, only complete device requests
-and, with accounts enabled, the app return page and script, ticket, token and per-person app
-routes can start another thread. Up to 32 sockets can wait for more data or a device
+The join listener allows 16 request threads. With accounts enabled, after ten are busy only
+complete device or selected family requests can start (account GET, person PUT, current
+session DELETE, app page and script, tickets, token and per-person app routes). At most two
+family requests can wait on proxy checks. Others get 503 `unavailable`. The final four slots
+always belong to device requests. Up to 32 sockets can wait for more data or a device
 slot. When that queue is full, an unfinished request makes room for a new one that may be a
 device. A complete device request is never dropped for a newcomer. Excess visitors can be
 disconnected. The ten-second receive deadline starts at
@@ -235,7 +256,7 @@ issued, refreshing `/connect` requires another login. Stop the trial with Ctrl-C
 For approval walks, start the trial with `--identity PATH`. Put `owner` or `stranger` in that file
 before each sign-in. Use separate browser contexts to keep the owner signed in while the stranger
 applies and signs in again after approval. Keep the default trial mode for the existing walks.
-Run `python3 -B -m unittest test_accounts` with commits `38ae8e5`, `e56239b` and `bc5bfd0` available locally.
+Run `python3 -B -m unittest test_accounts` with commits `38ae8e5`, `e56239b` and `104912a` available locally.
 
 For the real provider check, set `ITORAH_CHECKOUT` to a read-only checkout containing iTorah's
 `server.py` and `token_auth.py` (tested at `90aa9f5`). The check needs `cryptography` and skips
@@ -274,6 +295,27 @@ Its loopback probe verifies the release, choice support and a readable choice sn
 of the image workers and relay. All three release checks still require full proxy health.
 An absent, stale or mismatched proxy hides the routes with 404 and rejects capable enrollment with 503
 before consuming a code. A regular device read or removal still works.
+
+## Rolling back family management to v23
+
+Keep both databases and restore the matching join service, site and Caddy block. The previous
+release (`104912a`) opens the upgraded files, but parents cannot use the app to change levels.
+**Anyone at `none` stays unfiltered across rollback.** Before the switch, or afterward if already
+back on v23, use the active release directory and the retained registry. The first column is
+the person ID, the third is the level. A person can appear once per device.
+
+```sh
+D=/srv/pureline-poc/devices/devices.sqlite3
+python3 -B manage.py "$D" list | awk -F '\t' '$3 == "none"'
+```
+
+Review the names and IDs. For each person who should return to filtering, replace `PERSON_ID`
+with the number from column one. Verify the third column now says `high` for that person.
+
+```sh
+python3 -B manage.py "$D" level PERSON_ID high
+python3 -B manage.py "$D" list
+```
 
 ## Rolling back to v16
 

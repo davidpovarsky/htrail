@@ -662,7 +662,8 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
   With a configured PEM also verify Ed25519. Otherwise verified TLS authenticates the response.
   Reject tokens supplied by browsers or apps and long-lived provider credentials. Pureline
   sessions are local, so provider logout or deletion alone cannot end them.
-- Reject parent bearer sessions in apps. Use a restricted ten-minute browser session for one
+- **Replaced by [Family management inside Pureline](#family-management-inside-pureline-not-live).**
+  Reject parent bearer sessions in apps. Use a restricted ten-minute browser session for one
   connection and an ordinary 30-day cookie for family management. A child receives a code or
   QR only. A URL fragment keeps the QR code out of HTTP requests. The app must confirm joining.
 - Attach the registry to the account transaction. Serialize session checks, family ownership,
@@ -699,7 +700,7 @@ people `free` until marked and test migration and rollback with v21 at registry 
 
 The owner approved managing the family inside the app. This replaces “Reject parent bearer
 sessions in apps” in the earlier parent sign-in decision. A separate private-browser sign-in
-gives the parent a fixed 30-day or ten-minute app session. The connection-only flow still
+gives the parent 30 days for the family on their own device or ten minutes for one child’s device. The connection-only flow still
 hands out one code. Waiting requests and approvals stay on the owner's website.
 
 The earlier rejection kept a parent's access off a child's device, where a stored session could
@@ -718,3 +719,16 @@ Only a one-use ticket goes into the app link. Bind it to the initiating app's ve
 another app may receive the link. Reject putting a bearer token in a URL or reusing a browser
 cookie as a bearer. Separate digest prefixes preserve this boundary on rollback. Use the same
 session deletion and registry transactions so sign-out, account closure and filtering still apply.
+
+### Version 2 — one enrolled device and recent sign-in (NOT live)
+
+A short family-wide token would still let a child's device change filtering for everyone.
+Bind `app-once` to the enrolled device at exchange, recheck its family on use and allow only
+viewing it, removing it and signing out here. Reserve `app` for the parent's own device.
+The browser asks before passing a ticket and keeps its family cookie separate.
+
+A stored session alone must not switch off filtering, allow unsupervised removal or remove a
+device. Use the same 600-second inclusive window as approvals, starting at the provider
+callback. Waiting for consent or exchanging a ticket cannot extend it. Check ownership first
+so an expired window reveals nothing about another household. Keep stricter settings and
+unchanged values available throughout a family session.

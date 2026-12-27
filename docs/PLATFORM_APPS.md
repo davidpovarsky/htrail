@@ -10,9 +10,9 @@ selects or adds a person and the page opens `pureline://join?code=ABCDEFGHJK`. T
 browser session ends when the page makes its one code. This flow never gives the app an account session,
 an iTorah token or a provider callback. Use only the configured Pureline HTTPS origin.
 
-For a child's device, sign in on the parent's own device. Give the child only a code or the
+For initial setup on a child's device, sign in on the parent's own device. Give the child only a code or the
 QR containing `{public}/join#ABCDEFGHJK`. The fragment stays in the browser. The page offers
-the same app link. Never put the parent's session on the child's device. Ending the Pureline
+the same app link. Never put a family-wide session on the child's device. Ending the Pureline
 session does not sign the browser out of iTorah.
 
 Accept a single ten-character base32 code on the exact join link, prefill it and ask before
@@ -21,33 +21,66 @@ A typed code works too. This flow stores only the enrolled device token.
 
 ## Family management in the app (NOT live)
 
-Sign in separately for family management, only on the parent's device. The app talks to the
-configured HTTPS origin throughout. Never log sign-in URLs, callbacks, headers, credentials
+### Version 2
+
+Use the configured HTTPS origin throughout. Never log sign-in URLs, links, headers, credentials
 or request and response bodies. Keep the device token separate from the account token.
+
+- **Parent's own device** uses `for=app` for family access for up to 30 days. Protect a saved
+  token in the keychain with Face ID or Touch ID and invalidate it on biometric changes.
+  Do not fall back to the device passcode.
+- **Child's enrolled device** uses only `for=app-once` for the parent to review and remove that
+  device. Keep this session in memory only. Sign out and discard it when leaving the app.
+  It expires after ten minutes. The code-only `for=device` browser flow is unchanged.
 
 1. Generate 32 random bytes and encode as unpadded base64url (43 characters) for the verifier.
    Keep it in memory for this attempt. Encode SHA-256 of its ASCII text the same way for the challenge.
-2. Open `{public}/account/signin?for=app&challenge=CHALLENGE` in a private system browser.
-   For ten minutes of access use `for=app-once`. The browser finishes at `/app`. Its ten-minute
-   cookie can only call `POST /v1/account/ticket` with `{}` once. The page does this automatically
-   and opens `pureline://account?ticket=TICKET`, leaving the same link on screen.
-   On error the page waits for a tap and returns `pureline://account?error=not_invited`,
-   `failed` or `cancelled`. The request number stays on the page.
-3. Accept only that exact callback with one parameter during a pending sign-in. Never take a
-   server address from it. Send `POST /v1/account/token` with `{"ticket":"…","verifier":"…"}`,
-   JSON, no redirects, Authorization, Cookie or Origin. A ticket is 43 base64url characters and
-   expires after 60 seconds. A wrong verifier spends it. Discard both values after the attempt.
-   On 400 `bad_ticket`, start over. Sign-in, ticket and exchange each allow 12 attempts per
-   address and 120 total per minute.
-4. Success returns `{"token":"…","expires_in":2592000}` for 30 days or 600 seconds for
-   `app-once`. Keep the short session in memory and a saved token in protected system storage.
-   The 43-character token never renews itself. Send `Authorization: Bearer TOKEN` only to
-   `/v1/account` and its family routes. A Cookie or Origin header alongside it gets 400.
-   Use `Content-Type: application/json` for all changes, including DELETE. Never repeat a JSON key.
-   On 401 `signed_out`, forget the session. Sign-out, disabling and account closure end access.
+   Open `{public}/account/signin?for=app&challenge=CHALLENGE` or
+   `{public}/account/signin?for=app-once&challenge=CHALLENGE` in a private system browser.
+2. The callback starts all session clocks. The browser finishes at `/app`. A separate ten-minute
+   `__Host-pureline-app` cookie (Secure, HttpOnly, SameSite=Lax, Path=/) replaces any unfinished
+   handoff and leaves the website session alone. The page reads `GET /v1/account/ticket` for
+   `{"for":"app","expires_in":N}` or `app-once` and asks before continuing. Without the cookie
+   or after expiry it gets 401 `signed_out`. To cancel, DELETE that path for `{"signed_out":true}`.
+   To continue, POST `{}` there for `{"ticket":"…"}`. Both changes require the exact public Origin
+   and JSON, and clear the cookie. GET spends nothing.
+3. Accept only `pureline://account?ticket=TICKET` or `pureline://account?error=not_invited`,
+   `failed` or `cancelled`, with one parameter during a pending sign-in. The waiting number
+   stays on the page. Never take a server address from the link. POST JSON to
+   `/v1/account/token` without redirects, Authorization, Cookie or Origin.
+   For `app` send exactly `{"ticket":"…","verifier":"…"}`. For `app-once` add `"device":"…"`
+   with this device's own bearer token from enrollment, without the Bearer prefix. The
+   server checks the device and family together. A malformed, removed or unrelated device
+   returns 403 `not_yours`. Wrong fields, verifier, expired or repeated ticket give 400
+   `bad_ticket`. Start over on either error. A wrong verifier or rejected device spends the
+   ticket. Tickets are 43 base64url characters, valid once for at most 60 seconds and never
+   beyond the session deadline. Discard the ticket and verifier after the attempt.
+4. Success gives `{"token":"…","expires_in":N}`. N is the lifetime minus seconds elapsed
+   since the callback, including time spent waiting in the browser. Access never renews itself.
+   Send `Authorization: Bearer TOKEN` only to the family API. A second Authorization header,
+   Cookie or Origin alongside it gets 400. Use `Content-Type: application/json` for all
+   changes including DELETE. Never repeat a JSON key. On 401 `signed_out`, forget the
+   session. Sign-out everywhere, disabling and account closure end access.
+   Sign-in, ticket creation and live ticket exchanges each allow 12 per address and 120
+   total per minute. On 429 `slow_down`, wait until the next minute. Junk exchanges have a
+   separate per-address limit. A server failure returns 503 `unavailable`.
 
-The following paths are relative to `/v1/account`. Ordinary website sessions have the same family
-operations. Only the website owner session can see or answer waiting requests.
+### Family routes
+
+Paths below are relative to `/v1/account`. An `app-once` session allows only GET the account
+(one person, only that device, empty `codes`), `DELETE /devices/ID` for that device and
+`DELETE /session`. Other account actions, including sign-out everywhere or another device,
+get 403 `not_allowed`. If the device disappears or moves to another family, reading or removing
+it gets 404 `not_found`. Discard the session.
+
+Family cookies and both app sessions receive `fresh` on GET, the seconds left to make sensitive
+changes. The connection-only browser session omits it. Ask for sign-in when it reaches zero.
+Changing to `level=none`, changing to `leave=free` and removing a device require a callback
+within 600 seconds inclusive. After that expect 403 `sign_in_again`. Missing or unrelated
+targets still return 404. Repeating a setting or choosing `high`, `blocked` or `approval`
+needs no recent sign-in. Only the owner's ordinary website session can see or answer requests.
+
+Ordinary website sessions and `for=app` sessions have these family operations.
 
 - GET the account for `people`. Each has `id`, `name`, `level`, `leave`, `devices` (id, name,
   platform, joined, ref) and outstanding `codes` (ref, left). App replies omit `requests`.
@@ -60,7 +93,7 @@ operations. Only the website owner session can see or answer waiting requests.
   arrays (possibly empty), and the person's own `choice`. `PUT /people/ID/apps/APP` accepts
   and returns only `{"choice":"block"}`, `{"choice":"open"}` or `{"choice":null}`.
   Null restores each device's choice. Handle 400 `bad_choice`, 404 `unknown_app`, 404 `not_found`
-  for a missing or unrelated person, and 503 `unavailable` when the proxy cannot apply choices.
+  for a missing or unrelated person, and 503 `unavailable` when the proxy cannot apply choices or both family probe slots are busy.
 - `DELETE /session` signs out here. `DELETE /sessions` signs out everywhere, including browsers.
   Neither operation removes a device or signs out of iTorah.
 

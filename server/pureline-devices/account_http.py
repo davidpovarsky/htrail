@@ -15,6 +15,7 @@ from registry import Refused, digest
 QUESTIONS_PER_ROUND = 28
 LOGIN = "__Host-pureline-login"
 SESSION = "__Host-pureline"
+APP = "__Host-pureline-app"
 REQUEST = "__Host-pureline-request"
 SITE = Path(__file__).with_name("site")
 FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
@@ -23,7 +24,7 @@ FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
-STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "sign_in_again": 403, "not_found": 404,
+STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "not_yours": 403, "sign_in_again": 403, "not_found": 404,
           "unknown_app": 404, "slow_down": 429, "unavailable": 503}
 PERSON = r"/v1/account/people/([1-9][0-9]{0,18})"
 APP_PAGE = r"/app([.]js|[?]error=(not_invited|failed|cancelled))?"
@@ -76,6 +77,8 @@ class Website:
         self.store, self.public, self.provider, self.site = store, public, provider, site
         self.lock = threading.Lock()
         self.minute, self.counts = None, Counter()
+        self.junk = Counter()
+        self.choice_probes = threading.BoundedSemaphore(2)
 
     def follow_provider(self):
         """One bounded round: ends the management of families whose iTorah account was deleted.
@@ -109,6 +112,15 @@ class Website:
             if minute != self.minute:
                 self.minute = minute
                 self.counts.clear()
+                self.junk.clear()
+            if action == "junk":
+                # No shared budget for guesses, even when they come from many addresses.
+                if self.junk[peer] >= per_peer:
+                    raise Refused("slow_down")
+                if peer not in self.junk and len(self.junk) >= 256:
+                    del self.junk[next(iter(self.junk))]
+                self.junk[peer] += 1
+                return
             if self.counts[action] >= total or self.counts[action, peer] >= per_peer:
                 raise Refused("slow_down")
             self.counts[action] += 1
@@ -125,7 +137,8 @@ class Website:
         elif params and params != {"for": "device"}:
             raise Refused("bad_request")
         self.limit(handler, "signin", 12, 120)
-        state, verifier = self.store.start(kind == "device", params.get("challenge"), lifetime)
+        state, verifier = self.store.start(kind == "device", params.get("challenge"), lifetime,
+                                           read_cookie(handler.headers, APP))
         redirect(handler, self.provider.authorize(state, verifier), cookie(LOGIN, verifier, LOGIN_SECONDS))
 
     def finish(self, params, verifier, pending, previous):
@@ -135,8 +148,8 @@ class Website:
             cancelled = params["error"] == "access_denied" and "code" not in params
             return ("cancelled" if cancelled else "failed"), None
         identity = self.provider.exchange(params["code"], verifier)
-        device, proof, lifetime = pending
-        session = self.store.signin(*identity, device, previous, proof, lifetime)
+        device, proof, lifetime, started = pending
+        session = self.store.signin(*identity, device, previous, proof, lifetime, started)
         return ("not_invited" if session is None or isinstance(session, int) else None), session
 
     def callback(self, handler, query):
@@ -149,12 +162,13 @@ class Website:
             if pending:
                 cookies.append(cookie(LOGIN))
                 destination = "/app" if pending[1] else "/connect" if pending[0] else "/"
-                error, session = self.finish(params, verifier, pending, read_cookie(handler.headers, SESSION))
+                name = APP if pending[1] else SESSION
+                error, session = self.finish(params, verifier, pending, read_cookie(handler.headers, name))
                 if isinstance(session, int):
                     # For the page to show. Not in the address: a link could make somebody pass on another person's number.
                     cookies.append(("Set-Cookie", f"{REQUEST}={session}; Path=/; Secure; SameSite=Strict; Max-Age={LOGIN_SECONDS}"))
                 elif session:
-                    cookies.append(cookie(SESSION, *session))
+                    cookies.append(cookie(name, *session))
                 elif error == "not_invited":
                     cookies.append(cookie(REQUEST))  # an earlier number belongs to another account
         except Exception:
@@ -192,24 +206,28 @@ class Website:
             handler.answer(503, {"error": "unavailable"})
 
     def token(self, handler):
+        headers = handler.headers
         try:
-            self.limit(handler, "token", 12, 120)
-            headers = handler.headers
             if ("Cookie" in headers or "Authorization" in headers or headers.get_all("Origin") not in (None, [self.public])
                     or len(headers.get_all("Content-Type", [])) != 1 or headers.get_content_type() != "application/json"):
                 raise Refused("bad_ticket")
             body = handler.body(object_pairs_hook=unique_fields)
-            if body.keys() != {"ticket", "verifier"}:
-                raise Refused("bad_ticket")
-            result = self.store.exchange(body["ticket"], body["verifier"])
-        except Exception:
-            return handler.answer(400, {"error": "bad_ticket"})
+        except (ValueError, RecursionError):
+            self.limit(handler, "junk", 12, None)
+            raise Refused("bad_ticket") from None
+        try:
+            result = self.store.exchange(body, lambda: self.limit(handler, "token", 12, 120))
+        except Refused as exc:
+            if str(exc) == "bad_ticket":
+                self.limit(handler, "junk", 12, None)
+            raise
+        except (ValueError, RecursionError):
+            # JSON errors were handled above. A failure inside the store is a server error.
+            raise Refused("unavailable") from None
         handler.answer(200, result)
 
     def api(self, handler, devices):
         method, path, headers = handler.command, handler.path, handler.headers
-        if method == "POST" and path == "/v1/account/token":
-            return self.token(handler)
         bearer = "Authorization" in headers
         if bearer:
             if "Cookie" in headers or "Origin" in headers or len(headers.get_all("Authorization")) != 1:
@@ -218,10 +236,19 @@ class Website:
             token = authorization[7:] if authorization.startswith("Bearer ") else ""
         else:
             token = read_cookie(headers, SESSION)
+        if method == "POST" and path == "/v1/account/token":
+            if bearer:
+                self.store.request(token, "check_scope", bearer=True)
+            return self.token(handler)
         value = None
-        if method == "GET" and path == "/v1/account":
+        if method in ("GET", "POST", "DELETE") and path == "/v1/account/ticket":
+            if bearer:
+                self.store.request(token, "check_scope", bearer=True)
+                raise Refused("bad_request")
+            action = "ticket"
+        elif method == "GET" and path == "/v1/account":
             action = "family"
-        elif method == "POST" and path in ("/v1/account/people", "/v1/account/codes", "/v1/account/ticket"):
+        elif method == "POST" and path in ("/v1/account/people", "/v1/account/codes"):
             action = path.rsplit("/", 1)[1]
         elif method == "PUT" and (match := re.fullmatch(PERSON, path)):
             action, value = "person", int(match[1])
@@ -250,10 +277,12 @@ class Website:
         if method in ("PUT", "POST"):
             body = handler.body(object_pairs_hook=unique_fields)
         if action == "ticket":
-            self.limit(handler, "ticket", 12, 120)
-            if bearer or body:
-                raise Refused("bad_request")
-            return handler.answer(200, self.store.ticket(token), cookie(SESSION))
+            if method == "POST":
+                self.limit(handler, "ticket", 12, 120)
+                if body:
+                    raise Refused("bad_request")
+            result = self.store.ticket(read_cookie(headers, APP), method)
+            return handler.answer(200, result, *([] if method == "GET" else [cookie(APP)]))
         if action == "person":
             if len(body) != 1 or not body.keys() <= {"leave", "level"}:
                 raise Refused("bad_request")
@@ -265,8 +294,13 @@ class Website:
             value = (value,) if action == "apps" else (value, app, body["choice"])
             # Never hold the registry lock across a proxy round trip. Recheck ownership in the transaction.
             self.store.request(token, "check_person", value, bearer=bearer)
-            if not devices.choices_ready():
+            if not self.choice_probes.acquire(blocking=False):
                 raise Refused("unavailable")
+            try:
+                if not devices.choices_ready():
+                    raise Refused("unavailable")
+            finally:
+                self.choice_probes.release()
         if method == "POST":
             field = {"people": "name", "codes": "person", "answer": "approve"}[action]
             if body.keys() != {field}:

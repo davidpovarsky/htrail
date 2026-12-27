@@ -16,7 +16,7 @@ from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from account_http import APP_CHOICE, APP_LIST, APP_PAGE, FILES, configured
+from account_http import APP_CHOICE, APP_LIST, APP_PAGE, FILES, PERSON, configured
 from check_app_release import proxy_ready
 from registry import Refused, Registry, clean_key
 from tunnel import DNS, Tunnel
@@ -25,6 +25,7 @@ MAXIMUM_BODY = 4096
 RECEIVE_SECONDS = 10
 WORKERS = 16
 DEVICE_RESERVE = 4
+FAMILY_RESERVE = 2
 MAX_PENDING = 32
 
 
@@ -102,7 +103,8 @@ class RequestInput(io.RawIOBase):
         return self.connection.recv_into(buffer)
 
 
-APP_REQUEST = re.compile((rf"(GET {APP_PAGE}|POST /v1/account/(ticket|token)"
+APP_REQUEST = re.compile((rf"(GET {APP_PAGE}|POST /v1/account/(ticket|token)|GET /v1/account(/ticket)?"
+                          rf"|DELETE /v1/account/(session|ticket)|PUT {PERSON}"
                           rf"|GET {APP_LIST}|PUT {APP_CHOICE}) HTTP/1\.[01]\r?").encode())
 
 
@@ -161,7 +163,9 @@ class JoinServer(ThreadingHTTPServer):
     def state(self, request):
         """True for a complete device request, None while it may still become one, False for anything else."""
         try:
-            return ready_device(request, getattr(self.RequestHandlerClass, "accounts_enabled", False))
+            family = (getattr(self.RequestHandlerClass, "accounts_enabled", False)
+                      and len(self.workers) < WORKERS - DEVICE_RESERVE)
+            return ready_device(request, family)
         except (OSError, HTTPException, ValueError):
             return False
 
@@ -169,9 +173,13 @@ class JoinServer(ThreadingHTTPServer):
         # The listener alone owns admission. A partial request never blocks accept or uses
         # a reserved thread, even if its first bytes look like a device request.
         self.workers = {s: row for s, row in self.workers.items() if row[0].is_alive()}
+        # Leave the last four slots exclusively for the device routes, even during family traffic.
+        reserve = DEVICE_RESERVE
+        if getattr(self.RequestHandlerClass, "accounts_enabled", False):
+            reserve += FAMILY_RESERVE
         for request, (address, deadline) in list(self.pending.items()):
             ready = deadline > monotonic()
-            if ready and len(self.workers) >= WORKERS - DEVICE_RESERVE:
+            if ready and len(self.workers) >= WORKERS - reserve:
                 ready = self.state(request)
             if ready is None or (ready and len(self.workers) >= WORKERS):
                 continue
