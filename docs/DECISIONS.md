@@ -507,3 +507,9 @@ Append-only. Major product and architecture choices, with the alternatives that 
   permission to join again or clearing restrictions on a network error. A matching removal or correct code
   releases even if writing fails. Retry from memory until saved. Loss of both copies or both keys can require
   recovery reset. No remote override or universal code.
+
+## 2026-12-27: Families choose ordinary or supervised iPhone and iPad
+
+Offer [Screen Time or local Mac supervision](MANAGED_IPAD.md) with an explicit warning about VPN controls
+and erasure. Keep the VPN payload a proposal. **Rejected** blocking VPN creation or certificate installation
+because Pureline may need both for repair. Require a removal password and keep the generated profile in RAM.

@@ -4,6 +4,13 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Family choices for iPad and iPhone without MDM
+
+The unreleased filtering code cannot lock the system VPN switch. [Parent setup and recovery](docs/MANAGED_IPAD.md)
+now distinguish Screen Time from Mac supervision. `iosapp/managed_profile.py` temporarily generates a
+password-protected profile blocking app removal and Settings erase. Keep VPN repair, certificate installation,
+Screen Time and updates available. `iosapp/test_managed_profile.py` checks the profile and password handling.
+
 ## 2026-12-27: The last old pages on the iPad are gone
 
 Area: `iosapp/WireGuardIntegration/App/PurelineConnectionView.swift`, `PurelineHelpView.swift` (new),
