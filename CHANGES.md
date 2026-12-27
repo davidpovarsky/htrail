@@ -19,7 +19,7 @@ Area: `App/Join/PurelineDevice.swift`, `PurelineConnectionUITests.swift`, `purel
 
 - **Was:** the iPad check tested the lock's rules but never opened its screens. A preview used the device's real keychain. The Windows check
   stopped before the lock on machines where `Get-NetIPConfiguration` fails.
-- **Changed:** `PurelineLockUITests` locks, tries a wrong code and opens, and keeps pictures. A preview remembers only in memory. The Windows
+- **Changed:** `PurelineLockUITests` locks, tries a wrong code and opens, and keeps pictures. A preview remembers only in memory, the approval too. The Windows
   check finds the network card by its default route. Neither released app changes.
 - **Must not break:** a preview, which exists only in debug builds, may not read or clear a real lock.
 - **Tests:** `PurelineLockUITests`; `Tests/check_local.ps1`.

@@ -483,6 +483,9 @@ final class PurelineDevice {
         coordinator.lockFailure = locked ? PurelineCodeLock.Failure.held : nil
         membership = level.map { PurelineMembership(token: "preview", certificate: "",
                                                device: .init(name: "Preview", person: "דנה", level: $0)) }
+        #if os(iOS)
+        membership?.trusted = trusted  // locking reads it again
+        #endif
         certificateTrusted = trusted
         previewApps = level == nil ? nil : .init(undecided: "block", apps: [
             .init(id: "instagram", name: ["he": "אינסטגרם", "en": "Instagram"], choice: nil, managed: false),
