@@ -320,3 +320,35 @@ Append-only. Major product and architecture choices, with the alternatives that 
   only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
 - **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
   rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
+
+## 2026-12-27: Engine changes and recovery of remembered pictures (NOT live)
+
+- Keep the exact encrypted store. Start a new generation of memory entries and shared requests when the relay
+  reports an engine change. A switch learned during a disk lookup invalidates that lookup. Old disk rows remain
+  usable by their own engine after rollback. Embedded pictures share work by the bytes of the submitted JPEG.
+- Reject expired rows even between maintenance passes. Remove a bad row only while its contents and day still
+  match the failed lookup. Choose eviction victims inside the same transaction that deletes them.
+- **Rejected** testing engine isolation only after clearing RAM. The old test passed while the running pool could
+  still reuse an obsolete answer. Clearing RAM alone would also leave older in-flight work able to repopulate it.
+- **Rejected** overwriting every existing disk row or deleting by name alone after a failed read. Either can erase
+  a concurrent repair. The extra size check on overflow costs a scan but protects a peer's completed trim.
+- **Rejected** using a URL or a visual match to grant access. Different pictures in the private comparison shared
+  even identical perceptual hashes. Genuine copies can remove or add the very content that determines a decision.
+  Any experiment carrying a hide to smaller copies stays offline until the owner changes the existing decision.
+
+## 2026-12-27: Video recovery, MP4 delivery and H.265 concealment (NOT live)
+
+- A page slot now has a 25 s transport deadline around fetch and body consumption, allowing for the existing 20 s
+  server budget. A live approval gets one 700 ms refresh interval after refresh becomes due. A missing answer
+  then leaves the viewer blurred. A still-needed failed group can retry its original snapshot after 5 s.
+  Rejected keeping a stale allow until a reply arrives, reopening a failed cell from a different picture, and
+  retrying all historical cells. The last option would retain frames and crowd out current work.
+- At MP4 EOF, send the same final prefixes as during streaming while later verdicts are pending. Leave the
+  optional whole-video path unchanged. Rejected waiting for every verdict on short files because the initial
+  picture could wait on an unrelated failure. Rejected releasing speculative frames or increasing engine
+  concurrency. Earlier delivery helps startup but can move a wait into playback on an unbuffered client.
+- In H.265 concealment, inherited temporal motion moved previously approved edges across the replacement.
+  Disable temporal prediction and omit the collocated reference bits it controls. Reject an oversize rewrite.
+  Rejected loosening the pixel tolerance or copying an original oversize slice through.
+- Keep the cross-origin scout, two-layer routing and sampling policy unchanged pending separate review.
+  Removing a layer loses coverage, and increasing the picture interval can miss even more short scenes.

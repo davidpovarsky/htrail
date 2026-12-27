@@ -130,6 +130,7 @@ class BoundedProcessPool:
         if not 0 <= result_cache_entries <= 1024 or not 0 <= result_cache_seconds <= 3600:
             raise ValueError("invalid-result-cache-bound")
         self.coalesce = coalesce
+        self.cache_generation = object()
         self.inflight = {}
         self.cache = OrderedDict()
         self.cache_bytes = 0
@@ -158,9 +159,8 @@ class BoundedProcessPool:
         if deadline_seconds <= 0:
             self.metrics["timed_out"] += 1
             raise InspectionTimeout()
-        # Content identity, MIME and this immutable pool/runtime instance form
-        # the key. URLs, validators and client-supplied hashes are never trusted.
-        key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
+        # A relay can change engines while an earlier judgement is still in flight.
+        key = (hashlib.sha256(content).digest(), mime_type.lower().strip(), self.cache_generation)
         cached = self.cache.pop(key, None)
         if cached is not None:
             expires, size, value = cached
@@ -217,8 +217,9 @@ class BoundedProcessPool:
             return
         decision = result.get("decision", {})
         if (self.closed or not self.cache_limit or not self.cache_entries
+                or key[2] is None or key[2] is not self.cache_generation
                 or decision.get("action") not in {"allow", "blur", "replace"}
-                or not decision.get("modelEvidenceComplete")):
+                or decision.get("modelEvidenceComplete") is not True):
             return
         encoded = json.dumps(result, separators=(",", ":")).encode()
         size = len(encoded)

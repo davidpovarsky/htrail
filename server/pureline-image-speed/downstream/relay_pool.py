@@ -111,22 +111,34 @@ class RelayPool(BoundedProcessPool):
         self.capacity = slots
         self.frames = RelaySlot(token)
         self.store = store
-        self.engine = None
+        self._engine = None
+        self.cache_generation = None
+
+    @property
+    def engine(self):
+        return self._engine
+
+    @engine.setter
+    def engine(self, value):
+        if value != self._engine:
+            self._engine = value
+            self.cache_generation = object() if value else None
 
     async def stored(self, content, mime_type):
         """An earlier answer of the current engine, or None."""
+        generation = self.cache_generation
         known = self.store and await self.store.get(self.engine, content, mime_type)
-        if not known:
+        if not known or generation is not self.cache_generation:
             return None
         self.metrics["store_hits"] += 1
         known["cache_hit"] = True
         known["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0}
         return known
 
-    def learn(self, slot, content, mime_type, result):
-        # The GPU names its own engine with every answer, so answers of another engine
-        # are never reused, whatever the release files say.
-        self.engine = slot.engine
+    def learn(self, slot, content, mime_type, result, generation):
+        # A late reply from before a switch must not switch the pool back.
+        if generation is self.cache_generation:
+            self.engine = slot.engine
         if self.store is not None:
             self.store.put(slot.engine, content, mime_type, result)
 
@@ -144,8 +156,9 @@ class RelayPool(BoundedProcessPool):
         if result is None:
             # Its own slot: calls overlap, and each must report its own engine.
             slot = RelaySlot(self.frames.token)
+            generation = self.cache_generation
             result = await slot.exchange(content, mime_type, wave)
-            self.learn(slot, content, mime_type, result)
+            self.learn(slot, content, mime_type, result, generation)
         return result
 
     async def warm_up(self, timeout=60.0):
@@ -185,9 +198,10 @@ class RelayPool(BoundedProcessPool):
             known = await self.stored(content, mime_type)
             if known is not None:
                 return known
+            generation = self.cache_generation
             async with asyncio.timeout(self.timeout):
                 result = await self._exchange_after_restart(worker, content, mime_type)
-            self.learn(worker, content, mime_type, result)
+            self.learn(worker, content, mime_type, result, generation)
             result["pureline_timings"] = {
                 "pool_wait_ms": 0,
                 "worker_ms": round((asyncio.get_running_loop().time() - started) * 1000, 3)}

@@ -22,6 +22,7 @@ import time
 import zlib
 from collections import OrderedDict
 from pathlib import Path
+from weakref import WeakValueDictionary
 
 from mitmproxy import ctx, http
 
@@ -201,6 +202,7 @@ class PurelineVideo:
         self.classify = classify
         self.slots = asyncio.Semaphore(PARALLEL_FRAMES)
         self.picture_slots = asyncio.Semaphore(PARALLEL_PICTURES)
+        self.picture_locks = WeakValueDictionary()
         self.known = OrderedDict()
         self.counts = {}
         self.limit = WholeVideo()
@@ -256,35 +258,54 @@ class PurelineVideo:
         flow.response = self.reply(200, answer)
 
     async def picture(self, flow, body):
-        key, now = hashlib.sha256(body).digest(), time.monotonic()
-        action, until = self.known.get(key, (None, 0))
-        if until < now:
-            try:
-                async with asyncio.timeout(PICTURE_SECONDS):
-                    async with self.picture_slots:
-                        action = await self.verdict(body, remember=True)
-            except Exception:
-                self.count("picture_failure")
-                flow.response = self.reply(503, {"action": "error"})  # stays blurred
-                return
-            self.known[key] = (action, now + KNOWN_SECONDS)
-            if len(self.known) > KNOWN_PICTURES:
-                self.known.popitem(last=False)
+        digest = hashlib.sha256(body).digest()
+        try:
+            async with asyncio.timeout(PICTURE_SECONDS):
+                # Duplicate uploads wait outside the six GPU places. A cancelled
+                # owner releases the lock so the next waiter can retry.
+                async with self.picture_locks.setdefault(digest, asyncio.Lock()):
+                    action = await self.picture_action(digest, body)
+        except Exception:
+            self.count("picture_failure")
+            flow.response = self.reply(503, {"action": "error"})  # stays blurred
+            return
         self.count("picture_" + action)
         flow.response = self.reply(200, {"action": action})
 
+    async def picture_action(self, digest, body):
+        if self.classify is None:
+            images = ctx.master.addons.get("purelineverifiedfilter")
+            if images is None or not images._ready():
+                raise RuntimeError("runtime not ready")
+            generation = images.pool.cache_generation
+        else:
+            generation = self.classify
+        key = (generation, digest)
+        action, until = self.known.get(key, (None, 0))
+        if until > time.monotonic():
+            return action
+        async with self.picture_slots:
+            action, complete = await self.verdict(body, remember=True)
+        if generation is not None and complete:
+            self.known[key] = (action, time.monotonic() + KNOWN_SECONDS)
+            if len(self.known) > KNOWN_PICTURES:
+                self.known.popitem(last=False)
+        return action
+
     async def verdict(self, body, remember=False):
         if self.classify is not None:
-            return await self.classify(body)
+            action = await self.classify(body)
+            return (action, True) if remember else action
         images = ctx.master.addons.get("purelineverifiedfilter")
         if images is None or not images._ready():
             raise RuntimeError("runtime not ready")
         value = await images.pool.inspect_frame(body, "image/jpeg", images.admission.waves.current,
                                                  remember=remember)
         action = value["decision"]["action"]
-        if action == "allow" and value["decision"].get("modelEvidenceComplete") is not True:
+        complete = value["decision"].get("modelEvidenceComplete") is True
+        if action == "allow" and not complete:
             raise RuntimeError("incomplete evidence")
-        return action
+        return (action, complete) if remember else action
 
     @staticmethod
     def reply(status, value):

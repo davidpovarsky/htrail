@@ -219,10 +219,12 @@ class Gate:
             self.waiting.popleft()
             yield p
 
-    async def finish(self):
+    async def finish(self, flush=None):
         if self.batch_group():
             await self.end_group()
         while self.verdicts:
+            if flush:
+                await flush()
             await self.wait_one()
 
     def cancel(self):
@@ -365,9 +367,15 @@ class Mp4Cleaner:
         self.base += len(out)
         return out
 
-    async def end(self):
+    async def end(self, send=None):
+        async def flush():
+            # A short movie may fit in one read. Release only the same final
+            # prefix as feed(), even when later judgments are still pending.
+            if data := self.take():
+                await send(data)
+
         if self.gate:
-            await self.gate.finish()
+            await self.gate.finish(flush if send else None)
         out = self.take()
         if self.data and (self.todo or self.gate and self.gate.waiting):
             # Cut off inside a picture: those bytes were never judged.

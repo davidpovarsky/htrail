@@ -4,6 +4,7 @@ import json
 import sys
 import zlib
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from mitmproxy.test import tflow, tutils
@@ -133,6 +134,50 @@ def test_embedded_picture_fails_closed_and_only_answers_are_remembered():
     assert ask(b"1") == ask(b"1") == (200, "blur")
     assert ask(b"2") == (200, "allow")
     assert not answers
+
+
+@pytest.mark.parametrize("switch", [True, False])
+def test_embedded_picture_rechecks_changed_engine_or_incomplete_answer(monkeypatch, switch):
+    calls = []
+
+    async def inspect(*args, **kwargs):
+        calls.append(pool.engine)
+        return {"decision": {"action": "allow" if switch and pool.engine == "one" else "blur",
+                             "modelEvidenceComplete": switch or len(calls) > 1}}
+
+    pool = SimpleNamespace(engine="one", inspect_frame=inspect)
+    images = SimpleNamespace(pool=pool, _ready=lambda: True,
+                             admission=SimpleNamespace(waves=SimpleNamespace(current=0)))
+    monkeypatch.setattr(v, "ctx", SimpleNamespace(master=SimpleNamespace(
+        addons={"purelineverifiedfilter": images})))
+    addon = v.PurelineVideo()
+    pool.cache_generation = object()
+    for i in range(2):
+        if i and switch:
+            pool.engine = "two"
+            pool.cache_generation = object()
+        flow = frame(path=v.PICTURE_PATH)
+        asyncio.run(addon.request(flow))
+        assert flow.response.json()["action"] == ("allow" if switch and not i else "blur")
+    assert len(calls) == 2
+
+
+def test_overlapping_embedded_pictures_share_one_judgement():
+    calls = []
+
+    async def classify(body):
+        calls.append(body)
+        await asyncio.sleep(0)
+        return "blur"
+
+    async def run_together():
+        addon = v.PurelineVideo(classify)
+        flows = [frame(path=v.PICTURE_PATH) for _ in range(20)]
+        await asyncio.gather(*(addon.request(flow) for flow in flows))
+        assert all(f.response.json()["action"] == "blur" for f in flows)
+        assert len(calls) == 1
+
+    asyncio.run(run_together())
 
 
 def test_embedded_pictures_are_hidden_before_any_script_runs():

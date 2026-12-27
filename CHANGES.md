@@ -4,6 +4,44 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep remembered picture answers valid through engine changes and disk faults (NOT live)
+
+Area: `server/pureline-verdict-cache/`, `server/pureline-image-speed/`, and the embedded-picture cache
+in `server/pureline-video/video_addon.py`.
+
+- **Was:** after observing a new engine the proxy could still use the previous engine's answer in memory or join
+  its unfinished request. Embedded pictures had a separate hour of answers, including incomplete hides. Twenty
+  overlapping uploads could make twenty calls. The disk store could revive an expired answer between sweeps,
+  keep an unreadable row instead of a fresh answer, or retain a write lock after eviction failed.
+- **Changed:** separate ordinary and embedded answers by the engine currently known to the proxy. Ignore a late disk
+  hit across a switch and prevent a late worker from restoring the prior engine. Remember only complete decisions with
+  a known engine. Serialize simultaneous requests for the same embedded JPEG and check again after waiting.
+  Check age on every lookup, discard only the same expired or damaged row and roll back failed trims.
+- **Why:** an obsolete allow can show a picture the current engine hides. Repeated work and stuck writes waste
+  inspection capacity. An unannounced remote change remains invisible until the proxy learns about it.
+- **Must not break:** exact content, MIME and engine separation, encrypted disk format, day 90 hits, failure retries,
+  per-device routing, cancellation or the separate uncached video frame path. No likeness matching or level changes.
+  The separate two-process startup fix is still on the parts branch.
+- **Tests:** `Store` in `test_verdict_store.py`, `Pool` in `test_image_speed.py` and the embedded-picture checks
+  in `test_video_addon.py`.
+
+## 2026-12-27: Recover a stalled video check and release decided MP4 pictures sooner (NOT live)
+
+Area: `server/pureline-video/` and `server/pureline-video-apps/`.
+
+- A lost frame response could hold a browser slot and a previous live approval indefinitely. Bound the request
+  and body read to 25 seconds, resolve canvas errors as unknown and expire a live allow after two refresh intervals.
+  An active loop stuck after four failures retries the same snapshot after five seconds. Keep only one delayed
+  retry per player. Never clear an unknown group or use a later picture for that retry.
+- A short MP4 could wait for the final verdict before sending its first approved picture. At EOF drain only
+  prefixes the existing gate has finalized, through the same range writer. Preserve the whole-video path,
+  ordering, length, offsets, keyframe and failure rules. A slow engine can still starve an unbuffered player.
+- Hidden H.265 slices could carry motion forward. Disable temporal motion prediction in replacements and remove
+  its associated fields. Refuse a replacement that cannot fit instead of returning an original slice.
+  Preserve visible pictures and keep every successful rewrite the same size.
+- Tests include `e2e_check.py` (recovery), `test_gateway.py` (delayed tail), and `test_blank.py` (H.265
+  multi-slice motion and size failure). No change to models, levels, cover appearance or the default whole-video rule.
+
 ## 2026-12-27: Renew the proxy's revocation list while it runs (live since 2026-12-27, v19)
 
 Area: `server/pureline-smart-compat/pureline_health.py`, `downstream/pureline_addon_candidate.py`.

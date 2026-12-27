@@ -130,3 +130,51 @@ def test_no_verdict_means_hidden(site):
         raise RuntimeError
     red, green, count = look(drive(site, lambda get: get("/a.mp4"), broken)[2])
     assert not red and not green and count == 250
+
+
+def test_short_movie_sends_only_decided_prefix_while_last_answer_waits(tmp_path, monkeypatch):
+    """A small file can reach EOF before even the first verdict."""
+    path = tmp_path / "short.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "color=lime:s=160x96:r=20:d=2,drawbox=color=red:t=fill:enable='gte(t,1.2)'",
+                    "-c:v", "libx264", "-movflags", "+faststart", "-bf", "0", "-sc_threshold", "0",
+                    "-g", "20", str(path)], check=True)
+    header, prefix, release = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    original = gateway.Gateway.stream
+
+    async def stream(self, *args):
+        out = await original(self, *args)
+        write = out.write
+
+        async def record(data):
+            await write(data)
+            if not release.is_set():
+                sent.extend(data)
+                (prefix if header.is_set() else header).set()
+
+        out.write = record
+        return out
+
+    monkeypatch.setattr(gateway.Gateway, "stream", stream)
+    sent = bytearray()
+
+    async def judge(body):
+        if await classify(body) != "allow":
+            await release.wait()
+            return "blur"
+        await header.wait()
+        return "allow"
+
+    async def work(get):
+        task = asyncio.create_task(get("/short.mp4"))
+        try:
+            await asyncio.wait_for(prefix.wait(), timeout=3)
+            assert len(sent) < path.stat().st_size
+        finally:
+            release.set()
+            response = await task
+        return response[2]
+
+    data = drive(tmp_path, work, judge)
+    red, green, count = look(data)
+    assert len(data) == path.stat().st_size and not red and green and count == 40

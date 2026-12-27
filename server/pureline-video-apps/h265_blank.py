@@ -224,6 +224,9 @@ class Blanker265:
                         r.ue()
             if s["mvp"]:
                 mvp = r.u(1)
+                # A hidden skip block must not inherit motion from the last visible frame.
+                # Remove the associated collocated reference fields below as well.
+                cuts.append((r.at - 1, r.at, "0"))
         sao = 0
         if s["sao"]:
             sao = r.u(2)
@@ -245,9 +248,11 @@ class Blanker265:
             if p["init_flag"]:
                 init = r.u(1)
             if mvp:
+                at = r.at
                 near = r.u(1) if both else 1
                 if refs[0 if near else 1] > 1:
                     r.ue()
+                cuts.append((at, r.at, ""))
             if p["weighted"] and not both or p["bipred"] and both:
                 at = r.at
                 r.ue(), r.se()
@@ -411,5 +416,7 @@ class Blanker265:
             text += "0" * (-len(text) % 8)
             head = int(text, 2).to_bytes(len(text) // 8, "big")
             new = nal[:2] + escape(head + b"".join(parts))
-            out.append(new if len(new) <= len(nal) else nal)
+            if len(new) > len(nal):
+                raise Unsupported("hidden slice too large")
+            out.append(new)
         return out
