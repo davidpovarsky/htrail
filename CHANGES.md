@@ -4,6 +4,32 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Prepare enrollment for a return to v21 (NOT live)
+
+- **Was** activation changed the join path but kept arguments that could prevent the previous service from starting.
+- **Changed** read both releases' argument declarations before stopping services. Keep compatible options and prepare
+  a checked rollback unit with the previous release's own Caddy block. Verify the saved inputs again on recovery.
+- **Why** accounts can be enabled by hand after the first switch. Editing the active unit cannot repair a saved unit.
+- **Must not break** keep enrollment paired with its proxy, retain supported settings and leave both databases in place.
+- **Tests** exercise both upgrade orders, the deployed parser at `38ae8e5`, incompatible commands and a damaged block.
+
+## 2026-12-27 — Preserve neighboring Caddy sites during a switch (NOT live)
+
+- **Was** text conversion changed other sites' line endings and an edit during service checks could be overwritten.
+- **Changed** splice the marked bytes, lock the open file and compare its contents and inode immediately before writing.
+- **Why** several projects share the bind-mounted file.
+- **Must not break** keep every byte outside the markers and restore the original bytes after a short write.
+- **Tests** cover mixed line endings, non-text bytes, a concurrent edit, open, restore and a short write.
+
+## 2026-12-27 — Stage the website and release paths from source (NOT live)
+
+- **Was** staging inherited the previous website and release names were repeated across scripts, units and configuration.
+- **Changed** require all three account modules and eight public assets together. Render the staged configuration,
+  catalogue unit and checks from the pair in `server/pureline-smart-compat/release_names.py`. Environment switches use the staged checks.
+- **Why** a partial checkout must fail instead of shipping stale files or using another release's paths.
+- **Must not break** releases without accounts need no website. Recovery uses the names saved with each attempt.
+- **Tests** change the release name, drop each required file, exclude stale and private files and verify manifest hashes.
+
 ## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 
 Area: `server/pureline-smart-compat/network_policy.py`.

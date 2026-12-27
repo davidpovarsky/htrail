@@ -9,11 +9,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+from release_names import NAME, PREVIOUS, work_name
+
 B = Path("/srv/pureline-poc")
-NAME = "20261227-v21-refused"
-PREV = B / "releases/20261227-v20-gateway"
+PREV = B / "releases" / PREVIOUS
 REL = B / "releases" / NAME
-WORK = B / "modal-client/v21-refused-20261227"
+WORK = B / "modal-client" / work_name(NAME)
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
          "company-families.json", "build_cloudflare_catalog.py", "pureline-catalog.service", "pureline-catalog.timer",
          "recover_release.py", "refused_addresses.py", "refusal_store.py", "opening_store.py",
@@ -25,6 +26,8 @@ RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py", "downstream/process_pool.py"]
 MEMORY = ["downstream/verdict_store.py"]
 DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "check_live.py", "check_app_release.py", "open_choices.py"]
+ACCOUNTS = ["accounts.py", "account_http.py", "provider.py"]
+SITE = ["index.html", "connect.html", "join.html", "account.js", "connect.js", "join.js", "account.css", "qr.js"]
 VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
         "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]
@@ -32,17 +35,47 @@ APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_inde
 GATE_ENV = B / "video-gate/venv-2"
 GATE_PINS = ["av==19.1.0", "numpy==2.3.5", "aiohttp==3.14.5", "pillow==13.0.0"]
 
+
+def copy_source(source, target):
+    if source.name in ("production.toml", "pureline-catalog.service", "smart_compat_test_suite.py"):
+        data = source.read_bytes().replace(b"@RELEASE@", NAME.encode()).replace(b"@WORK@", WORK.name.encode())
+        target.write_bytes(data)
+    else:
+        shutil.copyfile(source, target)
+
+
+def device_files(devices):
+    service = (devices / "service.py").read_text()
+    if not ("account_http" in service or "--accounts-db" in service or any((devices / f).exists() for f in ACCOUNTS)):
+        return DEVICES
+    files = DEVICES + ACCOUNTS + ["site/" + name for name in SITE]
+    for name in files:
+        if not (devices / name).is_file():
+            raise FileNotFoundError(devices / name)
+    return files
+
+
+def ignore_previous(folder, names):
+    skip = {"__pycache__", "runtime-manifest.json"}
+    if Path(folder) == PREV:
+        skip.update(["site", *ACCOUNTS])
+    return skip.intersection(names)
+
+
 assert os.geteuid() == 0
 src = Path(sys.argv[1]).resolve()
 live = Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf").read_text()
 assert NAME not in live, "refusing to modify the live release"
+devices = device_files(src / "pureline-devices")
 if REL.exists():
     shutil.rmtree(REL)  # An earlier staging attempt; checked above that it is not live.
-shutil.copytree(PREV, REL, ignore=shutil.ignore_patterns("__pycache__", "runtime-manifest.json"))
+shutil.copytree(PREV, REL, ignore=ignore_previous)
+if "accounts.py" in devices:
+    (REL / "site").mkdir()
 for folder, names in (("pureline-smart-compat", SMART), ("pureline-siglip2", SIGLIP_STAGE), ("pureline-relay-recovery", RELAY), ("pureline-image-speed", SPEED), ("pureline-video", VIDEO),
-                      ("pureline-video-apps", APPS), ("pureline-verdict-cache", MEMORY), ("pureline-devices", DEVICES)):
+                      ("pureline-video-apps", APPS), ("pureline-verdict-cache", MEMORY), ("pureline-devices", devices)):
     for name in names:
-        shutil.copyfile(src / folder / name, REL / name)
+        copy_source(src / folder / name, REL / name)
 shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py", REL / "wireguard_lifecycle.py")
 shutil.copyfile(src.parent / "deploy/pureline-devices-join/Caddyfile.block", REL / "Caddyfile.block")
 for p in [REL, *REL.rglob("*")]:
@@ -55,7 +88,7 @@ for d in (B / "cache" / NAME, B / "diagnostics" / NAME, WORK):
     os.chown(d, uid, gid)
     os.chmod(d, 0o750)
 for name in ("smart_compat_test_suite.py", "test_crl_renewal.py", "test_tls_catalog.py"):
-    shutil.copyfile(src / "pureline-smart-compat" / name, WORK / name)
+    copy_source(src / "pureline-smart-compat" / name, WORK / name)
     os.chmod(WORK / name, 0o644)
 
 if not (GATE_ENV / "ready").exists():

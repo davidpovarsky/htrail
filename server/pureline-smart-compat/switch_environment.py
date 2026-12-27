@@ -13,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 
+from release_names import work_name
+
 B = pathlib.Path("/srv/pureline-poc")
 CONF = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 UNIT = "pureline-poc.service"
@@ -61,6 +63,8 @@ def main(old, new, work):
     assert os.geteuid() == 0 and old != new and all(p.parent == B and (p / "bin/mitmdump").is_file() for p in (old, new))
     before = CONF.read_text()
     release, = set(re.findall(r"releases/([^/]+)/", before))
+    suite = B / "modal-client" / work_name(release) / "smart_compat_test_suite.py"
+    assert suite.is_file(), "missing staged release checks"
     manifest = json.loads((B / "releases" / release / "runtime-manifest.json").read_text())["identity"]
     assert f"PURELINE_RUNTIME_MANIFEST_ID={manifest}\n" in before
     staged = json.loads((work / "staging-receipt.json").read_text())
@@ -77,7 +81,7 @@ def main(old, new, work):
         install(after)
         run("systemctl", "restart", UNIT)
         run("runuser", "-u", "chatgpt-agent", "--", "env", f"PURELINE_VENV={new}", f"PURELINE_TEST_OUT={work}",
-            str(new / "bin/python"), "-B", str(pathlib.Path(__file__).with_name("smart_compat_test_suite.py")),
+            str(new / "bin/python"), "-B", str(suite),
             "production", timeout=180)
         live = state(UNIT)
         assert live["ActiveState"] == "active" and live["NRestarts"] == "0"

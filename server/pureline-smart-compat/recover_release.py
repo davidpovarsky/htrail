@@ -149,6 +149,9 @@ def restore_catalog():
 def recover():
     if not active.exists() or active.read_text() != str(back):
         raise SystemExit("finished or superseded attempt, no services touched")
+    for source, digest in ((old / "service.py", plan["service"]), (back / "rollback-join.caddy", plan["block"])):
+        if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+            raise RuntimeError("rollback join inputs changed")
     for unit in (proxy, relay, gate, join):
         restore(unit, check=True)
         if results.get(unit) == "ok" and not running(unit, old):

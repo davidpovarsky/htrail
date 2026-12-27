@@ -1,4 +1,6 @@
-"""Atomic activation for 20261227-v21-refused with automatic rollback on failure."""
+"""Atomic activation with automatic rollback on failure."""
+import argparse
+import ast
 import datetime
 import fcntl
 import hashlib
@@ -8,17 +10,20 @@ import pathlib
 import pwd
 import re
 import runpy
+import shlex
 import subprocess
 import sys
 import tempfile
 
+from release_names import NAME, PREVIOUS, work_name
+
 B = pathlib.Path("/srv/pureline-poc")
-REL = B / "releases/20261227-v21-refused"
-PREV = B / "releases/20261227-v20-gateway"
+REL = B / "releases" / NAME
+PREV = B / "releases" / PREVIOUS
 STATE = B / "tls-state"
-S = B / "modal-client/v21-refused-20261227"
+S = B / "modal-client" / work_name(NAME)
 ACTIVE = B / "rollback/active"
-BACK = B / "rollback/20261227-v21-refused"
+BACK = B / "rollback" / NAME
 M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
 R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
 
@@ -31,7 +36,7 @@ engine = staging["integration"]["engine"]
 if not isinstance(engine, str) or not re.fullmatch("[0-9a-f]{64}", engine):
     raise RuntimeError("staged engine fingerprint missing")
 
-assert "20261227-v21-refused" not in M.read_text(), "already active"
+assert NAME not in M.read_text(), "already active"
 assert f"releases/{PREV.name}/" in M.read_text(), f"this release only follows {PREV.name}"
 if not re.search(r"(?m)^ExecStart=\S+ -B " + re.escape(str(PREV / "modal_relay.py")) + r"$", R.read_text()):
     raise RuntimeError("rollback requires the previous release's own relay")
@@ -101,13 +106,13 @@ proposed_main = f"""[Unit]
 Wants=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-net.service
 
-# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine (20261227-v21-refused).
+# Cold-start handling, Cloudflare catalog + Modal EU T4 V6 filtering engine ({NAME}).
 [Service]
 Environment=PYTHONDONTWRITEBYTECODE=1
 UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
 Environment=PURELINE_EXPECTED_ENGINE={engine}
-Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/transport.json
+Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/{NAME}/transport.json
 Environment=PURELINE_OPENINGS_PATH={STATE}/openings.json
 Environment=PURELINE_REFUSED_ADDRESSES_PATH={STATE}/refused.json
 Environment=PURELINE_DEVICES_DB=/srv/pureline-poc/devices/devices.sqlite3
@@ -115,14 +120,14 @@ Environment=PURELINE_DEVICES_DB=/srv/pureline-poc/devices/devices.sqlite3
 PrivateDevices=no
 DevicePolicy=closed
 DeviceAllow=/dev/net/tun rw
-Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/transport-lifecycle.json
+Environment=PURELINE_TRANSPORT_LIFECYCLE_PATH=/srv/pureline-poc/diagnostics/{NAME}/transport-lifecycle.json
 ExecStartPre=
-ExecStartPre=/srv/pureline-poc/.venv-20261226b/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/verify_release.py
+ExecStartPre=/srv/pureline-poc/.venv-20261226b/bin/python -B {REL}/verify_release.py
 ExecStart=
-ExecStart=/srv/pureline-poc/.venv-20261226b/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config=/srv/pureline-poc/releases/20261227-v21-refused/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s /srv/pureline-poc/releases/20261227-v21-refused/device_addon.py -s /srv/pureline-poc/releases/20261227-v21-refused/media_route.py -s /srv/pureline-poc/releases/20261227-v21-refused/modal_addon.py -s /srv/pureline-poc/releases/20261227-v21-refused/video_addon.py -s /srv/pureline-poc/releases/20261227-v21-refused/network_policy.py -s /srv/pureline-poc/releases/20261227-v21-refused/transport_diagnostics_v3.py -s /srv/pureline-poc/releases/20261227-v21-refused/pureline_health.py -s /srv/pureline-poc/releases/20261227-v21-refused/wireguard_lifecycle.py
+ExecStart=/srv/pureline-poc/.venv-20261226b/bin/mitmdump --mode wireguard@51820 --mode regular@127.0.0.1:18530 --mode tun:pltun0 --listen-host 0.0.0.0 --set confdir=/srv/pureline-poc/wg-profile --set local_image_filter_config={REL}/production.toml --set flow_detail=0 --set connection_strategy=lazy --set ssl_insecure=false --set pureline_http3_mode=tcp --set pureline_quic_fast_reject=true -q -s {REL}/device_addon.py -s {REL}/media_route.py -s {REL}/modal_addon.py -s {REL}/video_addon.py -s {REL}/network_policy.py -s {REL}/transport_diagnostics_v3.py -s {REL}/pureline_health.py -s {REL}/wireguard_lifecycle.py
 """.encode("utf-8")
 
-proposed_relay = """[Unit]
+proposed_relay = f"""[Unit]
 StartLimitIntervalSec=600
 StartLimitBurst=2
 [Service]
@@ -130,7 +135,7 @@ Environment=MODAL_CONFIG_PATH=/home/chatgpt-agent/.modal.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
 ExecStart=
-ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/modal_relay.py
+ExecStart=/srv/pureline-poc/modal-client/.venv/bin/python -B {REL}/modal_relay.py
 Restart=on-failure
 RestartSec=20
 MemoryMax=512M
@@ -138,12 +143,12 @@ CPUQuota=50%
 TasksMax=120
 TimeoutStopSec=10
 TimeoutStartSec=135
-ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/relay_wait.py
+ExecStartPost=/srv/pureline-poc/modal-client/.venv/bin/python -B {REL}/relay_wait.py
 """.encode("utf-8")
 
 G = pathlib.Path("/etc/systemd/system/pureline-video-gate.service")
 previous_gate = G.read_bytes() if G.exists() else None
-proposed_gate = """[Unit]
+proposed_gate = f"""[Unit]
 Description=Pureline loopback video filter for native apps
 After=network-online.target pureline-modal-relay.service
 
@@ -151,10 +156,10 @@ After=network-online.target pureline-modal-relay.service
 Type=simple
 User=chatgpt-agent
 Group=chatgpt-agent
-WorkingDirectory=/srv/pureline-poc/releases/20261227-v21-refused
+WorkingDirectory={REL}
 Environment=PYTHONDONTWRITEBYTECODE=1
 UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
-ExecStart=/srv/pureline-poc/video-gate/venv-2/bin/python -B /srv/pureline-poc/releases/20261227-v21-refused/gateway.py
+ExecStart=/srv/pureline-poc/video-gate/venv-2/bin/python -B {REL}/gateway.py
 Restart=always
 RestartSec=2
 TimeoutStopSec=5
@@ -188,17 +193,72 @@ def install_catalog():
     run(["systemctl", "is-active", "--quiet", timer.name], 15)
 
 
+class JoinParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise RuntimeError(f"invalid join arguments for {self.prog}: {message}")
+
+
+def join_parser(folder):
+    # Read the literal declarations in main(), including its loop of required names.
+    # Never import the service, open the registry or start the tunnel as root.
+    tree = ast.parse((folder / "service.py").read_bytes())
+    [main] = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main"]
+    parser = JoinParser(prog=folder.name, add_help=False, allow_abbrev=False)
+    accepted = set()
+    for stmt in main.body:
+        if isinstance(stmt, ast.Assign):
+            if isinstance(stmt.value, ast.Call) and getattr(stmt.value.func, "attr", None) == "parse_args":
+                return parser, accepted
+            continue
+        if isinstance(stmt, ast.For):
+            names = ast.literal_eval(stmt.iter)
+            [stmt] = stmt.body
+        elif isinstance(stmt, ast.Expr):
+            names = None
+        else:
+            continue
+        call = stmt.value
+        if not isinstance(call, ast.Call) or getattr(call.func, "attr", None) != "add_argument":
+            continue
+        kwargs = {kw.arg: int if isinstance(kw.value, ast.Name) and kw.value.id == "int"
+                  else ast.literal_eval(kw.value) for kw in call.keywords}
+        for name in names or [ast.literal_eval(call.args[0])]:
+            parser.add_argument(name, **kwargs)
+            accepted.add(name)
+    raise RuntimeError(f"cannot find argument parser in {folder}/service.py")
+
+
+def join_units(unit):
+    [command] = re.findall(r"^ExecStart=(.*)$", unit, re.M)
+    match = re.fullmatch(r"/usr/bin/python3 -B (\S+)/service\.py (.+)", command)
+    if not match or pathlib.Path(match[1]) not in (PREV, B / "releases/20261227-v19-renewal"):
+        raise RuntimeError("unexpected previous join release")
+    arguments = match[2]
+    current, _ = join_parser(REL)
+    current.parse_args(shlex.split(arguments))
+    previous, accepted = join_parser(PREV)
+    # Keep the original quoting of each --option value or --option=value pair.
+    options = re.split(r"\s+(?=--)", arguments.strip())
+    kept = [part for part in options if shlex.split(part)[0].partition("=")[0] in accepted]
+    rollback = arguments if kept == options else " ".join(kept)
+    previous.parse_args(shlex.split(rollback))
+
+    def render(folder, args):
+        line = f"ExecStart=/usr/bin/python3 -B {folder}/service.py {args}"
+        return re.sub(r"^ExecStart=.*$", lambda _: line, unit, flags=re.M)
+
+    return match[1], render(REL, arguments), render(PREV, rollback)
+
+
 NET = G.with_name("pureline-devices-net.service")
 JOIN = G.with_name("pureline-devices-join.service")
 [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (REL / "Caddyfile.block").read_text(), re.M)
 old_join = JOIN.read_text()
-[old_folder] = re.findall(r"^ExecStart=/usr/bin/python3 -B (\S+)/service\.py ", old_join, re.M)
-if pathlib.Path(old_folder) not in (PREV, B / "releases/20261227-v19-renewal"):
-    raise RuntimeError("unexpected previous join release")
-# Keep the original for diagnosis. Rollback must pair enrollment with the previous proxy.
+old_folder, expected_join, rollback_join = join_units(old_join)
 (BACK / "original-join.service").write_text(old_join)
-(BACK / "rollback-join.service").write_text(old_join.replace(old_folder + "/service.py ", str(PREV / "service.py") + " "))
-expected_join = old_join.replace(old_folder + "/service.py ", str(REL / "service.py") + " ")
+(BACK / "rollback-join.service").write_text(rollback_join)
+(BACK / "rollback-join.caddy").write_bytes((PREV / "Caddyfile.block").read_bytes())
+
 
 def probe(url):
     return run(["curl", "-q", "--noproxy", "*", "-s", "-o", "/dev/null", "-w", "%{http_code}",
@@ -232,7 +292,9 @@ def prepare_recovery():
             raise RuntimeError("unfinished activation, resume " + str(previous / "rollback.py"))
         (BACK / "previous-active").write_text(str(previous))
     run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "prepare", "-", str(BACK)], 120)
-    [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "previous-join.caddy").read_text(), re.M)
+    [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "rollback-join.caddy").read_text(), re.M)
+    if JOIN.read_text() != old_join or (BACK / "previous-join.service").read_text() != old_join:
+        raise RuntimeError("join unit changed during preparation")
     rb_path.write_bytes((REL / "recover_release.py").read_bytes())
     rb_path.chmod(0o700)
     flags, files = {}, {}
@@ -264,7 +326,8 @@ def prepare_recovery():
             sync(item)
         sync(BACK)
         sync(BACK.parent)
-        plan = dict(old=str(PREV), new=str(REL), host=old_host, files=files, flags=flags)
+        plan = dict(old=str(PREV), new=str(REL), host=old_host, files=files, flags=flags,
+                    service=sha(PREV / "service.py"), block=sha(BACK / "rollback-join.caddy"))
         install_atomic(json.dumps(plan).encode(), BACK / "complete.json")
         sync(BACK)
         install_atomic(str(BACK).encode(), ACTIVE)

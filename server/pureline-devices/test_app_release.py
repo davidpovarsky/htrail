@@ -1,10 +1,12 @@
 """Release checks use only fake connections here, never the public join address."""
+import argparse
 import contextlib
 import fcntl
 import io
 import json
 import os
 import pwd
+import shlex
 import shutil
 import sys
 import re
@@ -20,6 +22,15 @@ from unittest.mock import Mock, patch
 import check_app_release as release
 import open_choices
 from registry import app_catalog
+
+SMART = Path(__file__).resolve().parents[1] / "pureline-smart-compat"
+with patch.object(sys, "path", [str(SMART), *sys.path]):
+    import release_names
+
+OLD, NEW = release_names.PREVIOUS, release_names.NAME
+STALE = "20261227-v19-renewal"
+ACCOUNT_ARGS = ' --accounts-db "/data/parent accounts" --public=https://join.example --client-id ID --public-key /key --signups invited'
+
 
 
 class Release(unittest.TestCase):
@@ -94,12 +105,12 @@ class Opening(unittest.TestCase):
     BLOCK = "# BEGIN PURELINE DEVICE JOIN\n{}\n# END PURELINE DEVICE JOIN\n"
 
     def test_only_our_part_of_the_shared_files_changes(self):
-        text = "other.example {\n}\n" + self.BLOCK.format("old") + "last.example {\n}\n"
-        changed = open_choices.with_block(text, self.BLOCK.format(r"new \1"))
-        self.assertEqual(changed, text.replace("old", r"new \1"))
-        for bad in ("nothing here\n", text + text):
+        text = b"other.example {\r\n}\r\n" + self.BLOCK.format("old").encode() + b"last.example {\n}\r\n\xff"
+        changed = open_choices.with_block(text, self.BLOCK.format(r"new \1").encode())
+        self.assertEqual(changed, text.replace(b"old", rb"new \1"))
+        for bad in (b"nothing here\n", text + text, b"# BEGIN PURELINE DEVICE JOIN\n" + text):
             with self.assertRaises(RuntimeError):
-                open_choices.with_block(bad, self.BLOCK.format("new"))
+                open_choices.with_block(bad, self.BLOCK.format("new").encode())
         unit = "[Service]\nExecStart=/usr/bin/python3 -B /srv/old/service.py --db /srv/devices --port 1\nRestart=always\n"
         self.assertEqual(open_choices.with_release(unit, "/srv/new"), unit.replace("/srv/old", "/srv/new"))
         with self.assertRaises(RuntimeError):
@@ -108,7 +119,9 @@ class Opening(unittest.TestCase):
     def test_short_caddy_write_preserves_original_inode_and_bytes(self):
         with tempfile.TemporaryDirectory() as folder:
             caddy = Path(folder) / "Caddyfile"
-            caddy.write_bytes(b"shared contents")
+            before = self.BLOCK.format("old").encode()
+            after = self.BLOCK.format("new").encode()
+            caddy.write_bytes(before)
             inode = caddy.stat().st_ino
             real_open = Path.open
             def short(path, mode, **kwargs):
@@ -116,7 +129,7 @@ class Opening(unittest.TestCase):
                 if mode == "r+b":
                     writer = Mock(wraps=target)
                     def write(data):
-                        if data == b"new":
+                        if data == after:
                             return target.write(data[:1])
                         return target.write(data)
                     writer.write.side_effect = write
@@ -124,8 +137,8 @@ class Opening(unittest.TestCase):
                 return target
             with patch.object(open_choices, "CADDY", caddy), patch.object(Path, "open", short):
                 with self.assertRaises(OSError):
-                    open_choices.install_caddy("new")
-            self.assertEqual((caddy.stat().st_ino, caddy.read_bytes()), (inode, b"shared contents"))
+                    open_choices.install_caddy(before, after)
+            self.assertEqual((caddy.stat().st_ino, caddy.read_bytes()), (inode, before))
 
     def test_a_failed_public_check_puts_everything_back(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -157,10 +170,27 @@ class Opening(unittest.TestCase):
             verified = commands.index(["/usr/bin/python3", "-B", "/srv/old/check_app_release.py", "proxy"])
             self.assertEqual(commands[verified + 1][:2], ["systemctl", "restart"])
 
+    def test_intervening_edit_during_service_probe_survives(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            caddy, unit = root / "Caddyfile", root / "unit"
+            old = self.BLOCK.format("old").replace("\n", "\r\n").encode()
+            caddy.write_bytes(old)
+            (root / "Caddyfile.block").write_text(self.BLOCK.format("new"))
+            unit.write_text("ExecStart=/usr/bin/python3 -B /srv/old/service.py --port 1\n")
+            sqlite3.connect(root / "db").close()
 
-OLD = "20261227-v20-gateway"
-NEW = "20261227-v21-refused"
-STALE = "20261227-v19-renewal"
+            def edit(stage, host):
+                if stage == "service":
+                    caddy.write_bytes(old + b"other site\r\n")
+
+            with patch.multiple(open_choices, HERE=root, BACK=root / "back", UNIT=unit, CADDY=caddy,
+                                REGISTRY=root / "db", check=edit), patch.object(subprocess, "check_call") as run, \
+                    patch.object(os, "geteuid", return_value=0):
+                with self.assertRaisesRegex(RuntimeError, "Caddyfile changed"):
+                    open_choices.main("open", "example.invalid")
+            self.assertEqual(caddy.read_bytes(), old + b"other site\r\n")
+            self.assertFalse(any(c.args[0][0] == "docker" for c in run.call_args_list))
 
 
 class Activation(unittest.TestCase):
@@ -192,11 +222,11 @@ class Activation(unittest.TestCase):
         self.assertIn("new.independent.example", rows)
 
     def exercise(self, previous, fail=None, *, upgrade=False, fault=None, gate_state="active", matrix=None,
-                 catalog_running=False):
+                 catalog_running=False, accounts=False):
         with tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
             root = Path(temp)
             release = root / "releases" / NEW
-            work = root / "modal-client/v21-refused-20261227"
+            work = root / "modal-client" / release_names.work_name(NEW)
             back = root / "rollback" / NEW
             main = root / "pureline-poc.service.d/90-verified-candidate.conf"
             relay = root / "pureline-modal-relay.service.d/90-v6-modal.conf"
@@ -210,10 +240,10 @@ class Activation(unittest.TestCase):
                 path.mkdir(parents=True)
             catalog = root / "pureline-catalog.service"
             timer = root / "pureline-catalog.timer"
-            smart = Path(__file__).resolve().parents[1] / "pureline-smart-compat"
+            smart = SMART
             shutil.copy(smart / "recover_release.py", release)
             for unit in (catalog, timer):
-                (release / unit.name).write_bytes((smart / unit.name).read_bytes())
+                (release / unit.name).write_bytes((smart / unit.name).read_bytes().replace(b"@RELEASE@", NEW.encode()))
                 if previous == OLD:
                     unit.write_text("old " + unit.name)
             (release / "runtime-manifest.json").write_text('{"identity":"new"}')
@@ -224,9 +254,34 @@ class Activation(unittest.TestCase):
             (work / "images-receipt.json").write_text('{"passed":true,"manifest":"new"}')
             block = "# BEGIN PURELINE DEVICE JOIN\njoin.example {\n}\n# END PURELINE DEVICE JOIN\n"
             (release / "Caddyfile.block").write_text(block)
-            original = "other\n" + block.replace("join.example", "earlier.example")
-            caddy.write_text(original)
-            before = f"ExecStart=/usr/bin/python3 -B {root}/releases/{previous}/service.py --db keep\n"
+            older = root / "releases" / OLD
+            older.mkdir()
+            old_block = block.replace("join.example", "earlier.example")
+            (older / "Caddyfile.block").write_text(old_block)
+            observed = block if accounts else old_block
+            caddy.write_bytes(b"other\r\n" + observed.encode() + b"last\r\n")
+            original = "other\n" + old_block + "last\n"
+            service = (Path(__file__).parent / "service.py").read_text()
+            if accounts or upgrade:
+                service = subprocess.check_output(
+                    ["git", "show", "38ae8e5:server/pureline-devices/service.py"], cwd=SMART, text=True)
+            (older / "service.py").write_text(service)
+            if accounts or upgrade:
+                service = service.replace("    a = p.parse_args()", """    for name in ("--accounts-db", "--public", "--client-id", "--public-key"):
+        p.add_argument(name)
+    p.add_argument("--signups", choices=("invited", "open"))
+    a = p.parse_args()""")
+            (release / "service.py").write_text(service)
+            base = (f"ExecStart=/usr/bin/python3 -B {root}/releases/{previous}/service.py"
+                    " --db keep --key-file key --certificate cert --endpoint example --listen 18260 --wg /bin/true")
+            before = base + (ACCOUNT_ARGS if accounts else "") + "\n"
+            if fail == "bad-new":
+                before = before.replace("invited", "invalid")
+            if fail == "bad-old":
+                (older / "service.py").write_text(service.replace('"--signups", choices=("invited", "open")',
+                                                                    '"--signups", choices=("open",)'))
+            if fail == "bad-block":
+                (older / "Caddyfile.block").write_text("not marked\nearlier.example {\n}\n")
             join.write_text(before)
             net.write_text("network")
             previous_relay = f"ExecStart=/usr/bin/python3 -B {root}/releases/{OLD}/modal_relay.py\n"
@@ -425,7 +480,7 @@ class Activation(unittest.TestCase):
             stack.enter_context(patch.object(os, "geteuid", return_value=0))
             stack.enter_context(patch.multiple(subprocess, run=run, check_call=control, check_output=control))
             output = stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
-            script = (Path(__file__).resolve().parents[1] / "pureline-smart-compat/activate_smart_compat.py").read_text()
+            script = (smart / "activate_smart_compat.py").read_text()
             script = script.replace("/srv/pureline-poc", temp).replace("/etc/systemd/system", temp)
             def assert_set(version):
                 for name in (proxy, engine, gate.name, join.name):
@@ -438,6 +493,12 @@ class Activation(unittest.TestCase):
                     rollback(path)
                 self.assertEqual(sum(map(len, operations.values())), count)
 
+            if fail in ("bad-new", "bad-old", "bad-block"):
+                with self.assertRaises(RuntimeError):
+                    exec(script, {})
+                self.assertFalse(active.exists())
+                self.assertFalse(any(c[0] in ("stop", "start", "restart") for c in calls))
+                return
             if matrix is not None:
                 command = None
                 initial_pids = pids.copy()
@@ -548,6 +609,11 @@ class Activation(unittest.TestCase):
                 self.assertEqual(len(calls), count)
                 marker.write_bytes(complete)
                 if upgrade:
+                    saved = back / "rollback-join.caddy"
+                    saved.write_text(block)
+                    with self.assertRaisesRegex(SystemExit, "incomplete"):
+                        rollback()
+                    saved.write_text(old_block)
                     staged = Path(json.loads(complete)["files"][engine][1])
                     valid = staged.read_bytes()
                     staged.write_bytes(b"damaged")
@@ -569,7 +635,7 @@ class Activation(unittest.TestCase):
                 self.assertIn(f"{release}/modal_relay.py", relay.read_text())
                 for unit in (main, relay):
                     self.assertIn("UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16", unit.read_text())
-                self.assertEqual(caddy.read_text(), "other\n" + block)
+                self.assertEqual(caddy.read_bytes(), b"other\r\n" + block.encode() + b"last\r\n")
                 self.assertIn(("check", "public"), calls)
                 self.assertIn(("check", "service"), calls)
                 self.assertIn(("probe", "local", True), calls)
@@ -578,31 +644,38 @@ class Activation(unittest.TestCase):
                 self.assertIn("OnCalendar=daily", timer.read_text())
                 if upgrade:
                     self.route(smart, main, learn=True)
+                    # Enable accounts by hand after activation, as the sign-in runbook requires.
+                    enabled = join.read_text().rstrip() + ACCOUNT_ARGS + "\n"
+                    join.write_text(enabled)
+                    loaded[join.name] = running[join.name] = enabled
                     first_release, first_back = release, back
                     later = "20261228-v22-fixture"
                     release, back = root / "releases" / later, root / "rollback" / later
                     shutil.copytree(first_release, release)
-                    shutil.copytree(work, root / "modal-client/v22-fixture-20261228")
-                    next_script = script.replace(NEW, later).replace(OLD, NEW).replace(
-                        "v21-refused-20261227", "v22-fixture-20261228")
+                    shutil.copytree(work, root / "modal-client" / release_names.work_name(later))
                     prior_proxy = NEW
-                    with patch.multiple(open_choices, HERE=release, BACK=back):
+                    with patch.multiple(open_choices, HERE=release, BACK=back), \
+                            patch.multiple(release_names, NAME=later, PREVIOUS=NEW):
                         with (active.parent / ".lock").open("a") as lock:
                             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                             with self.assertRaises(BlockingIOError):
-                                exec(next_script, {})
-                        exec(next_script, {})
+                                exec(script, {})
+                        exec(script, {})
+                        self.assertEqual(join.read_text(), enabled.replace(NEW, later))
                         refuse_replay(first_back / "rollback.py")
                         self.route(smart, main)
                         rollback()
+                        self.assertEqual(join.read_text(), enabled)
                     release, back, prior_proxy = first_release, first_back, OLD
                     self.route(smart, main)
                     contents = {f: f.read_bytes() for f in state.iterdir()}
                 rollback()
                 if upgrade:
+                    self.assertEqual(join.read_text(), base + "\n")
+                    self.assertEqual(caddy.read_bytes(), b"other\r\n" + old_block.encode() + b"last\r\n")
                     self.assertEqual({f: f.read_bytes() for f in state.iterdir()}, contents)
                     self.assertNotIn("PURELINE_OPENINGS_PATH", main.read_text())
-                    original = original.replace("earlier.example", "intervening.example")
+                    original = original.replace("other", "intervening")
                     caddy.write_text(original)
                     exec(script, {})
                     self.assertNotEqual(first_back, back)
@@ -615,7 +688,9 @@ class Activation(unittest.TestCase):
             self.assertEqual(receipt["state"], "rollback_incomplete" if "resume" in receipt else "rolled_back" if fail else "activated")
             self.assertEqual(receipt["previous_join_release"], previous)
             self.assertEqual((back / "original-join.service").read_text(), before)
-            self.assertEqual(join.read_text(), before.replace(previous, OLD))
+            self.assertEqual(join.read_text(), base.replace(previous, OLD) + "\n")
+            if accounts or upgrade:
+                self.check_v21(older, join.read_text(), run_path)
             self.assertEqual((main.read_text(), relay.read_text()), (f"{root}/releases/{OLD}/", previous_relay))
             self.assertEqual((running[proxy], running[engine], running[join.name]), (main.read_text(), previous_relay, join.read_text()))
             self.assertEqual(enabled_units, initial_enabled)
@@ -647,6 +722,27 @@ class Activation(unittest.TestCase):
             self.assertIn(("start", join.name, False), calls[restore + 1:])
             for where in ("local", "public"):
                 self.assertIn(("probe", where, False), calls[restore:])
+
+    def check_v21(self, older, unit, run_path):
+        # Run the deployed parser itself and stop before it reads the key file.
+        main = run_path(str(older / "service.py"))["main"]
+        parse = argparse.ArgumentParser.parse_args
+        args = shlex.split(unit.split("/service.py ", 1)[1])
+
+        def parse_only(parser):
+            self.assertEqual(parse(parser, args).db, "keep")
+            raise StopIteration
+
+        with patch.object(argparse.ArgumentParser, "parse_args", parse_only), self.assertRaises(StopIteration):
+            main()
+
+    def test_account_arguments_already_in_snapshot(self):
+        self.exercise(OLD, accounts=True)
+
+    def test_invalid_join_inputs_stop_before_services(self):
+        for fail in ("bad-new", "bad-old", "bad-block"):
+            with self.subTest(fail=fail):
+                self.exercise(OLD, fail, accounts=True)
 
     def test_every_activation_and_recovery_operation_fails_once(self):
         table = self.exercise(OLD, matrix=(None, None))
@@ -680,20 +776,13 @@ class Activation(unittest.TestCase):
             self.exercise(OLD, gate_state=state)
 
     def test_staged_release_and_engine_identity(self):
-        server = Path(__file__).resolve().parents[1]
-        smart = server / "pureline-smart-compat"
+        server = SMART.parent
         engine = "pureline-siglip2-private-t4-svg-20261227"
-        stage = (smart / "stage_candidate.py").read_text()
-        self.assertIn(f'NAME = "{NEW}"', stage)
-        self.assertIn(f'PREV = B / "releases/{OLD}"', stage)
+        stage = (SMART / "stage_candidate.py").read_text()
         self.assertIn(f'"gpu_app": "{engine}"', stage)
         self.assertIn(f'NAME="{engine}"', (server / "pureline-relay-recovery/modal_relay.py").read_text())
         gpu = (server / "pureline-siglip2/pureline_gpu.py").read_text()
         self.assertIn(f'NAME=os.environ.get("PURELINE_ENGINE_APP","{engine}")', gpu)
-        for filename in ("production.toml", "smart_compat_test_suite.py", "pureline-catalog.service"):
-            text = (smart / filename).read_text()
-            self.assertIn(NEW, text)
-            self.assertNotIn(OLD, text)
 
     def test_activation_next_release_and_rollback_through_unaware_proxy(self):
         self.exercise(OLD, upgrade=True)
