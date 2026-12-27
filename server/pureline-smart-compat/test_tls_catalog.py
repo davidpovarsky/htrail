@@ -317,6 +317,16 @@ class AppChoices(unittest.TestCase):
             self.assertEqual(self.tls.decision(ctx, host), "inspect")
             self.tls.cache.clear()
 
+    def test_device_identifiers_belong_to_one_app_per_platform(self):
+        for platform in ("android", "ios"):
+            with self.subTest(platform=platform):
+                identifiers = [value for row in self.rows for value in row.get(platform, [])]
+                self.assertEqual(len(identifiers), len(set(identifiers)))
+                first, second = [row for row in self.rows if platform in row][:2]
+                duplicate = {**second, platform: [first[platform][0]]}
+                with self.assertRaisesRegex(ValueError, f"duplicate app reference: {platform}:"):
+                    tc.with_apps(self.tls.policy, [first, duplicate])
+
     def test_no_choice_for_every_reviewed_entry(self):
         policy = tc.read_policy(HERE / "tls-compatibility.json", catalog=HERE / "cloudflare-do-not-inspect.json")
         hosts = set(policy.rules) | set(policy.suffixes) | {"probe." + h for h in policy.suffixes}
