@@ -1574,8 +1574,10 @@ class BrowserTest(Case):
         web = configured(options, self.r)
         self.server.RequestHandlerClass = handler_for(self.devices, web)
 
-        def visit(method, path, form=None, expected=303):
-            headers = {"Cookie": itorah.USER_COOKIE + "=" + fresh, "Origin": token_auth.PUBLIC,
+        def visit(method, path, form=None, expected=303, origin=token_auth.PUBLIC):
+            # iTorah chooses the host of its sign-in page, so stay on the one it answered with.
+            headers = {"Cookie": itorah.USER_COOKIE + "=" + fresh, "Origin": origin,
+                       "X-Forwarded-Host": urlsplit(origin).netloc,
                        "Content-Type": "application/x-www-form-urlencoded"}
             with closing(HTTPConnection("127.0.0.1", oauth.server_port, timeout=5)) as connection:
                 connection.request(method, path, form, headers)
@@ -1588,8 +1590,9 @@ class BrowserTest(Case):
         self.assertTrue(authorize.startswith(provider.ISSUER + "/authorize?"))
         approval = visit("GET", authorize.removeprefix(token_auth.PUBLIC))
         self.assertEqual(approval.path, itorah.UNIFIED_APPROVAL_PATH)
-        visit("GET", approval.path + "?" + approval.query, expected=200)
-        callback = visit("POST", approval.path, approval.query + "&decision=approve")
+        origin = approval.scheme + "://" + approval.netloc
+        visit("GET", approval.path + "?" + approval.query, expected=200, origin=origin)
+        callback = visit("POST", approval.path, approval.query + "&decision=approve", origin=origin)
         self.assertEqual(callback._replace(query="").geturl(), PUBLIC + "/account/callback")
 
         with local_token_server(oauth.server_port):

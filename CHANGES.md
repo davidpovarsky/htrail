@@ -4,6 +4,15 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The iTorah test follows the sign-in page's host
+
+Area: `server/pureline-devices/test_accounts.py`. Test only.
+
+- **Was:** `test_itorah_loopback` expected iTorah's sign-in page on `api.itorah.pp.ua`. iTorah f5c2e9d moved it to
+  `mcp.itorah.pp.ua`, because Google returns only there, and the test failed.
+- **Changed:** the test stays on the host iTorah answers with. It passes before and after that change.
+- **Must not break:** Pureline still starts sign-in, checks tokens and asks about deleted accounts on `api.itorah.pp.ua`.
+
 ## 2026-12-27: Let the family set device removal per person (NOT released)
 
 Area: `server/pureline-devices/` and `deploy/pureline-devices-join/Caddyfile.accounts.block`.
