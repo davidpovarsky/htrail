@@ -317,6 +317,7 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
         self.admission.cancel_owner(client.id)
         for flow_id, (connection_id, _) in tuple(self.reserved_images.items()):
             if connection_id == client.id:
+                self.untyped.discard(flow_id)
                 self.reserved_images.pop(flow_id, None)
         for connection_id, task in tuple(self.active_inspections.values()):
             if connection_id == client.id:

@@ -4,6 +4,15 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Return untyped response places when a connection leaves (not live)
+
+- `server/pureline-smart-compat/downstream/pureline_addon_candidate.py` removed the disconnected
+  client's reservations but kept its untyped flow IDs. Without a later flow callback the extra
+  body slots stayed occupied, so unrelated requests could get replacements under load.
+- Discard those IDs on disconnect. Keep other connections' reservations and all existing bounds.
+- `test_image_admission.py` fills the untyped slots across two connections and checks cleanup.
+  It also checks that 10–200 requests across five connections wait before downloading.
+
 ## 2026-12-27 — Let new image requests survive a previous cancellation (not live)
 
 - In `server/pureline-image-speed/downstream/process_pool.py` new subscribers could join an inspection
