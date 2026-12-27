@@ -5,9 +5,7 @@
 "Advanced tools" = "Advanced tools";
 "Cancel connection" = "Cancel connection";
 "Certificate-pinned apps, app caches, unsupported traffic, and apps that ignore proxy settings need separate checks. A connected tunnel or available server does not prove that every image was inspected." = "Some apps cannot be filtered, and pictures already saved in an app are not checked. Even while connected, not every picture is certain to be checked.";
-"Checking local setup…" = "Checking the settings…";
 "Checking the filtering server…" = "Checking the filtering server…";
-"Close" = "Close";
 "Connect" = "Connect";
 "Connecting…" = "Connecting…";
 "Connection needs attention" = "There is a connection problem";
@@ -31,15 +29,11 @@
 "Installed" = "Installed";
 "Last handshake" = "Last contact with the server";
 "Local filtering needs attention" = "There is a problem with on-device filtering";
-"Local filtering setup" = "Set up on-device filtering";
 "Local image filtering is turned off. Enable it in Local filter settings." = "On-device filtering is off. Turn filtering off and on again.";
-"Local mode covers HTTP/HTTPS traffic that follows the system proxy. It does not route every IPv4 or IPv6 packet." = "Some apps are not filtered in this mode.";
-"Local models are unavailable in this Remote edition." = "This version has no on-device filtering.";
 "Local policy applied · engine responding" = "On-device filtering is running";
 "Multiple Pureline profiles are active. Disconnect here before choosing one mode." = "Several Pureline connections are on at once. Disconnect first, then choose one.";
 "No VPN is running in this preview." = "No VPN is running in this preview.";
 "Not observed" = "None yet";
-"On this device" = "On this device";
 "On-device proxy" = "On-device proxy";
 "Physical device required for VPN" = "Physical device required for VPN";
 "Profile installation is unavailable in a UI preview." = "Profile installation is unavailable in a UI preview.";
@@ -48,18 +42,13 @@
 "Received" = "Received";
 "Reconnecting…" = "Reconnecting…";
 "Refresh connection status" = "Check now";
-"Remote certificate" = "Server certificate";
+"Remote certificate" = "Certificate";
 "Remote profile" = "Connection file";
-"Remote server" = "On the server";
 "Select a UTF-8 WireGuard .conf file." = "This is not a connection file. Its name should end with .conf.";
-"Selected mode" = "Where pictures are checked";
 "Sent" = "Sent";
 "Server" = "Server";
-"Set up local filtering" = "Set up on-device filtering";
 "System connection" = "Connection";
 "The VPN is connected, but a fresh response from the filtering server was not received. Open diagnostics and retry verification." = "The VPN is connected, but the filtering server is not answering.";
-"The active local filtering policy could not be loaded. Review the configuration before connecting." = "The on-device filter settings did not load.";
-"The active policy disables local image filtering. Review it in Local filter settings before connecting." = "On-device filtering is off in its settings.";
 "The extension acknowledged the current policy. Models load as images arrive; this status does not certify model readiness or every app's coverage." = "This does not guarantee that every picture in every app is checked.";
 "The filtering server is not ready." = "The filtering server is not ready yet.";
 "The filtering-server response was not fresh." = "The answer from the filtering server is out of date.";
@@ -76,24 +65,11 @@
 "Waiting for the extension to acknowledge the current filtering policy." = "The new settings are not in effect yet.";
 "Waiting for the local extension's current status." = "On-device filtering has not answered yet.";
 "Waiting for the local extension's status." = "On-device filtering has not answered yet.";
-"Where images are checked" = "Where pictures are checked";
 "WireGuard traffic" = "Traffic";
 "iOS has not completed the VPN transition. Its current state is shown below. Refresh or retry; the other mode has not been started over an active tunnel." = "The previous connection has not closed yet, so the new one was not started. You can try again.";
 "iOS reported an unfamiliar VPN state. Refresh before connecting." = "The VPN state is unclear. Refresh and try again.";
-"Before connecting" = "Before connecting";
-"Local VPN profile" = "VPN for on-device filtering";
-"Install and approve the local HTTrail VPN profile in Settings." = "Not installed and approved yet.";
-"Install local profile" = "Install";
-"Local certificate trust" = "Certificate for on-device filtering";
-"Enable full trust for the local HTTrail root certificate." = "Not approved yet.";
 "Trusted" = "Approved";
 "Open Settings" = "Open Settings";
-"After installing the local profile, approve it in Settings → General → VPN & Device Management. Then enable full trust in Settings → General → About → Certificate Trust Settings." = "After installing, approve the VPN: Settings → General → VPN & Device Management. Then approve the certificate: Settings → General → About → Certificate Trust Settings.";
-"The local certificate is separate from the remote server certificate. Each filtering mode uses its own VPN profile." = "This is not the server certificate, and it needs its own approval.";
-"Re-check and connect" = "Check and connect";
-"Checking local requirements…" = "Checking…";
-"Local filtering handles HTTP/HTTPS traffic that follows the system proxy on this device. Starting this mode does not send images to the remote filtering server." = "In this mode pictures are not sent to the server, and some apps are not filtered.";
-"Setup actions are unavailable in this UI preview." = "Setup actions are unavailable in this UI preview.";
 
 // Household home screen.
 "Our home" = "Our home";
@@ -221,4 +197,3 @@
 "Turn filtering off and on again." = "Turn filtering off and on again.";
 "Make sure the certificate is approved: Settings → General → About → Certificate Trust Settings." = "Make sure the certificate is approved: Settings → General → About → Certificate Trust Settings.";
 "Switch to another network, for example from Wi-Fi to cellular." = "Switch to another network, for example from Wi-Fi to cellular.";
-"Use the default settings" = "Use the default settings";

@@ -101,6 +101,42 @@ final class PurelineVPNLifecycleTests: XCTestCase {
         XCTAssertEqual(subject.system.status(.local), .disconnected)
     }
 
+    /// The choice of where pictures are checked left the interface, so a device
+    /// that used the on-device mode must reach the server without one.
+    func testDeviceLeftInLocalModeMovesToTheServer() async {
+        let idle = VPNFixture()
+        let waiting = coordinator(idle, initial: .local)
+        await waiting.refresh()
+        waiting.leaveLocalMode()
+        XCTAssertEqual(waiting.selectedMode, .remote)
+        XCTAssertTrue(idle.starts.isEmpty, "Filtering that was off must stay off")
+
+        let running = VPNFixture(); running.emit(.local, .connected)
+        let subject = coordinator(running, initial: .local)
+        await subject.refresh()
+        subject.leaveLocalMode()
+        await eventually { running.stops == ["local"] }
+        running.emit(.local, .disconnected)
+        await eventually { running.starts == [.remote] }
+        running.emit(.remote, .connected)
+        await eventually { subject.phase == .connected && !subject.busy }
+        XCTAssertEqual(subject.selectedMode, .remote)
+    }
+
+    func testLocalFilteringIsNotEndedWhenThereIsNoServerToMoveTo() async {
+        let fixture = VPNFixture(); fixture.emit(.local, .connected)
+        fixture.state.profiles.removeAll { $0.mode == .remote }
+        let subject = coordinator(fixture, initial: .local)
+        await subject.refresh()
+        subject.leaveLocalMode()
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        XCTAssertTrue(fixture.stops.isEmpty)
+        fixture.emit(.local, .disconnected)
+        await subject.refresh()
+        subject.leaveLocalMode()
+        XCTAssertEqual(subject.selectedMode, .remote)
+    }
+
     func testRemoteToLocalHandlesEveryActiveRemoteStatus() async {
         for initial in [NEVPNStatus.connecting, .connected, .reasserting, .disconnecting] {
             let fixture = VPNFixture(); fixture.emit(.remote, initial)

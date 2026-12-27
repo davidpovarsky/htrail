@@ -4,7 +4,6 @@ import NetworkExtension
 enum PurelineVPNMode: String, CaseIterable, Identifiable {
     case local, remote
     var id: String { rawValue }
-    var title: String { self == .local ? PurelineL10n.text("On this device") : PurelineL10n.text("Remote server") }
 }
 
 extension NEVPNStatus {

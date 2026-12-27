@@ -5,9 +5,7 @@
 "Advanced tools" = "כלים מתקדמים";
 "Cancel connection" = "ביטול החיבור";
 "Certificate-pinned apps, app caches, unsupported traffic, and apps that ignore proxy settings need separate checks. A connected tunnel or available server does not prove that every image was inspected." = "יש אפליקציות שאי אפשר לסנן, ותמונות שכבר נשמרו באפליקציה לא נבדקות. גם כשהחיבור פועל, לא בטוח שכל תמונה נבדקה.";
-"Checking local setup…" = "בודקים את ההגדרות…";
 "Checking the filtering server…" = "בודקים את שרת הסינון…";
-"Close" = "סגירה";
 "Connect" = "התחברות";
 "Connecting…" = "מתחברים…";
 "Connection needs attention" = "יש בעיה בחיבור";
@@ -31,15 +29,11 @@
 "Installed" = "מותקן";
 "Last handshake" = "קשר אחרון עם השרת";
 "Local filtering needs attention" = "יש בעיה בסינון במכשיר";
-"Local filtering setup" = "הגדרת הסינון במכשיר";
 "Local image filtering is turned off. Enable it in Local filter settings." = "הסינון במכשיר כבוי. מכבים את הסינון ומפעילים אותו שוב.";
-"Local mode covers HTTP/HTTPS traffic that follows the system proxy. It does not route every IPv4 or IPv6 packet." = "במצב הזה חלק מהאפליקציות לא מסוננות.";
-"Local models are unavailable in this Remote edition." = "בגרסה הזו אין סינון במכשיר.";
 "Local policy applied · engine responding" = "הסינון במכשיר פועל";
 "Multiple Pureline profiles are active. Disconnect here before choosing one mode." = "יש כמה חיבורים של Pureline בו־זמנית. קודם מתנתקים, ואז בוחרים אחד.";
 "No VPN is running in this preview." = "ה־VPN אינו פועל בתצוגת ההדגמה.";
 "Not observed" = "עוד לא היה";
-"On this device" = "במכשיר הזה";
 "On-device proxy" = "פרוקסי במכשיר";
 "Physical device required for VPN" = "ה־VPN דורש מכשיר פיזי";
 "Profile installation is unavailable in a UI preview." = "לא ניתן להתקין פרופיל בתצוגת הדגמה.";
@@ -48,18 +42,13 @@
 "Received" = "התקבל";
 "Reconnecting…" = "מתחברים מחדש…";
 "Refresh connection status" = "בדיקה עכשיו";
-"Remote certificate" = "תעודת השרת";
+"Remote certificate" = "תעודה";
 "Remote profile" = "קובץ חיבור";
-"Remote server" = "בשרת";
 "Select a UTF-8 WireGuard .conf file." = "זה לא קובץ חיבור. הקובץ צריך להסתיים ב־‎.conf.";
-"Selected mode" = "איפה התמונות נבדקות";
 "Sent" = "נשלח";
 "Server" = "שרת";
-"Set up local filtering" = "הגדרת הסינון במכשיר";
 "System connection" = "חיבור";
 "The VPN is connected, but a fresh response from the filtering server was not received. Open diagnostics and retry verification." = "ה־VPN מחובר, אבל שרת הסינון לא עונה.";
-"The active local filtering policy could not be loaded. Review the configuration before connecting." = "הגדרות הסינון במכשיר לא נטענו.";
-"The active policy disables local image filtering. Review it in Local filter settings before connecting." = "הסינון במכשיר כבוי בהגדרות שלו.";
 "The extension acknowledged the current policy. Models load as images arrive; this status does not certify model readiness or every app's coverage." = "זה לא מבטיח שכל תמונה בכל אפליקציה נבדקת.";
 "The filtering server is not ready." = "שרת הסינון עוד לא מוכן.";
 "The filtering-server response was not fresh." = "התשובה משרת הסינון ישנה.";
@@ -76,24 +65,11 @@
 "Waiting for the extension to acknowledge the current filtering policy." = "ההגדרות החדשות עוד לא נכנסו לפעולה.";
 "Waiting for the local extension's current status." = "עוד אין תשובה מהסינון במכשיר.";
 "Waiting for the local extension's status." = "עוד אין תשובה מהסינון במכשיר.";
-"Where images are checked" = "איפה התמונות נבדקות";
 "WireGuard traffic" = "תעבורה";
 "iOS has not completed the VPN transition. Its current state is shown below. Refresh or retry; the other mode has not been started over an active tunnel." = "החיבור הקודם עוד לא נסגר, ולכן החדש לא הופעל. אפשר לנסות שוב.";
 "iOS reported an unfamiliar VPN state. Refresh before connecting." = "מצב ה־VPN לא ברור. כדאי לרענן ולנסות שוב.";
-"Before connecting" = "לפני ההתחברות";
-"Local VPN profile" = "VPN לסינון במכשיר";
-"Install and approve the local HTTrail VPN profile in Settings." = "עוד לא הותקן ואושר.";
-"Install local profile" = "התקנה";
-"Local certificate trust" = "תעודה לסינון במכשיר";
-"Enable full trust for the local HTTrail root certificate." = "עוד לא אושרה.";
 "Trusted" = "מאושרת";
 "Open Settings" = "פתיחת ההגדרות";
-"After installing the local profile, approve it in Settings → General → VPN & Device Management. Then enable full trust in Settings → General → About → Certificate Trust Settings." = "אחרי ההתקנה מאשרים את ה־VPN: הגדרות ← כללי ← VPN וניהול מכשירים. אחר כך מאשרים את התעודה: הגדרות ← כללי ← אודות ← הגדרות אמון בתעודות.";
-"The local certificate is separate from the remote server certificate. Each filtering mode uses its own VPN profile." = "זו תעודה אחרת מתעודת השרת, וצריך לאשר אותה בנפרד.";
-"Re-check and connect" = "בדיקה והתחברות";
-"Checking local requirements…" = "בודקים…";
-"Local filtering handles HTTP/HTTPS traffic that follows the system proxy on this device. Starting this mode does not send images to the remote filtering server." = "במצב הזה התמונות לא נשלחות לשרת, וחלק מהאפליקציות לא מסוננות.";
-"Setup actions are unavailable in this UI preview." = "פעולות ההגדרה אינן זמינות בתצוגת ההדגמה.";
 
 // Household home screen.
 "Our home" = "הבית שלנו";
@@ -221,4 +197,3 @@
 "Turn filtering off and on again." = "לכבות את הסינון ולהפעיל אותו שוב.";
 "Make sure the certificate is approved: Settings → General → About → Certificate Trust Settings." = "לבדוק שהתעודה מאושרת: הגדרות ← כללי ← אודות ← הגדרות אמון בתעודות.";
 "Switch to another network, for example from Wi-Fi to cellular." = "לעבור לרשת אחרת, למשל מ־Wi-Fi לרשת הסלולרית.";
-"Use the default settings" = "חזרה להגדרות הרגילות";
