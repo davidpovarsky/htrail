@@ -84,6 +84,8 @@ D=/srv/pureline-poc/devices/devices.sqlite3
 A=/srv/pureline-poc/devices/accounts.sqlite3
 python3 -B manage.py "$D" accounts "$A" list
 python3 -B manage.py "$D" accounts "$A" approve WAITING_ID
+python3 -B manage.py "$D" accounts "$A" owner CUSTOMER_ID
+python3 -B manage.py "$D" accounts "$A" owner none
 python3 -B manage.py "$D" list
 python3 -B manage.py "$D" accounts "$A" move PERSON_ID CUSTOMER_ID
 python3 -B manage.py "$D" accounts "$A" disable CUSTOMER_ID
@@ -96,6 +98,26 @@ from a manual household. It cancels unused join codes for that person and preser
 devices, levels and app settings. Disable ends all sessions, cancels pending join codes and
 blocks further sign-in. Existing devices stay filtered. Manual households remain unlimited.
 Accounts allow 12 people and 30 devices, checked again when a device enrolls.
+
+### Account requests (NOT live)
+
+Only the command line can select an active family as owner. Selecting another replaces the mark.
+`owner none` removes it. Disabling or closing the family clears the mark, even if the family reopens.
+
+In invited mode a waiting sign-in redirects to `/?error=not_invited&request=4821` or
+`/connect?error=not_invited&request=4821`. The four-digit number identifies a request for discussion
+and grants no access. Verify the applicant independently. Repeat sign-ins keep the number and time.
+At 256 waiting accounts, newcomers get `not_invited` without a number and can try again later.
+Refusing new entries at capacity keeps memory and storage bounded without evicting earlier requests.
+Requests expire exactly 30 days after the first attempt. The service deletes expired rows before
+each provider round and before admitting a request.
+
+Opening an `e56239b` accounts file upgrades it in place. Existing waiting rows have no recorded
+time, so their 30 days start at upgrade. IDs and sessions survive. The old program can still read
+and write the file. After a rollback, rows added by the old program get numbers and times on return.
+
+Before public use, the accounts Caddy block needs a POST rule for
+`^/v1/account/requests/[1-9][0-9]{0,18}$`. The current block does not forward it.
 
 ### When an iTorah account is deleted
 
@@ -142,6 +164,14 @@ The join service accepts account cookies only. Every change needs the exact publ
   accounts were on. It is null while the device is still joining, if it joined before accounts were on,
   if the mark couldn't be written, and about a day after joining, when the mark is deleted. Each person also has `codes`: `ref` and `left` (seconds) of every unused,
   unexpired code. Device sessions always see empty `devices` and `codes` lists.
+  Only the owner's ordinary session also gets `"requests":[{"id":7,"number":4821,"asked":1800000000}]`,
+  oldest first. All three fields are integers. An empty list is `"requests":[]`.
+- `POST /v1/account/requests/7` with `{"approve":true}` creates an empty family and returns
+  `{"approved":true}`. With `{"approve":false}` it deletes only the request and returns
+  `{"approved":false}`. Use the permanent row ID in the path. The number can be reused.
+  The owner must have signed in to this ordinary session within 600 seconds, inclusive.
+  An older session gets 403 `{"error":"sign_in_again"}`. Everyone else, including a device session,
+  gets 404 `{"error":"not_found"}`, as does a missing, answered or expired ID.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
 - `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires`, `left` (seconds) and a
   non-secret `ref`. Report success only when a device carries this `ref`. A code that is gone was
@@ -153,7 +183,6 @@ The join service accepts account cookies only. Every change needs the exact publ
 
 One process limits sign-in starts to 12 per address and 120 total per minute, code requests
 to 30 and 600 respectively. Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
-The waiting list retains the newest 256 distinct requests.
 
 The join listener allows 16 request threads. When 12 are busy, only complete device
 requests can start another thread. Up to 32 sockets can wait for more data or a device
@@ -186,7 +215,10 @@ run this in that tab's developer console while the code is visible. It reports o
 
 Reload, remove the device and sign out. Also try `/account/signin?for=device`. Once a code is
 issued, refreshing `/connect` requires another login. Stop the trial with Ctrl-C.
-Run `python3 -B -m unittest test_accounts` in a checkout with the v21 remote ref for the rollback test.
+For approval walks, start the trial with `--identity PATH`. Put `owner` or `stranger` in that file
+before each sign-in. Use separate browser contexts to keep the owner signed in while the stranger
+applies and signs in again after approval. Keep the default trial mode for the existing walks.
+Run `python3 -B -m unittest test_accounts` with commits `38ae8e5` and `e56239b` available locally.
 
 For the real provider check, set `ITORAH_CHECKOUT` to a read-only checkout containing iTorah's
 `server.py` and `token_auth.py` (tested at `90aa9f5`). The check needs `cryptography` and skips

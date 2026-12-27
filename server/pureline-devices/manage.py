@@ -1,7 +1,7 @@
 """People, levels and join codes by hand.
 
 python -B manage.py DATABASE add NAME LEVEL | code PERSON | level PERSON LEVEL | app PERSON APP block|open|clear | remove DEVICE | list
-python -B manage.py DATABASE accounts ACCOUNTS_DB list | approve WAITING | move PERSON CUSTOMER | disable CUSTOMER | reopen CUSTOMER WAITING
+python -B manage.py DATABASE accounts ACCOUNTS_DB list | owner CUSTOMER|none | approve WAITING | move PERSON CUSTOMER | disable CUSTOMER | reopen CUSTOMER WAITING
 """
 import sys
 
@@ -17,6 +17,8 @@ def main(path, action, *values):
         if command == "list":
             for row in accounts.listing():
                 print(*row, sep="\t")
+        elif command == "owner" and len(args) == 1:
+            accounts.owner(None if args[0] == "none" else int(args[0]))
         elif command == "approve":
             print("customer", accounts.approve(int(args[0])))
         elif command == "move":

@@ -4,6 +4,21 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Let the family owner answer account requests (NOT live)
+
+Area: `server/pureline-devices/` (accounts, HTTP, management, local trial and tests).
+
+- **Was:** only the command line could approve a request. A full waiting list evicted the oldest entry.
+- **Changed:** give each request a stable four-digit number and 30 days. Refuse new entries at 256 so
+  later arrivals cannot displace earlier ones. The command line selects one owner. An ordinary owner
+  session can list requests and, within ten minutes of sign-in, approve a new empty family or dismiss.
+- **Must not break:** recheck ownership and session age in the transaction that consumes the unique row
+  ID. Disabling or closing clears ownership. Numbers grant nothing. Keep other replies and v21 behavior
+  unchanged. Upgrade the accounts file in place and keep it writable by `e56239b`.
+- **Tests:** `test_accounts` covers expiry, collisions, competing decisions, ownership changes, deletion,
+  rollback through the old program and accounts-off replies. `check_accounts.py --identity PATH` supports
+  separate browser sessions for the owner and a waiting stranger.
+
 ## 2026-12-27: Make the family browser walks independent of machine speed (NOT live)
 
 Area: `server/pureline-devices/` (`check_site.cjs`, `check_accounts.py`).

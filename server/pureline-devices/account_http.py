@@ -21,7 +21,7 @@ FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
-STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "not_found": 404, "slow_down": 429}
+STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "sign_in_again": 403, "not_found": 404, "slow_down": 429}
 
 
 def configured(args, registry):
@@ -70,6 +70,7 @@ class Website:
         An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
         keep the others from being asked about.
         """
+        self.store.expire_waiting()
         self.store.registry.forget_joined()
         name = self.provider.name
         start = self.store.place(name)
@@ -112,6 +113,8 @@ class Website:
             return ("cancelled" if cancelled else "failed"), None
         identity = self.provider.exchange(params["code"], verifier)
         session = self.store.signin(*identity, device, previous)
+        if isinstance(session, int):
+            return f"not_invited&request={session}", None
         return (None if session else "not_invited"), session
 
     def callback(self, handler, query):
@@ -166,6 +169,12 @@ class Website:
             action = "family"
         elif method == "POST" and path in ("/v1/account/people", "/v1/account/codes"):
             action = path.rsplit("/", 1)[1]
+        elif method == "POST" and (match := re.fullmatch(r"/v1/account/requests/([1-9][0-9]{0,18})", path)):
+            action, value = "answer", int(match[1])
+            if value >= 2**63:
+                raise Refused("not_found")
+            # Hide even validation errors from strangers. Recheck under the write lock after reading the body.
+            self.store.request(read_cookie(handler.headers, SESSION), "check_owner")
         elif method == "DELETE" and path in ("/v1/account/session", "/v1/account/sessions"):
             action = path.rsplit("/", 1)[1]
         elif method == "DELETE" and (match := re.fullmatch(r"/v1/account/devices/([1-9][0-9]{0,18})", path)):
@@ -181,11 +190,16 @@ class Website:
             if len(headers.get_all("Content-Type", [])) != 1 or headers.get_content_type() != "application/json":
                 raise Refused("bad_request")
         if method == "POST":
-            field = "name" if action == "people" else "person"
+            field = {"people": "name", "codes": "person", "answer": "approve"}[action]
             body = handler.body()
             if body.keys() != {field}:
                 raise Refused("bad_request")
-            value = body[field]
+            if action == "answer":
+                if type(body[field]) is not bool:
+                    raise Refused("bad_request")
+                value = (value, body[field])
+            else:
+                value = body[field]
             if action == "codes":
                 self.limit(handler, action, 30, 600)
         result, clear = self.store.request(read_cookie(headers, SESSION), action, value)
