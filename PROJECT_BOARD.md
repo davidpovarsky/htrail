@@ -12,6 +12,12 @@ Branch `feature/pureline-screen-check-20261224` checks the screen itself (Screen
 - [ ] `PurelineFilterConfigurationStore.loadActive()` never recovers when `last-good.json` itself fails today's rules, for example a policy saved by an older build. The screen check now falls back on its own, but on-device VPN filtering still refuses to connect until "Restore Default" is used.
 - [ ] Apple's Family Controls distribution entitlement was requested on 24 December 2026. Once granted, build with `PURELINE_SCREEN_TIME` to shield apps instead of only notifying. Every build with that entitlement needs updated provisioning profiles.
 
+## Filter examination by level — 27 December 2026
+
+- [ ] The relay's in-memory answers and in-flight requests do not name the engine (the disk store does). After an engine change a running proxy can serve an old decision for up to an hour. Start a fresh proxy pool at every engine switch, or put the engine into the key. Reproduced offline by the review, not on the live server.
+- [ ] Low and medium have no server policy. The `medium` and `light` presets only change how sure the engine must be, and look at no clothing. The owner has to define both levels first.
+- [ ] Fix order from the examination: small and compressed pictures, nudity in art, groups of men hidden by mistake, then a clothing rule. NudeNet stays: without it strict caught 117 instead of 123 of 138 labelled nudity pictures.
+
 ## Browsing check of release v14 — 25 December 2026
 
 36 real pages, directly and through the release (`server/pureline-smart-compat/serve_beside.py`). Nothing got worse than in v13. Found in both releases:
