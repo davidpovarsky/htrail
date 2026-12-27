@@ -248,7 +248,8 @@ def caddy_folder(back):
 
 def save_caddy(back, before, after):
     # Keep the original layout for the first pair. A refresh must never overwrite the active images.
-    refresh = (back / "caddy-before").exists() or (back / "caddy-current").exists()
+    # Confirmation must also retire a pair whose first image is missing.
+    refresh = (back / "complete.json").exists() or (back / "caddy-before").exists() or (back / "caddy-current").exists()
     folder = Path(tempfile.mkdtemp(dir=back, prefix="caddy-pair-")) if refresh else back
     for name, data in (("caddy-before", before), ("caddy-after", after)):
         install_atomic(data, folder / name, 0o600)

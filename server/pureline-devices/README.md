@@ -290,10 +290,27 @@ systemd-run --unit=pureline-switch --collect --wait --pipe --service-type=exec -
 ```
 
 Check `recovery.json` for full filter health, both join routes and the timer. If the disk is full, read the
-terminal result. A failed report write does not cancel a verified return. After success the pointer may name
-the earlier release's attempt. Check the pair before retrying any failed step.
-Only an exact interrupted write can be repaired automatically. Resolve foreign edits with the other site owners.
-Never restore an old shared file wholesale or copy the registry backup over new enrollments.
+terminal result. A failed report write does not cancel a verified return. If the return is complete and
+only the directory sync failed, run `sync`. The previous release is running and the old command will
+refuse to run again. Check the active attempt before any retry. Never copy the registry backup over new enrollments.
+
+### When the shared Caddyfile needs review
+
+A complete join block can hide a torn site farther down the file. With a pending write, recovery accepts
+only a byte-for-byte match to a verified image or the recorded interrupted write. If the bytes cannot be
+accounted for or the saved images or hashes are damaged or missing, wait for the switch unit to exit.
+
+1. Compare **the entire shared file** with `caddy-before` and `caddy-after` at the paths printed by recovery.
+   Check sites before and after the join block, including the end of the file. If evidence is missing,
+   verify the intended configuration with the other site owners before continuing.
+2. Repair anything torn by hand, keeping newer edits of other sites. Never copy an old shared file wholesale.
+   Validate the whole file with `docker exec caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile`.
+   Validation alone cannot detect a missing site.
+3. Only after checking the file, run the printed `open_choices.py confirm-checked-file` command as root.
+   It requires the active attempt, takes the locks without waiting, checks for exactly one known block and
+   validates again. It saves a private copy and retires the pending write without editing or reloading Caddy.
+4. Once confirmation succeeds, run the printed resume command for that same attempt. Recovery prepares a
+   fresh pair if the block must change, validates the full file and reloads Caddy.
 
 Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
 `openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.

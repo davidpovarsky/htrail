@@ -188,47 +188,162 @@ class Opening(unittest.TestCase):
         return tuple(b'a.test { respond "first" }\r\n' + data + b'b.test { respond "second" }\r\n'
                      for data in (live(block).encode(), (SMART.parents[1] / block).read_bytes()))
 
-    def test_whole_pending_block_preserves_later_neighbor_edits(self):
+    @contextlib.contextmanager
+    def caddy_attempt(self, old, new, refreshed):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root, here, path = base / "release/attempt", base / "new", base / "Caddyfile"
+            root.mkdir(parents=True)
+            here.mkdir()
+            (base / "active").write_text(str(root))
+            (here / "Caddyfile.block").write_bytes(open_choices.marked(new))
+            (base / "Caddyfile.block").write_bytes(open_choices.marked(old))
+            unit = root / "rollback-join.service"
+            unit.write_text(f"ExecStart=/usr/bin/python3 -B {base}/service.py --db db")
+            (root / "rollback-join.caddy").write_bytes(open_choices.marked(old))
+            if refreshed:
+                release_ops.save_caddy(root, old + b"# earlier\n", new + b"# earlier\n")
+                release_ops.finish_caddy(root)
+            release_ops.save_caddy(root, old, new)
+            self.assertEqual(release_ops.caddy_folder(root) != root, refreshed)
+            digest = hashlib.sha256(unit.read_bytes()).hexdigest()
+            plan = {"new": str(here), "old": str(base), "files": {unit.name: ["", "", digest]}}
+            (root / "complete.json").write_text(json.dumps(plan))
+            with patch.multiple(open_choices, CADDY=path, HERE=here, UNIT=unit), patch.object(os, "geteuid", return_value=0), \
+                    patch.object(open_choices, "validate") as validate, patch.object(subprocess, "check_call") as reload:
+                yield root, path, validate, reload
+
+    def test_whole_pending_block_preserves_later_neighbor_edits_after_confirmation(self):
         old, new = self.caddy_pair()
-        old_block, new_block = map(open_choices.marked, (old, new))
         for forward in (True, False):
             for refreshed in (False, True):
                 for cut in ("before", "after", "failed"):
-                    with self.subTest(forward=forward, refreshed=refreshed, cut=cut), tempfile.TemporaryDirectory() as tmp:
-                        root = Path(tmp)
-                        here = root / "new"
-                        here.mkdir()
-                        path = root / "Caddyfile"
-                        (here / "Caddyfile.block").write_bytes(new_block)
-                        (root / "Caddyfile.block").write_bytes(old_block)
-                        (root / "rollback-join.service").write_text(f"ExecStart=/usr/bin/python3 -B {root}/service.py --db db")
-                        (root / "rollback-join.caddy").write_bytes(old_block)
-                        release_ops.save_caddy(root, old, new)
+                    with self.subTest(forward=forward, refreshed=refreshed, cut=cut), \
+                            self.caddy_attempt(old, new, refreshed) as (root, path, validate, reload):
                         release_ops.finish_caddy(root)
                         prior = b"other site\r\n" if refreshed else b""
                         path.write_bytes(prior + (old if forward else new))
                         inode = path.stat().st_ino
+                        error = subprocess.CalledProcessError(1, "reload") if cut == "failed" else KeyboardInterrupt()
+                        with patch.object(open_choices, "finish_caddy", wraps=open_choices.finish_caddy) as finish:
+                            (finish if cut == "after" else reload).side_effect = error
+                            with self.assertRaises(type(error)):
+                                open_choices.install_caddy(path.read_bytes(), open_choices.marked(new if forward else old), root)
+                        self.assertIsNotNone(release_ops.pending_caddy(root))
+                        self.assertEqual(release_ops.caddy_folder(root) != root, refreshed)
+                        self.assertEqual(path.read_bytes(), prior + (new if forward else old))
                         edit = b"# later neighbor edit\r\n"
-                        with patch.multiple(open_choices, CADDY=path, HERE=here), patch.object(os, "geteuid", return_value=0), \
-                                patch.object(open_choices, "validate") as validate, patch.object(subprocess, "check_call") as reload:
-                            error = subprocess.CalledProcessError(1, "reload") if cut == "failed" else KeyboardInterrupt()
-                            with patch.object(open_choices, "finish_caddy", wraps=open_choices.finish_caddy) as finish:
-                                (finish if cut == "after" else reload).side_effect = error
-                                with self.assertRaises(type(error)):
-                                    open_choices.install_caddy(path.read_bytes(), new_block if forward else old_block, root)
-                            self.assertIsNotNone(release_ops.pending_caddy(root))
-                            self.assertEqual(release_ops.caddy_folder(root) != root, refreshed)
-                            self.assertEqual(path.read_bytes(), prior + (new if forward else old))
-                            with path.open("ab") as f:
-                                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                                f.write(edit)
-                            reload.side_effect = None
-                            reload.reset_mock()
+                        with path.open("ab") as f:
+                            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                            f.write(edit)
+                        reload.side_effect = None
+                        reload.reset_mock()
+                        with self.assertRaisesRegex(open_choices.CaddyChanged, "shared file differs"):
                             open_choices.main("restore-public", "-", root)
-                            self.assertEqual((path.read_bytes(), path.stat().st_ino), (prior + old + edit, inode))
-                            validate.assert_called_with(prior + old + edit)
-                            reload.assert_called_once()
-                            self.assertIsNone(release_ops.pending_caddy(root))
+                        self.confirm_file(root, path, validate, reload, prior + (new if forward else old) + edit)
+                        open_choices.main("restore-public", "-", root)
+                        self.assertEqual((path.read_bytes(), path.stat().st_ino), (prior + old + edit, inode))
+                        validate.assert_called_with(prior + old + edit)
+                        reload.assert_called_once()
+                        self.assertIsNone(release_ops.pending_caddy(root))
+
+    def confirm_file(self, root, path, validate, reload, data):
+        inode = path.stat().st_ino
+        open_choices.main("confirm-checked-file", str(root))
+        validate.assert_called_with(data)
+        reload.assert_not_called()
+        self.assertEqual((path.read_bytes(), path.stat().st_ino), (data, inode))
+        self.assertIsNone(release_ops.pending_caddy(root))
+        copy = release_ops.caddy_folder(root) / "caddy-before"
+        self.assertEqual(copy.read_bytes(), data)
+        self.assertEqual(copy.stat().st_mode & 0o777, 0o600)
+
+    def test_whole_block_inside_an_interrupted_shared_file(self):
+        before, after = map(open_choices.marked, self.caddy_pair())
+        site = b'http://127.0.0.1:18786 {\n\trespond "neighbor"\n}\n'
+        for leading in (False, True):
+            first = site.replace(b"18786", b"18785") if leading else b""
+            prefix = first + b"#" + b"x" * (2689 - len(first)) + b"\n"
+            for growing in (True, False):
+                suffix = site if growing else b"#" + b"q" * 150 + b"\n" + site + b"#" + b"X" * 158 + b"\n"
+                old, new = (prefix + block + suffix for block in (before, after))
+                for refreshed in (False, True):
+                    with self.subTest(leading=leading, growing=growing, refreshed=refreshed), \
+                            self.caddy_attempt(old, new, refreshed) as (root, path, validate, reload):
+                        if growing:
+                            self.assertEqual(len(prefix + after), 4096)
+                            torn = new[:4096]
+                        else:
+                            release_ops.finish_caddy(root)
+                            open_choices.begin_caddy(root, new, old)
+                            torn = old + new[len(old):]
+                        # Even one unexplained byte beyond the marked block must stop the return.
+                        path.write_bytes(torn + b"!")
+                        with self.assertRaisesRegex(open_choices.CaddyChanged, "shared file differs"):
+                            open_choices.main("restore-public", "-", root)
+                        self.assertEqual(path.read_bytes(), torn + b"!")
+                        reload.assert_not_called()
+                        path.write_bytes(torn)
+                        inode = path.stat().st_ino
+                        loaded = []
+                        reload.side_effect = lambda *a, **kw: loaded.append(path.read_bytes())
+                        open_choices.main("restore-public", "-", root)
+                        validate.assert_called_once_with(old)
+                        self.assertEqual(loaded, [old])
+                        self.assertEqual((path.read_bytes(), path.stat().st_ino), (old, inode))
+                        self.assertIsNone(release_ops.pending_caddy(root))
+
+    def test_confirmation_requires_a_known_valid_locked_file(self):
+        old, new = self.caddy_pair()
+        with self.caddy_attempt(old, new, True) as (root, path, validate, reload):
+            marker = release_ops.pending_caddy(root)
+            for data in (new[:len(new)//2], new + old, self.BLOCK.format("unknown").encode(), new):
+                path.write_bytes(data)
+                validate.side_effect = subprocess.CalledProcessError(1, "validate") if data == new else None
+                with self.assertRaises(open_choices.CaddyChanged):
+                    open_choices.main("confirm-checked-file", str(root))
+                self.assertEqual(path.read_bytes(), data)
+                self.assertEqual(release_ops.pending_caddy(root), marker)
+            validate.assert_called_once_with(new)
+            validate.side_effect = None
+            with path.open() as held:
+                fcntl.flock(held, fcntl.LOCK_EX)
+                with self.assertRaisesRegex(open_choices.CaddyChanged, "temporarily unavailable"):
+                    open_choices.main("confirm-checked-file", str(root))
+            validate.side_effect = lambda _: path.write_bytes(new + b"# concurrent edit")
+            with self.assertRaisesRegex(open_choices.CaddyChanged, "changed"):
+                open_choices.main("confirm-checked-file", str(root))
+            self.assertEqual(path.read_bytes(), new + b"# concurrent edit")
+            self.assertEqual(release_ops.pending_caddy(root), marker)
+            reload.assert_not_called()
+
+    def test_damaged_caddy_pair_needs_explicit_confirmation(self):
+        old, new = self.caddy_pair()
+        for refreshed in (False, True):
+            for name in ("caddy-before", "caddy-after", "caddy-write.json", "caddy-hashes.json"):
+                for damage in (None, b"{"):
+                    with self.subTest(refreshed=refreshed, name=name, damage=damage), \
+                            self.caddy_attempt(old, new, refreshed) as (root, path, validate, reload):
+                        if name == "caddy-hashes.json":
+                            release_ops.finish_caddy(root)
+                        folder = release_ops.caddy_folder(root)
+                        bad = folder / name
+                        if damage is None:
+                            bad.unlink()
+                        else:
+                            bad.write_bytes(damage)
+                        path.write_bytes(new)
+                        with self.assertRaises(open_choices.CaddyChanged) as error:
+                            open_choices.main("restore-public", "-", root)
+                        message = str(error.exception)
+                        for item in (path, folder / "caddy-before", folder / "caddy-after", "confirm-checked-file"):
+                            self.assertIn(str(item), message)
+                        self.assertIn("missing" if damage is None and name.endswith(".json") else str(bad), message)
+                        self.assertEqual(path.read_bytes(), new)
+                        self.confirm_file(root, path, validate, reload, new)
+                        open_choices.main("restore-public", "-", root)
+                        self.assertEqual(path.read_bytes(), old)
+                        reload.assert_called_once()
 
     def test_refresh_survives_exit_at_each_publication_step(self):
         old, new = self.caddy_pair()
@@ -1391,6 +1506,34 @@ class Activation(unittest.TestCase):
                 assert_set(OLD)
                 refuse_replay(back / "rollback.py")
                 return
+            if fault in ("missing-image", "bad-intent"):
+                exec(script, {})
+                assert_set(NEW)
+                marker = (back / "caddy-hashes.json").replace(back / "caddy-write.json")
+                if fault == "missing-image":
+                    (back / "caddy-before").unlink()
+                else:
+                    marker.write_bytes(b"{")
+                with self.assertRaisesRegex(SystemExit, "Resume with") as error:
+                    rollback()
+                report = json.loads(output.getvalue().splitlines()[-1])["restore public"]
+                self.assertIn("No such file" if fault == "missing-image" else "invalid Caddy write hashes", report)
+                for path in (caddy, back / "caddy-before", back / "caddy-after"):
+                    self.assertIn(str(path), report)
+                self.assertNotIn("route unavailable", report)
+                command = f"/usr/bin/python3 -B {release}/open_choices.py confirm-checked-file {back}"
+                self.assertTrue(report.endswith(command))
+                self.assertTrue(str(error.exception).endswith(release_ops.switch_command(back / "rollback.py")))
+                assert_set(OLD, public=False)
+                self.assertEqual(caddy.read_bytes(), activated)
+                open_choices.main(*command.split()[3:])
+                self.assertEqual(caddy.read_bytes(), activated)
+                rollback()
+                assert_set(OLD)
+                refuse_replay(back / "rollback.py")
+                with self.assertRaisesRegex(open_choices.CaddyChanged, "finished or superseded"):
+                    open_choices.main(*command.split()[3:])
+                return
             if fault == "damaged-preflight":
                 save = open_choices.save_caddy
                 def damage(folder, old, new):
@@ -1438,8 +1581,9 @@ class Activation(unittest.TestCase):
                     self.assertIn("shared file differs", report)
                     for file in (caddy, back / "caddy-before", back / "caddy-after"):
                         self.assertIn(str(file), report)
-                    self.assertIn("between the markers", report)
-                    self.assertIn("keep the rest", report)
+                    for step in ("Compare", "by hand", "keep newer edits", "validate", "confirm-checked-file"):
+                        self.assertIn(step, report)
+                    self.assertIn(f"{release}/open_choices.py confirm-checked-file {back}", report)
                     self.assertNotIn(host + " {", report)
                     self.assertTrue(report.endswith(release_ops.switch_command(back / "rollback.py")))
                     self.assertEqual(caddy.read_bytes(), torn[:-1] + b"!")
@@ -1793,6 +1937,11 @@ class Activation(unittest.TestCase):
         for fail in (None, "timer"):
             with self.subTest(automatic=bool(fail)):
                 self.exercise(fail, fault="pointer-sync")
+
+    def test_return_instructions_for_missing_image_and_truncated_intent(self):
+        for fault in ("missing-image", "bad-intent"):
+            with self.subTest(fault=fault):
+                self.exercise(fault=fault, changed=True)
 
     def test_changed_block_on_a_full_disk(self):
         for fault in ("copies", "damaged-preflight", "torn-forward", "torn-return", "before-truncate",

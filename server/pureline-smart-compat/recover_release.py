@@ -31,7 +31,8 @@ def step(name, work, *args, tries=1):
             explain = isinstance(error, PendingJob) or (name == "restore public" and isinstance(error, RuntimeError))
             results[name] = str(error) if explain else type(error).__name__
     if results[name] != previous:
-        progress(f"{name} failed ({results[name]})")
+        # The last words may be a command the operator needs to copy.
+        progress(f"{name} failed. {results[name]}")
     return False
 
 
@@ -126,8 +127,10 @@ def probe(script, *args, timeout=35):
     if answer.returncode:
         time.sleep(limit(1))
         # Only the helper's deliberate diagnostic belongs in the return report.
-        if script == "open_choices.py" and answer.stderr.startswith("Caddy: "):
-            raise RuntimeError(answer.stderr.splitlines()[0])
+        if script == "open_choices.py":
+            if answer.stderr.startswith("Caddy: "):
+                raise RuntimeError(answer.stderr.splitlines()[0])
+            raise RuntimeError(f"Caddy helper exited with status {answer.returncode}")
         raise RuntimeError("route unavailable")
 
 

@@ -38,9 +38,7 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   blocks. Restore the filter and join first, then validate before reloading Caddy.
 - **Tests** change the accounts block, exhaust space at each switch step, damage saved images, edit
   the shared file, interrupt both writes and retry recovery.
-- **Review fixes** an interrupted refresh could mix two backups. A short write could erase a concurrent
-  edit or leave an unrecognizable second partial write. A manual mode change could slip past the last probe.
-  Publish a refreshed, verified pair through one atomic pointer change. Before compensating, verify the
+- **Recovery** publish a refreshed, verified pair through one atomic pointer change. Before compensating, verify the
   exact partial bytes and record the reversal by renaming the intent. Leave v22 and v23 attempts to their
   own saved helpers. Under the nonblocking Caddy lock, check the marked block and GET `/v1/account`
   (401 with accounts, 404 without) and keep the lock through the success record and active pointer change.
@@ -48,8 +46,13 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   a release through: a disk that fills up during the switch is what makes a return hard.
 - **Regression tests** exit processes at refresh boundaries and partway through compensation, preserve
   an edit that ignores the lock, and race the manual installer against activation and both return paths.
-- **Return** keep neighbor edits beside an intact known block. For ambiguous writes, name the files and limit hand repair to the markers.
-  Once the active pointer moves, a failed directory sync needs only `sync`. The completed return cannot be replayed.
+- **Pending writes** a whole join block can hide a torn neighboring site. Accept only a complete saved
+  image or an exact interrupted write. With unexplained bytes or missing or damaged evidence, stop and
+  name the files. After manual review and repair of the entire file, `confirm-checked-file` checks the
+  block and validates under lock, saves a private copy and retires the intent without editing the file.
+  Test both sides of the block, interrupted growth, stale tails, damaged backups and explicit confirmation.
+- **Completed return** once the active pointer moves, a failed directory sync needs only `sync`.
+  The completed return cannot be replayed.
 
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 

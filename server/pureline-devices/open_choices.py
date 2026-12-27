@@ -1,6 +1,7 @@
 """Open the app choices to devices, after the proxy of the same release is live. Undoes itself on failure.
 
 Run as root from the release folder: python3 -B open_choices.py open HOST | close
+After manual review of the entire shared file: python3 -B open_choices.py confirm-checked-file ATTEMPT
 Order matters (README): the join service first, the public address last. Close before the proxy goes back to an older
 release: that one ignores every block. The registry stays upgraded; older releases can read it.
 """
@@ -15,7 +16,7 @@ import sqlite3
 import subprocess
 import sys
 import time
-from contextlib import closing, suppress
+from contextlib import closing
 from pathlib import Path
 
 from check_app_release import check
@@ -59,18 +60,22 @@ def block_for(unit):
     return (folder / ("Caddyfile.accounts.block" if enabled else "Caddyfile.block")).read_bytes()
 
 
+def known_blocks(previous):
+    return {path.read_bytes() for folder in (previous, HERE)
+            for name in ("Caddyfile.block", "Caddyfile.accounts.block")
+            if (path := folder / name).is_file()}
+
+
 def checked_caddy(previous_unit, restore=None, back=None):
     previous, _ = join_command(previous_unit)
-    known = {path.read_bytes() for folder in (previous, HERE)
-             for name in ("Caddyfile.block", "Caddyfile.accounts.block")
-             if (path := folder / name).is_file()}
+    known = known_blocks(previous)
     if restore is not None and restore not in known:
         raise RuntimeError("unrecognized saved join block")
     with CADDY.open("rb") as file:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         data = file.read()
     if back:
-        data = repair_image(back, data, known)
+        data = repair_image(back, data)
     if marked(data) not in known:
         raise RuntimeError("join address changed outside activation")
     return data
@@ -92,7 +97,12 @@ class CaddyChanged(RuntimeError):
 def caddy_images(marker):
     paths = marker.parent / "caddy-before", marker.parent / "caddy-after"
     images = tuple(path.read_bytes() for path in paths)
-    hashes = json.loads(marker.read_text())
+    try:
+        hashes = json.loads(marker.read_text())
+    except FileNotFoundError:
+        raise CaddyChanged(f"missing Caddy write intent or hash file {marker}") from None
+    except ValueError:
+        raise CaddyChanged(f"invalid Caddy write hashes in {marker}") from None
     if not isinstance(hashes, list) or len(hashes) != 2:
         raise CaddyChanged(f"invalid Caddy write hashes in {marker}")
     for path, data, digest in zip(paths, images, hashes):
@@ -117,31 +127,32 @@ def written_prefix(marker, images, data):
         source = after[:n] + source[n:]
         before, after = after, before
     n = len(os.path.commonprefix([after, data]))
-    if data != after and data != after[:n] + source[n:]:
+    if data not in images and data != after[:n] + source[n:]:
         raise CaddyChanged("shared file differs from both saved images and any interrupted write")
     return after, n
 
 
-def repair_image(back, data, known=()):
+def repair_image(back, data):
     marker = pending_caddy(back)
     if not marker:
+        # Require proof of completion even when the public block needs no change.
+        folder = caddy_folder(back)
+        if (back / "complete.json").exists() or (folder / "caddy-before").exists():
+            caddy_images(folder / "caddy-hashes.json")
         return data
     images = caddy_images(marker)
-    # Reload may have stopped after a complete write. Other sites can legitimately have changed since.
-    with suppress(RuntimeError):
-        if marked(data) in known:
-            return data
+    # A growing write can finish the marked block and still overwrite the next site.
     target, _ = written_prefix(marker, images, data)
     return data if data in images else target
 
 
-def begin_caddy(back, actual, proposed, *, whole=False):
+def begin_caddy(back, actual, proposed):
     pending = pending_caddy(back)
     marker = pending or caddy_folder(back) / "caddy-hashes.json"
     if not marker.exists() and not (back / "complete.json").exists():
         return save_caddy(back, actual, proposed)
     images = caddy_images(marker)
-    if proposed not in images or (actual not in images and (whole or not pending)):
+    if proposed not in images or (actual not in images and not pending):
         # A manual mode switch or neighboring site edit can require a different pair.
         return save_caddy(back, actual, proposed)
     if actual in images:
@@ -160,15 +171,36 @@ def validate(data):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def confirm_checked_file(back):
+    # Use the same lock order as rollback. Never authorize a retired attempt.
+    rollback = back.parents[1]
+    with (rollback / ".lock").open("a") as lock, CADDY.open("rb") as file:
+        for held in (lock, file):
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        plan = json.loads((back / "complete.json").read_text())
+        if (rollback / "active").read_text() != str(back) or plan["new"] != str(HERE):
+            raise CaddyChanged("finished or superseded attempt")
+        data = file.read()
+        if marked(data) not in known_blocks(Path(plan["old"])):
+            raise CaddyChanged("unknown join block")
+        validate(data)
+        verify_caddy(file, data)
+        # Publish a private, checked baseline. Neither side claims a change to the shared file.
+        save_caddy(back, data, data)
+        verify_caddy(file, data)
+        finish_caddy(back)
+
+
+def verify_caddy(file, expected):
+    file.seek(0)
+    if file.read() != expected or not os.path.samestat(os.fstat(file.fileno()), CADDY.stat()):
+        raise CaddyChanged("Caddyfile changed before installation")
+
+
 def install_caddy(before, block, back=None):
     # Keep the bind-mounted inode. Never truncate before the complete write.
     proposed = with_block(before, block)
     with CADDY.open("r+b", buffering=0) as f:
-        def verify(expected):
-            f.seek(0)
-            if f.read() != expected or not os.path.samestat(os.fstat(f.fileno()), CADDY.stat()):
-                raise CaddyChanged("Caddyfile changed before installation")
-
         def update(data):
             nonlocal expected
             f.seek(0)
@@ -176,40 +208,40 @@ def install_caddy(before, block, back=None):
             expected = data[:written] + expected[written:]
             if written != len(data):
                 raise OSError("short Caddyfile write")
-            verify(expected)
+            verify_caddy(f, expected)
             f.truncate(len(data))
             expected = data
             os.fsync(f.fileno())
 
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         actual = f.read()
-        logical = repair_image(back, actual, (marked(before),)) if back else actual
+        logical = repair_image(back, actual) if back else actual
         if logical != before:
             raise CaddyChanged("Caddyfile changed before installation")
-        verify(actual)
+        verify_caddy(f, actual)
         validate(proposed)
         if proposed != actual:
             if back:
-                begin_caddy(back, actual, proposed, whole=actual == before)
-            verify(actual)
+                begin_caddy(back, actual, proposed)
+            verify_caddy(f, actual)
             expected = actual
             try:
                 update(proposed)
             except BaseException:
-                verify(expected)
+                verify_caddy(f, expected)
                 # Never roll back to a torn source. Its existing intent already covers a retry.
                 if expected != actual and actual == logical:
                     if back:
                         begin_caddy(back, expected, actual)
-                    verify(expected)
+                    verify_caddy(f, expected)
                     update(actual)
-                    verify(actual)
+                    verify_caddy(f, actual)
                 raise
-        verify(proposed)
+        verify_caddy(f, proposed)
         subprocess.check_call(["docker", "exec", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile",
                                "--adapter", "caddyfile"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                               timeout=30)
-        verify(proposed)
+        verify_caddy(f, proposed)
         if back:
             finish_caddy(back)
 
@@ -280,6 +312,13 @@ def prepare(back):
 def main(action, host=None, attempt=None):
     if os.geteuid() != 0:
         raise SystemExit("run as root")
+    if action == "confirm-checked-file":
+        if not host or attempt:
+            raise SystemExit("usage: open_choices.py confirm-checked-file ATTEMPT")
+        try:
+            return confirm_checked_file(Path(host))
+        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+            raise CaddyChanged(f"Caddy: confirmation failed. {error}") from None
     back = Path(attempt) if attempt else BACK
     saved_unit, saved_block = back / "previous-join.service", back / "previous-join.caddy"
     if action == "prepare":
@@ -300,11 +339,14 @@ def main(action, host=None, attempt=None):
                 raise RuntimeError("rollback block does not match the join unit")
             if action == "restore-public":
                 install_caddy(before, block, back)
-        except RuntimeError as error:
+        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
             folder = caddy_folder(back)
-            raise CaddyChanged(f"Caddy: {error}. Shared file {CADDY}, saved pair {folder / 'caddy-before'} "
-                               f"and {folder / 'caddy-after'}. If repairing by hand, restore only the block "
-                               "between the markers and keep the rest of the shared file unchanged.") from None
+            command = shlex.join(["/usr/bin/python3", "-B", str(HERE / "open_choices.py"),
+                                  "confirm-checked-file", str(back)])
+            raise CaddyChanged(f"Caddy: {error}. Compare the entire shared file {CADDY} with the saved images "
+                               f"{folder / 'caddy-before'} and {folder / 'caddy-after'}. Repair anything torn "
+                               "by hand, keep newer edits of other sites and validate the whole file with Caddy. "
+                               f"Only after checking it, run {command}") from None
         return
     if action == "close":
         close(saved_unit.read_text(), saved_block)
