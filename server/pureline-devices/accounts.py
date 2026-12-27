@@ -233,8 +233,12 @@ class Accounts:
                                  (provider, subject)).fetchone()
                 if row:
                     lock(db, row[0])
-                for table in "waiting", "asked":
-                    db.execute(f"DELETE FROM {table} WHERE provider=? AND subject=?", (provider, subject))
+                db.execute("DELETE FROM waiting WHERE provider=? AND subject=?", (provider, subject))
+                if db.execute("DELETE FROM asked WHERE provider=? AND subject=?", (provider, subject)).rowcount:
+                    # Keep the same position without retaining a deleted subject at the round boundary.
+                    db.execute("INSERT INTO asked SELECT :p, subject FROM identities WHERE provider=:p AND subject<:s"
+                               " UNION ALL SELECT :p, subject FROM waiting WHERE provider=:p AND subject<:s"
+                               " ORDER BY subject DESC LIMIT 1", dict(p=provider, s=subject))
 
     def reopen(self, customer, key):
         with self.transaction(attach=True) as (db, _):

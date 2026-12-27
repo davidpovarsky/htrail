@@ -99,11 +99,17 @@ Accounts allow 12 people and 30 devices, checked again when a device enrolls.
 
 ### When an iTorah account is deleted
 
-Every minute, and once at the start, the service asks iTorah which of the accounts it knows were
-deleted (`POST /oauth/pureline/accounts`, up to 50 at a time). iTorah reports only deletions it recorded.
+At startup and 60 seconds after each round ends, the service asks iTorah which accounts were
+deleted (`POST /oauth/pureline/accounts`, up to 50 at a time). Each round stops normally after at most
+28 questions and resumes from its saved place next time. Two rounds and a repeated question around
+a restart fit within iTorah's limit of 60 per rolling minute. Allow three rounds per 3,000 accounts
+(about three minutes plus request time, including the wait for the first round). From startup the
+first pass takes two one-minute waits plus request time, assuming no errors.
+
+iTorah reports only deletions it recorded.
 An account that is merely missing there, for example after restoring a backup, is not reported. The
 answer is signed with the key above and carries the question's random number. If someone signed in or was
-approved while iTorah answered, that account waits for the next minute. A question that fails ends the
+approved while iTorah answered, that account waits for the next pass. A question that fails ends the
 round, and the next round goes on behind it. For a deleted account Pureline ends all sessions, cancels unused
 codes and forgets the iTorah identity. People, levels, app settings and devices stay exactly as they
 are, so filtering goes on. The listing shows the family as `closed`.

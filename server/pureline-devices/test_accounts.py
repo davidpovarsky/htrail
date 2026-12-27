@@ -29,7 +29,7 @@ import account_http
 import manage
 import provider
 from account_http import LOGIN, SESSION, Website, configured
-from accounts import Accounts
+from accounts import Accounts, create_account
 from check_accounts import StandIn
 from provider import ITorah, encode
 from registry import Refused, Registry, digest
@@ -328,6 +328,63 @@ class StoreTest(Case):
         except TimeoutError:
             asked.append("failed")
         return asked
+
+    def test_deleted_account_beyond_the_provider_limit(self):
+        names = [f"account {n:04}" for n in range(1, 3002)]
+        with self.store.transaction(attach=True) as (db, now):
+            for name in names:
+                create_account(db, "test", name, now)
+        token, _ = self.store.signin("test", names[-1], False)
+        self.now = 1017.25  # three seconds before a minute boundary
+        starts = []
+
+        def gone(subjects):
+            starts[:] = [t for t in starts if t > self.now - 60]
+            if len(starts) >= 60:
+                raise RuntimeError("429 slow_down")
+            starts.append(self.now)
+            self.now += .2
+            self.assertLessEqual(len(subjects), 50)
+            return [name for name in subjects if name == names[-1]]
+
+        def run(expected):
+            batches = self.round(gone)
+            self.assertEqual(len(batches), 28)
+            actual = [name for batch in batches for name in batch]
+            self.assertEqual(len(actual), len(expected))
+            for subject, wanted in zip(actual, expected):
+                self.assertEqual(subject, wanted)
+            return actual
+
+        output = io.StringIO()
+        with redirect_stdout(output), redirect_stderr(output):
+            first = run(names[:1400])
+            self.store.request(token, "family")
+            # A restart repeats the last question, then starts another round immediately.
+            gone(names[1350:1400])
+            self.store = Accounts(self.path, self.r, "open")
+            second = run(names[1400:2800])
+            self.assertEqual(len(starts), 57)
+            self.store.request(token, "family")
+            self.now += 60
+            third = run(names[2800:] + names[:1150])
+        self.assertEqual(output.getvalue(), "")
+        self.assertEqual(set(first + second + third), set(names))
+        with self.assertRaisesRegex(Refused, "signed_out"):
+            self.store.request(token, "family")
+        self.assertNotIn(names[-1].encode(), self.path.read_bytes())
+
+    def test_deleting_the_last_subject_in_a_round_preserves_progress(self):
+        self.store.signups = "open"
+        for name in ("first", "last-subject", "next"):
+            self.store.signin("test", name, False)
+        self.store.signups = "invited"
+        self.store.signin("test", "invited", False)
+        with patch.object(account_http, "QUESTIONS_PER_ROUND", 1), patch.object(account_http, "ASK_AT_ONCE", 3):
+            self.assertEqual(self.round(lambda _: ["last-subject"]), [["first", "invited", "last-subject"]])
+            self.assertNotIn(b"last-subject", self.path.read_bytes())
+            self.store = Accounts(self.path, self.r)
+            self.assertEqual(self.round(lambda _: []), [["next"]])
 
     def test_a_batch_that_fails_keeps_nobody_else_waiting(self):
         self.store.signups = "open"

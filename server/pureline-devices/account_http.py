@@ -10,6 +10,8 @@ from accounts import Accounts, LOGIN_SECONDS
 from provider import ASK_AT_ONCE, ITorah
 from registry import Refused, digest
 
+# iTorah allows 60 questions per rolling minute. Leave room for a restart and a repeated batch.
+QUESTIONS_PER_ROUND = 28
 LOGIN = "__Host-pureline-login"
 SESSION = "__Host-pureline"
 SITE = Path(__file__).with_name("site")
@@ -63,7 +65,7 @@ class Website:
         self.minute, self.counts = None, Counter()
 
     def follow_provider(self):
-        """Once around all accounts: ends the management of families whose iTorah account was deleted.
+        """One bounded round: ends the management of families whose iTorah account was deleted.
 
         An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
         keep the others from being asked about.
@@ -71,8 +73,10 @@ class Website:
         self.store.registry.forget_joined()
         name = self.provider.name
         start = self.store.place(name)
+        remaining = QUESTIONS_PER_ROUND
         for after, last in (start, "\U0010ffff"), ("", start):
-            while batch := self.store.batch(name, after, last, ASK_AT_ONCE):
+            while remaining and (batch := self.store.batch(name, after, last, ASK_AT_ONCE)):
+                remaining -= 1
                 after = max(batch)
                 self.store.remember_place(name, after)
                 gone = set(self.provider.gone(list(batch)))

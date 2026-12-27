@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Resume deletion checks before iTorah's limit (NOT live)
+
+Area: `server/pureline-devices/` (`account_http.py`, `accounts.py`, `test_accounts.py`, `README.md`).
+
+- **Was:** iTorah could reject question 61 on every pass, leaving the last of 3,001 accounts open indefinitely.
+- **Changed:** stop normally after 28 questions of up to 50 accounts, counting both sides of the wrap together.
+  Two rounds and a repeated question after a restart fit within 60 per rolling minute. When the last subject
+  is deleted, save its predecessor so the next round still starts at the right place.
+- **Must not break:** keep the saved position across restarts and advance past a failing batch. Only real errors
+  start failure logging. A deleted identity must still be forgotten.
+- **Tests:** `test_deleted_account_beyond_the_provider_limit` checks all 3,001 subjects and the last session
+  against a rolling limit across unaligned minutes. `test_a_batch_that_fails_keeps_nobody_else_waiting` checks failure fairness.
+
 ## 2026-12-27: Deleting an iTorah account closes the family's management (NOT live)
 
 Area: `server/pureline-devices/` (`provider.py`, `accounts.py`, `account_http.py`, `service.py`, `manage.py`, `README.md`).
