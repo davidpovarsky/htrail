@@ -6,6 +6,7 @@ is ever stored here. Joining needs a one-time code that belongs to one person.
 import base64
 import hashlib
 import ipaddress
+import os
 import secrets
 import sqlite3
 import sys
@@ -258,6 +259,7 @@ class Levels:
 
     def __init__(self, path):
         self.path, self.db, self.version, self.known = str(path), None, None, {}
+        self.identity = None
         self.choices = {}
         self.undecided = {}
         self.has_choices = False
@@ -274,10 +276,20 @@ class Levels:
             cache[stamp] = rows
         return cache[stamp]
 
+    def file_identity(self):
+        info = os.stat(self.path)
+        return info.st_dev, info.st_ino
+
     def refresh(self):
         """Return removed addresses and those with a changed level or effective app choice."""
-        if self.db is None:
-            self.db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, timeout=.01)
+        identity = self.file_identity()
+        if identity != self.identity:
+            # Both SQLite's data_version and owner counters can repeat in a restored file.
+            # Keep the published snapshot until the replacement passes every read.
+            db = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True, timeout=.01)
+            if self.db is not None:
+                self.db.close()
+            self.db, self.identity, self.version, self.cache = db, identity, None, {}
         version = self.db.execute("PRAGMA data_version").fetchone()[0]
         if version == self.version:
             return set()
@@ -298,14 +310,18 @@ class Levels:
                     managed = self.owner_choices(cache, "person", person, pv)
                     if own or managed:
                         choices[address] = own | managed if managed else own
-                self.has_choices = True
+                has_choices = True
             else:
                 fresh = dict(self.db.execute("SELECT d.address,p.level FROM devices d JOIN people p ON p.id=d.person"))
                 undecided = dict.fromkeys(fresh, "today")
+                has_choices = False
+        if self.file_identity() != identity:
+            raise sqlite3.OperationalError("registry replaced during refresh")
         changed = {a for a, level in self.known.items()
                    if fresh.get(a) != level or choices.get(a) != self.choices.get(a)
                    or undecided.get(a) != self.undecided.get(a)}
         self.choices, self.undecided, self.cache = choices, undecided, cache
+        self.has_choices = has_choices
         self.known, self.version = fresh, version
         return changed
 

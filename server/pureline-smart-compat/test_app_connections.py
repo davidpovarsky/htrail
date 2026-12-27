@@ -1,15 +1,19 @@
 """Exercise both proxy hooks in load order, without a TUN interface or external DNS."""
+import asyncio
 import base64
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "deploy/pureline-wireguard-20261128"))
 sys.path.insert(0, str(ROOT / "server/pureline-devices"))
+import check_app_release
 import device_addon
 import network_policy
 import pureline_health
@@ -65,6 +69,47 @@ class Connections(unittest.TestCase):
             db.execute("DROP TABLE person_app_choices")
         with self.assertLogs(level="ERROR"):
             self.assertFalse(pureline_health.compatibility_coverage()["app_choices"])
+
+    def test_loopback_choice_probe_is_independent_of_image_health(self):
+        self.addCleanup(self.devices.levels.db.close)
+        addons = device_addon.ctx.master.addons
+        addons["purelinenetworkpolicy"] = self.network
+        addons["purelinedevices"] = self.devices
+        client = SimpleNamespace(proxy_mode=device_addon.ProxyMode.parse("regular"),
+                                 peername=("127.0.0.1", 1234), sockname=("127.0.0.1", 18530))
+        connection = Mock()
+
+        def request(method, url):
+            parsed = urlsplit(url)
+            req = SimpleNamespace(method=method, host=parsed.hostname, path=parsed.path + "?" + parsed.query,
+                                  port=80, scheme=parsed.scheme, headers={})
+            flow = SimpleNamespace(request=req, client_conn=client)
+            asyncio.run(pureline_health.PurelineHealth().requestheaders(flow))
+            reply = connection.getresponse.return_value
+            reply.status = flow.response.status_code
+            reply.read.return_value = flow.response.content
+
+        connection.request.side_effect = request
+        manifest = "a" * 64
+        with patch.object(check_app_release, "HTTPConnection", return_value=connection), \
+                patch.object(Path, "read_text", return_value='{"identity":"' + manifest + '"}'), \
+                patch.dict(os.environ, PURELINE_RUNTIME_MANIFEST_ID=manifest), \
+                patch.object(pureline_health, "pool_ready", return_value=True) as pool, \
+                patch.object(pureline_health, "relay_ready", return_value=False) as relay:
+            self.assertTrue(check_app_release.proxy_ready(choices_only=True))
+            pool.assert_not_called()
+            relay.assert_not_called()
+            with self.assertRaises(RuntimeError):
+                check_app_release.check("proxy", None)
+            relay.assert_called_once()
+            relay.return_value = True
+            check_app_release.check("proxy", None)
+            with patch.dict(os.environ, PURELINE_RUNTIME_MANIFEST_ID="b" * 64):
+                self.assertFalse(check_app_release.proxy_ready(choices_only=True))
+            with patch.object(self.devices, "refresh", return_value=False):
+                self.assertFalse(check_app_release.proxy_ready(choices_only=True))
+            client.proxy_mode = device_addon.WIREGUARD
+            self.assertFalse(check_app_release.proxy_ready(choices_only=True))
 
     def test_choice_disconnects_only_affected_clients_and_mail_is_refused_at_accept(self):
         a, b = self.join(1), self.join(2)

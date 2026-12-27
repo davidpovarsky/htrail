@@ -41,16 +41,34 @@ responses without credentials or a choice body.
    Offer the choice screen and capable enrollment only after this passes.
 
 The enrollment service checks the local proxy on port 18530 for each app route and capable enrollment.
+Its loopback probe verifies the release, choice support and a readable choice snapshot independently
+of the image workers and relay. All three release checks still require full proxy health.
 An absent, stale or mismatched proxy hides the routes with 404 and rejects capable enrollment with 503
 before consuming a code. A regular device read or removal still works.
 
 ## Rolling back to v16
 
 **V16 does not enforce app blocks, including manager blocks and blocked defaults.** Stop offering the feature.
+**Do not join new devices during rollback.** V16 ignores `app_choices` and stores every new device as
+`today`. That default survives the return to the new release. Pause enrollment before switching the join
+service and resume only after the forward release passes the public check.
 Restore the earlier public block first. Restore and restart the earlier enrollment service too. Confirm both
 public app routes return 404 and the loopback service returns 404 for `GET /v1/apps` before restoring the proxy.
 Do not run a proxy-only rollback while advertising choices. Keep the upgraded database and its saved choices
 for a later forward release. V16 ignores those settings.
+
+Record the rollback window in UTC. On the retained registry, bind `:start_epoch` and `:end_epoch` to the
+first second of rollback and the first second after rollback, respectively, as integer Unix seconds.
+This read-only query lists devices still registered from that window.
+
+```sql
+SELECT id, person, name, platform, address, datetime(created, 'unixepoch') AS joined_utc, undecided
+FROM devices
+WHERE created >= :start_epoch AND created < :end_epoch
+ORDER BY created, id;
+```
+
+The owner decides what to do with each listed device. Do not change its default automatically.
 
 Shutdown reporting for the TUN mode is in `deploy/pureline-wireguard-20261128/wireguard_lifecycle.py`.
 
