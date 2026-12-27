@@ -37,12 +37,12 @@ class ManagedTest {
             } == true
         }
 
-        suspend fun rules(locked: Boolean) {
+        suspend fun rules(locked: Boolean, vpn: String? = if (locked) app.packageName else null) {
             withTimeout(15_000) {
                 while (true) {
                     val set = policy.getUserRestrictions(admin)
                     if (phoneRules(Build.VERSION.SDK_INT).all { set.getBoolean(it) == locked } &&
-                        policy.getAlwaysOnVpnPackage(admin) == (if (locked) app.packageName else null) &&
+                        policy.getAlwaysOnVpnPackage(admin) == vpn &&
                         policy.isAlwaysOnVpnLockdownEnabled(admin) == locked &&
                         policy.isUninstallBlocked(admin, app.packageName) == locked &&
                         (app.packageName in policy.getUserControlDisabledPackages(admin)) == locked) break
@@ -77,11 +77,15 @@ class ManagedTest {
             check(device.state.value.problem == Problem.LockWrong && device.state.value.locked)
             device.unlock("2468")
             check(!device.state.value.locked)
-            rules(false)
-            step = "removing while locked"
-            device.turnOn()
+            rules(false, vpn = app.packageName)
+            delay(2_000)
+            device.refresh()
+            check(device.state.value.connected) // unlocking alone must not end filtering
+            step = "locking again"
             device.lock("2468")
+            check(device.state.value.locked)
             rules(true)
+            step = "removing while locked"
             val count = Outside(app).open(URL("http://10.0.2.2:18080/remove-all")).getInputStream().bufferedReader().use { it.readText() }
             check(count.trim() == "0")
             withTimeout(65_000) {
@@ -94,7 +98,7 @@ class ManagedTest {
             locked
         } catch (error: Throwable) {
             direct.socketFactory.createSocket("10.0.2.2", 18081).use {
-                it.getOutputStream().write("Failure $step ${error.javaClass.simpleName}".toByteArray())
+                it.getOutputStream().write("Failure $step ${error.javaClass.simpleName} ${device.state.value}".toByteArray())
             }
             throw error
         }

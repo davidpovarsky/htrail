@@ -89,7 +89,7 @@ with socket.create_server(("127.0.0.1", 18081)) as server:
         client.settimeout(15)
         picture = client.makefile("rb").read()
     if not picture.startswith(b"\x89PNG") or not picture.endswith(b"IEND\xaeB`\x82"):
-        sys.exit("Managed test failed: " + repr(picture[:100]))
+        sys.exit("Managed test failed: " + repr(picture[:400]))
     Path(sys.argv[1]).write_bytes(picture)
     print("ok   managed restrictions, wrong code, release by code and by account removal")
 END

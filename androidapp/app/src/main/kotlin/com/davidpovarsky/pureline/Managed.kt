@@ -44,10 +44,14 @@ class Managed(private val context: Context) {
             }
         } else {
             steps += {
+                // Taking the choice of VPN back closes the tunnel, and from Android 12 also its approval, so filtering would end by
+                // unlocking alone. While the phone is in the account only the block around the tunnel is lifted.
+                val gone = !state.joined || state.removed
+                val ours = policies.getAlwaysOnVpnPackage(me) == name
                 // Before Android 12, clearing this unconditionally would also cancel a family's own always-on choice.
-                if (Build.VERSION.SDK_INT >= 31 || releaseVpn || hasLockRules() || policies.isUninstallBlocked(me, name)) {
+                if (Build.VERSION.SDK_INT >= 31 || releaseVpn || hasLockRules() || policies.isUninstallBlocked(me, name) || gone && ours) {
                     releaseVpn = true
-                    policies.setAlwaysOnVpnPackage(me, null, false)
+                    policies.setAlwaysOnVpnPackage(me, if (ours && !gone) name else null, false)
                     releaseVpn = false
                 }
             }
