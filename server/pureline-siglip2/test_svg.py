@@ -1,4 +1,5 @@
 """What the SVG checker draws for the model. Needs cairosvg, so run it on Linux: python3 -B test_svg.py"""
+import base64
 import io
 import pathlib
 import subprocess
@@ -38,6 +39,24 @@ class SVG(unittest.TestCase):
     def test_harmless_leftovers_are_accepted(self):
         self.assertIsNotNone(draw(TOP + 'viewBox="0 0 9 9"><image width="3" height="3"/><mask id="1a" style="mask-type:alpha">'
                                   '<rect width="9" height="9"/></mask><g mask="url(#1a)"><rect width="9" height="9"/></g></svg>')[0])
+
+    def test_a_photo_under_a_cover_is_never_passed_on(self):
+        # A browser drops these covers and shows the photo, while our drawing shows the cover.
+        data = io.BytesIO()
+        Image.new("RGB", (9, 9), "red").save(data, "PNG")
+        photo = '<image width="9" height="9" href="data:image/png;base64,%s"/>' % base64.b64encode(data.getvalue()).decode()
+        cover = '<rect width="9" height="9" fill="#00f" %s="url(#a)"/>'
+        mask = '<mask id="a"><rect width="9" height="9"/></mask>'
+        clear = '<filter id="a"><feFlood flood-opacity="0"/></filter>'
+        for body in (photo, mask + photo + cover % "mask", clear + photo + cover % "filter"):
+            im, note = draw(TOP + 'viewBox="0 0 9 9">' + body + "</svg>")
+            self.assertIsNotNone(im)
+            self.assertIn("PURELINE_RASTERIZED_ALLOW", note)
+        symbol = '<symbol id="b" viewBox="0 0 9 9">%s</symbol>'
+        self.assertIsNone(draw(TOP + 'viewBox="0 0 9 9">' + mask + symbol % (photo + cover % "mask") + "</svg>")[0])
+        self.assertIsNotNone(draw(TOP + 'viewBox="0 0 9 9">' + symbol % photo + "</svg>")[0])
+        # Plain drawings stay sharp SVG files.
+        self.assertNotIn("PURELINE_RASTERIZED_ALLOW", draw(TOP + 'viewBox="0 0 9 9">' + mask + cover % "mask" + "</svg>")[1])
 
     def test_still_refused(self):
         for bad in ('<rect style="width:9px"/>', '<image href="https://example.com/a.png"/>', "<script/>",

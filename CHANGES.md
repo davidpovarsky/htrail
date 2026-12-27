@@ -4,6 +4,20 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A photo inside an SVG file could be shown without being judged (NOT live)
+
+Area: `server/pureline-siglip2/downstream/svg_worker.py`.
+
+- **Was:** an allowed SVG is passed on as the original file. Our renderer applies masks by opacity only and skips most filters, so
+  it drew a cover that a browser leaves out. Our check saw the cover, and the browser showed the photo beneath it. Seen offline with
+  colour squares in four of seven test files, with v18 and v19 code alike. No real page doing this is known.
+- **Changed:** a file that holds an embedded photo is always replaced by the drawing that was judged, as blended files already are.
+  An icon collection with a photo and a mask or filter is refused.
+- **Why:** only what was judged may be shown.
+- **Must not break:** drawings without photos stay SVG files. Scripts that ask for SVG still get SVG around the picture. Collections
+  without masks and filters are judged as before.
+- **Tests:** `test_a_photo_under_a_cover_is_never_passed_on` in `test_svg.py`.
+
 ## 2026-12-27: Renew the proxy's revocation list while it runs (live since 2026-12-27, v19)
 
 Area: `server/pureline-smart-compat/pureline_health.py`, `downstream/pureline_addon_candidate.py`.
