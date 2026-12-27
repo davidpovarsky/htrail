@@ -264,8 +264,18 @@ final class PurelineDevice {
             if certificateTrusted { await probeCertificate() }  // it can be removed in Settings, or be needed only now
             #endif
         } catch PurelineJoinService.Failure.removed {
-            removedElsewhere = true
+            removed(token: current.token)
+        } catch PurelineJoinService.Failure.unreachable {
+            // The server carries nothing for a removed device, so its 401 never arrives through the tunnel.
+            coordinator.checkRemoval(token: current.token) { [weak self] in self?.removed(token: current.token) }
         } catch {}  // offline: the last known level stays on screen
+    }
+
+    /// The server no longer filters or carries anything for this device, so a connection left open only cuts off its internet.
+    private func removed(token: String) {
+        guard membership?.token == token, !removedElsewhere else { return }
+        removedElsewhere = true
+        if coordinator.anyActive { coordinator.requestDisconnect() }
     }
 
     private func work(_ operation: () async throws -> Void) async {
