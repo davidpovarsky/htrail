@@ -1,0 +1,80 @@
+"""Synthetic responses through the server hooks and the repository's HTTP adapter."""
+import base64
+from enum import Enum
+import hashlib
+from pathlib import Path
+import sys
+from types import SimpleNamespace as Info
+import unittest
+from unittest.mock import AsyncMock, Mock, patch
+
+
+class Action(Enum):
+    ALLOW = "allow"
+    BLUR = "blur"
+    REPLACE = "replace"
+    ERROR = "error"
+
+
+HERE = Path(__file__).resolve().parent
+MODELS = Info(FilterAction=Action, FilterOutcome=Info, FilterDecision=Info)
+DISPOSITION = Info(IGNORE="ignore", FAIL_CLOSED_IMAGE="closed")
+STUBS = {
+    "runtime_contract": Info(prepare_runtime=Mock()),
+    "mitmproxy": Info(ctx=Mock(), http=Mock()),
+    "local_image_filter.config": Info(load_settings=Mock()),
+    "local_image_filter.domain.models": MODELS,
+    "local_image_filter.image.rewrite": Info(create_failure_placeholder=lambda *a, **kw: (b"hidden", "image/png")),
+    "local_image_filter.proxy.filters": Info(ResponseDisposition=DISPOSITION, ResponseEligibility=Mock()),
+    "local_image_filter.runtime.container": Info(RuntimeContainer=Mock(), build_runtime=Mock()),
+    "downstream.http_body_bounds": Info(install_http_body_bounds=Mock()),
+}
+with patch.object(sys, "path", [str(HERE), str(HERE.parent / "pureline-image-speed"),
+                               str(HERE.parents[1] / "tools/filter-quality"), *sys.path]), patch.dict(sys.modules, STUBS):
+    from downstream.pureline_addon_candidate import PurelineVerifiedFilter
+
+
+def eligibility(**data):
+    mime = data["content_type"]
+    return Info(disposition="inspect" if mime.startswith("image/") else "ignore", mime_type=mime)
+
+
+class Pictures(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        # decode_outcome imports the classifier's data types at call time.
+        models = patch.dict(sys.modules, {"local_image_filter.domain.models": MODELS})
+        models.start()
+        self.addCleanup(models.stop)
+        self.proxy = PurelineVerifiedFilter()
+        self.proxy.bounds = self.proxy.semaphore = object()
+        self.proxy.runtime = Info(settings=Info(section=lambda section: {}))
+        self.proxy.eligibility = Info(classify=eligibility)
+        self.proxy.pool = Info(closed=False, inspect=AsyncMock())
+        self.inspect = self.proxy.pool.inspect
+
+    async def send(self, body, headers, *, status=200, request=None):
+        response = Info(status_code=status, headers=headers, raw_content=body, content=body)
+        flow = Info(id="test", metadata={}, client_conn=Info(id="client"), response=response,
+                    request=Info(method="GET", headers=request or {}, path="/", pretty_host="synthetic.invalid"))
+        self.proxy.responseheaders(flow)
+        await self.proxy.response(flow)
+        return response
+
+    async def test_allow_requires_complete_evidence_and_the_promised_svg_raster(self):
+        svg = b'<svg xmlns="http://www.w3.org/2000/svg"/>'
+        png = b"\x89PNG\r\n\x1a\nchecked"
+        pipeline = {"svgPresentation": "rasterized_allow", "svgInspectedRasterSHA256": hashlib.sha256(png).hexdigest()}
+        for complete, presentation, raster, expected in (
+            (True, {}, None, svg), (True, pipeline, png, png),
+            (True, pipeline, None, b"hidden"), (True, pipeline, b"other", b"hidden"),
+            (False, {}, None, b"hidden"), ("false", {}, None, b"hidden"),
+        ):
+            with self.subTest(complete=complete, presentation=bool(presentation), raster=raster):
+                self.inspect.return_value = {
+                    "content_hash": hashlib.sha256(svg).hexdigest(), "cache_hit": True,
+                    "decision": {"action": "allow", "reasons": [], "modelEvidenceComplete": complete},
+                    "response": {"pipeline": presentation}, "replacement_mime_type": "image/png" if raster else None,
+                    "replacement": base64.b64encode(raster).decode() if raster else None,
+                }
+                response = await self.send(svg, {"content-type": "image/svg+xml"})
+                self.assertEqual(response.content, expected)

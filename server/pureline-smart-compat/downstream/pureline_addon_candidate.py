@@ -2,6 +2,7 @@
 from __future__ import annotations
 import asyncio
 import base64
+import hashlib
 import sys
 import time
 from pathlib import Path
@@ -276,7 +277,21 @@ class PurelineVerifiedFilter(PurelineRemoteFilter):
             flow.metadata["pureline_pool_wait_ms"] = timings.get("pool_wait_ms", 0)
             flow.metadata["pureline_worker_ms"] = timings.get("worker_ms", 0)
             flow.metadata["pureline_cache_state"] = timings.get("cache_state", "miss")
-            return decode_outcome(value)
+            outcome = decode_outcome(value)
+            if value["decision"]["action"] == "allow":
+                # Cached replies also need proof. The decoder coerces non-empty strings to True.
+                if value["decision"]["modelEvidenceComplete"] is not True:
+                    raise ValueError("incomplete allow")
+                pipeline = outcome.response.get("pipeline", {})
+                png = outcome.replacement_bytes
+                rasterized = pipeline.get("svgPresentation") == "rasterized_allow"
+                if rasterized or png is not None or pipeline.get("curatedUIAsset"):
+                    if (not rasterized or mime_type != "image/svg+xml" or not png
+                            or outcome.replacement_mime_type != "image/png"
+                            or not png.startswith(b"\x89PNG\r\n\x1a\n")
+                            or hashlib.sha256(png).hexdigest() != pipeline.get("svgInspectedRasterSHA256")):
+                        raise ValueError("invalid inspected SVG raster")
+            return outcome
         finally:
             flow.metadata["pureline_inspection_ms"] = round((time.monotonic() - started) * 1000, 3)
             self.active_inspections.pop(flow.id, None)

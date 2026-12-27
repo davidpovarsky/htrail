@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Require the inspected SVG drawing on delivery (not live)
+
+- A raster-only allow without its PNG returned the original SVG. A malformed evidence flag could also become true during decoding.
+- The proxy checks the raw flag and the promised PNG against its recorded digest, including cached answers. Invalid allows use the existing failure replacement.
+- Preserve ordinary static SVG and valid raster-only answers. Synthetic delivery checks in `test_picture_response.py` cover both.
+
 ## 2026-12-27 — Forget a movie's table when its file changes (NOT live)
 
 - **Was** the table of a movie was remembered by address alone. When another file took that address, its pictures could
