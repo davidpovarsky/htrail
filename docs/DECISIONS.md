@@ -687,3 +687,27 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
 - Run each bounded token exchange in a separate process. A thread with a timed wait would
   leave DNS or a trickling response running after the callback had returned. Keep the fixed
   HTTPS destination and pass exchange data through pipes only.
+
+## 2026-12-27 — Four app video checks and cancellation at the gateway (NOT live)
+
+- Try four FIFO places, matching the relay's four calls. On generated feeds, dropping abandoned work helped
+  even at three. Four reduced waits further. Six and above bought less extra throughput, delayed page pictures
+  and spent more time waiting inside the engine. The mixed relay trace alone cannot establish a live gain.
+  Keep three as a gateway-only startup override. Keep the existing look-ahead, two decoders, pairing window,
+  page waves, oldest pick and idle window.
+- Reject visible-first ordering. The gateway has no playhead, even an oracle worsened concurrent playback,
+  and reordering at the relay can overtake page pictures. Cancel queued work on a real disconnect only.
+  Keep shared results and let a sent check finish under its place. Releasing it early could oversubscribe
+  the relay. Hold the place through a short retry delay to bound traffic when a restart refuses calls.
+- Use a bounded anonymous response history on the authenticated local health route. A fresh random key
+  groups playlist siblings within the gateway process. Stage times may overlap. Never persist the history.
+
+## 2026-12-27 — Record whole-video decisions when the picture check finishes (NOT live)
+
+- With the optional rule enabled, register distinct video and moment pairs on the shared check.
+  Apply its answer before waking callers. Account for a cached answer at lookup. Keep the existing
+  policy thresholds and moment sets. Failed checks produce no decision.
+- Supersedes keeping the request alive for this rule. Shielding the handler cannot prevent a
+  failed response write, interrupted origin or cleaner exception from cancelling the waiter.
+  The sent check already owns a place until completion and can update every interested video
+  without retaining the HTTP handler. Drop unsent work when its last viewer leaves.

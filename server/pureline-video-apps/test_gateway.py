@@ -1,5 +1,6 @@
 """The service against a local origin: whole files, ranges, late index, playlists and errors."""
 import asyncio
+import json
 import re
 import subprocess
 
@@ -46,15 +47,16 @@ def drive(site, work, judge=classify, serve=None):
         app.router.add_get("/{p:.*}", origin)
         runners = []
         for a in (app, gateway.application(judge, "t")):
-            runner = web.AppRunner(a)
+            runner = web.AppRunner(a, handler_cancellation=True)
             await runner.setup()
             s = web.TCPSite(runner, "127.0.0.1", 0)
             await s.start()
             runners.append((runner, s._server.sockets[0].getsockname()[1]))
         async with ClientSession() as client:
             async def get(path, **headers):
-                async with client.get(f"http://127.0.0.1:{runners[1][1]}{path}", headers={
-                        "X-Pureline-Token": "t", "X-Pureline-Origin": f"http://127.0.0.1:{runners[0][1]}", **headers}) as r:
+                fields = {"X-Pureline-Token": "t", "X-Pureline-Origin": f"http://127.0.0.1:{runners[0][1]}", **headers}
+                async with client.get(f"http://127.0.0.1:{runners[1][1]}{path}",
+                                      headers={k: v for k, v in fields.items() if v is not None}) as r:
                     return r.status, r.headers, await r.read()
             try:
                 return await work(get)
@@ -214,3 +216,177 @@ def test_short_movie_sends_only_decided_prefix_while_last_answer_waits(tmp_path,
     data = drive(tmp_path, work, judge)
     red, green, count = look(data)
     assert len(data) == path.stat().st_size and not red and green and count == 40
+
+
+@pytest.fixture(scope="module")
+def moving(tmp_path_factory):
+    # The concealment fixture has repeated solid frames that share one pending verdict.
+    directory = tmp_path_factory.mktemp("moving")
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=160x96:r=20:d=5",
+                    "-c:v", "libx264", "-movflags", "+faststart", directory / "a.mp4"], check=True)
+    return directory
+
+
+def test_piece_timings_are_private_bounded_and_count_reuse(moving):
+    async def allow(body):
+        await asyncio.sleep(.01)
+        return "allow"
+
+    async def work(get):
+        assert (await get("/health?pieces=1", **{"X-Pureline-Token": "bad"}))[0] == 403
+        local = {"X-Pureline-Origin": None}
+        for _ in range(2):
+            assert (await get("/a.mp4?private=123"))[0] == 200
+        assert (await get("/health?pieces=1"))[0] == 404  # origin path
+        status, headers, data = await get("/health?pieces=1", **local)
+        assert status == 200 and headers["Cache-Control"] == "no-store"
+        rows = json.loads(data)["pieces"]
+        assert len(rows) == 2 and rows[0]["video"] == rows[1]["video"]
+        assert re.fullmatch("[a-f0-9]{16}", rows[0]["video"])
+        assert set(rows[0]) == {"video", "quality", "pictures", "reused", "judged", "client_left",
+                                "download_ms", "decode_ms", "wait_ms", "judge_ms", "rebuild_ms", "total_ms"}
+        assert rows[0]["quality"] == "160x96" and not rows[0]["client_left"]
+        assert all(rows[0][k] > 0 for k in ("download_ms", "decode_ms", "judge_ms", "rebuild_ms", "total_ms"))
+        assert rows[0]["judged"] > 0 and rows[1]["judged"] == 0
+        assert rows[1]["reused"] == rows[1]["pictures"] == rows[0]["pictures"]
+        return rows[0]["video"]
+
+    assert drive(moving, work, allow) != drive(moving, work, allow)
+    gate = gateway.Gateway(classify, "test")
+    assert gate.pieces.maxlen == 256
+
+
+def test_disconnect_releases_queued_pictures(moving, monkeypatch):
+    started, release = asyncio.Event(), asyncio.Event()
+    sent, gates = [], []
+    original = gateway.Gateway.start
+
+    async def capture(gate, app):
+        gates.append(gate)
+        await original(gate, app)
+
+    monkeypatch.setattr(gateway.Gateway, "start", capture)
+
+    async def judge(body):
+        sent.append(body)
+        if len(sent) == gateway.PARALLEL:
+            started.set()
+        await release.wait()
+        return "allow"
+
+    async def work(get):
+        task = asyncio.create_task(get("/a.mp4"))
+        try:
+            async with asyncio.timeout(10):
+                await started.wait()
+                gate = gates[0]
+                while len(gate.waiters) <= gateway.PARALLEL:
+                    await asyncio.sleep(.01)
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+                while gate.waiters or not gate.pieces:
+                    await asyncio.sleep(.01)
+                assert gate.pieces[-1]["client_left"]
+                assert len(gate.sent) == gateway.PARALLEL
+        finally:
+            release.set()
+        await asyncio.gather(*gate.verdicts.values())
+        assert len(sent) == gateway.PARALLEL
+
+    drive(moving, work, judge)
+
+
+@pytest.mark.parametrize("ending", ["before_headers", "write", "origin_reset", "mp4_cleaner", "ts_cleaner", "ump_cleaner"])
+def test_sent_refusal_closes_the_next_piece(site, monkeypatch, ending):
+    from test_ump import build, take_apart
+    from cleaner import Gate
+
+    ts, mixed = ending == "ts_cleaner", ending == "ump_cleaner"
+    sent, release, finished, preparing = (asyncio.Event() for _ in range(4))
+    original_serve = gateway.Gateway.serve
+    original_stream = gateway.Gateway.stream
+    original_wait = Gate.wait_one
+    gates = []
+
+    async def serve(gate, request):
+        gate.limit.current = lambda: dict(enabled=True, share=.3, at_least=1)
+        gates.append(gate)
+        try:
+            return await original_serve(gate, request)
+        finally:
+            finished.set()
+
+    async def judge(body):
+        if release.is_set():
+            return "allow"
+        sent.set()
+        await release.wait()
+        return "blur"
+
+    async def stream(gate, request, *args):
+        if not release.is_set() and ending == "before_headers":
+            await sent.wait()
+            preparing.set()
+            while request.transport and not request.transport.is_closing():
+                await asyncio.sleep(.01)
+        out = await original_stream(gate, request, *args)
+        if not release.is_set() and ending == "write":
+            async def failed_write(data):
+                await sent.wait()
+                raise ConnectionResetError
+            out.write = failed_write
+        return out
+
+    async def wait_one(gate):
+        if not release.is_set() and ending.endswith("_cleaner"):
+            await sent.wait()
+            raise gateway.Unsupported("interrupted cleaner")
+        await original_wait(gate)
+
+    async def origin(request, path):
+        if mixed and path.suffix == ".ump":
+            segment = site / f"dseg0-0000{path.stem}.m4s"
+            data = build(b"video/mp4", (site / "dinit0.m4s").read_bytes(), [segment.read_bytes()], b"sound")
+            return web.Response(body=data, content_type=gateway.UMP)
+        if ending == "origin_reset" and path.name == "f0.m4s":
+            out = web.StreamResponse()
+            out.content_length = path.stat().st_size + 1
+            await out.prepare(request)
+            await out.write(path.read_bytes())
+            await sent.wait()
+            request.transport.abort()
+            return out
+
+    monkeypatch.setattr(gateway.Gateway, "serve", serve)
+    monkeypatch.setattr(gateway.Gateway, "stream", stream)
+    monkeypatch.setattr(Gate, "wait_one", wait_one)
+
+    async def work(get):
+        async with asyncio.timeout(20):
+            if not mixed:
+                await get("/ts.m3u8" if ts else "/f.m3u8")
+            finished.clear()
+            first = asyncio.create_task(get("/1.ump" if mixed else "/ts0.ts" if ts else "/f0.m4s"))
+            try:
+                await sent.wait()
+                if ending == "before_headers":
+                    await preparing.wait()
+                    first.cancel()
+                await finished.wait()
+                first.cancel()
+                await asyncio.gather(first, return_exceptions=True)
+            finally:
+                release.set()
+            gate = gates[0]
+            await asyncio.gather(*gate.verdicts.values())
+            status, _, data = await get("/4.ump" if mixed else "/ts3.ts" if ts else "/f3.m4s")
+            assert status == 200
+            if mixed:
+                data = take_apart(data)[0]
+            elif not ts:
+                data = (site / "init.mp4").read_bytes() + data
+            red, green, count = look(data)
+            assert count and not red and not green
+            assert any(gate.limit.closed(name) for name in gate.limit.videos)
+
+    drive(site, work, judge, origin)

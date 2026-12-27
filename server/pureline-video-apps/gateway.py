@@ -15,7 +15,8 @@ import re
 import socket
 import sys
 import time
-from collections import Counter, OrderedDict
+from collections import Counter, OrderedDict, deque
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -38,7 +39,7 @@ UMP = "application/vnd.yt-ump"
 VAGUE = ("application/octet-stream", "binary/octet-stream", "application/x-octet-stream", "application/x-binary")
 SEGMENT = 24 << 20          # largest transport-stream segment judged whole
 INDEX = 32 << 20
-PARALLEL = 3                # pictures being judged at once, all videos together
+PARALLEL = 4 if os.environ.get("PURELINE_VIDEO_PLACES", "4") == "4" else 3
 FRAME_SECONDS = 50.0
 TOKEN_HEADER = "X-Pureline-Token"
 
@@ -93,10 +94,47 @@ def kind_of(head):
     return ""
 
 
+class PieceTiming:
+    """One media response. Concurrent picture times can add up to more than wall time."""
+
+    def __init__(self):
+        self.start = time.monotonic()
+        self.seconds = Counter(download=0, decode=0, wait=0, judge=0, rebuild=0)
+        self.pending = {}
+        self.video = self.quality = None
+        self.pictures = self.judged = self.reused = 0
+
+    @contextmanager
+    def measure(self, stage):
+        start = time.monotonic()
+        try:
+            yield
+        finally:
+            self.seconds[stage] += time.monotonic() - start
+
+    def row(self, left):
+        now = time.monotonic()
+        seconds = self.seconds.copy()
+        seconds["total"] = now - self.start
+        for stage, start in self.pending.values():
+            seconds[stage] += now - start
+        return dict(video=self.video, quality=self.quality, client_left=left,
+                    pictures=self.pictures, judged=self.judged, reused=self.reused,
+                    **{k + "_ms": round(v * 1000, 2) for k, v in seconds.items()})
+
+
+TIMING = web.RequestKey("timing", PieceTiming)
+
+
 class Gateway:
     def __init__(self, classify, token):
         self.judge, self.token = classify, token
         self.places = asyncio.Semaphore(PARALLEL)
+        self.waiters = Counter()
+        self.sent = set()
+        self.moments = {}  # pending check -> distinct (video, moment) subscribers
+        self.pieces = deque(maxlen=256)
+        self.label_key = os.urandom(32)
         self.index = OrderedDict()   # address -> tracks of its movie header
         self.parts = OrderedDict()   # address -> places of its fragments, when listed
         self.maps = OrderedDict()    # segment address -> address of its header
@@ -118,28 +156,75 @@ class Gateway:
     async def stop(self, app):
         await self.session.close()
 
-    async def classify(self, body):
-        """Players ask for the same part again and again; each picture is judged once."""
+    def record(self, video, moment, action):
+        if self.limit.add(video, moment, action != "allow"):
+            self.counts["whole_video_blocked"] += 1
+
+    def discard_failed(self, task):
+        if task.cancelled() or task.exception() is not None:
+            self.moments.pop(task, None)
+
+    async def classify(self, body, timing=None, moment=None):
+        """Share even a pending verdict until its last subscriber goes away."""
         key = hashlib.sha256(body).digest()
         task = self.verdicts.get(key)
         if task is None or task.done() and (task.cancelled() or task.exception()):
-            task = asyncio.ensure_future(self.look(body))
-            task.add_done_callback(lambda t: t.cancelled() or t.exception())
+            task = asyncio.create_task(self.look(body, timing))
+            task.add_done_callback(self.discard_failed)
             self.remember(self.verdicts, key, task, 4000)
-        return await asyncio.shield(task)
+        elif timing:
+            timing.reused += 1
+        # Register before awaiting. A cleaner may go away while the shared check is still running.
+        if moment is not None:
+            if task.done():
+                self.record(*moment, task.result())
+            else:
+                self.moments.setdefault(task, set()).add(moment)
+        self.waiters[task] += 1
+        try:
+            return await asyncio.shield(task)
+        finally:
+            self.waiters[task] -= 1
+            if not self.waiters[task]:
+                del self.waiters[task]
+                # A sent RPC still occupies the relay. Keep its place until it finishes.
+                if not task.done() and task not in self.sent:
+                    if self.verdicts.get(key) is task:
+                        del self.verdicts[key]
+                    task.cancel()
 
-    async def look(self, body):
-        for attempt in (0, 1):
-            try:
-                async with self.places:
-                    async with asyncio.timeout(FRAME_SECONDS):
-                        action = await self.judge(body)
-                break
-            except Exception:
-                # One lost answer would hide everything up to the next key picture.
-                self.counts["verdict_retry"] += 1
-                if attempt:
-                    raise
+    async def look(self, body, timing=None):
+        task = asyncio.current_task()
+        timing = timing or PieceTiming()
+        start = time.monotonic()
+        timing.pending[task] = "wait", start
+        try:
+            async with self.places:
+                timing.seconds["wait"] += time.monotonic() - start
+                timing.judged += 1
+                for attempt in (0, 1):
+                    self.sent.add(task)
+                    start = time.monotonic()
+                    timing.pending[task] = "judge", start
+                    try:
+                        async with asyncio.timeout(FRAME_SECONDS):
+                            action = await self.judge(body)
+                        break
+                    except Exception:
+                        self.counts["verdict_retry"] += 1
+                        if attempt or not self.waiters[task]:
+                            raise
+                    finally:
+                        self.sent.discard(task)
+                        timing.seconds["judge"] += time.monotonic() - start
+                        del timing.pending[task]
+                    # Hold this place through backoff so a restart cannot build a retry queue.
+                    await asyncio.sleep(.5)
+        finally:
+            timing.pending.pop(task, None)
+        # Apply the rule before publishing the result, even when all subscribers left.
+        for video, moment in self.moments.pop(task, ()):
+            self.record(video, moment, action)
         self.counts["frame_" + action] += 1
         return action
 
@@ -157,17 +242,23 @@ class Gateway:
                 break
         return address.split("?", 1)[0]
 
-    def judge_for(self, address):
+    def judge_for(self, address, timing=None):
         video = self.video_of(address)
+        if timing:
+            # A fresh process key makes labels unlinkable across restarts.
+            label = hashlib.blake2s(video.encode(), key=self.label_key, digest_size=8).hexdigest()
+            timing.video = label if timing.video in (None, label) else "mixed"
 
         async def classify(body, pts):
+            if timing:
+                timing.pictures += 1
             if self.limit.closed(video):
                 return "blur"
-            action = await self.classify(body)
-            if self.limit.add(video, int(pts / GAP), action != "allow"):
-                self.counts["whole_video_blocked"] += 1
+            moment = (video, int(pts / GAP)) if self.limit.current()["enabled"] else None
+            action = await self.classify(body, timing, moment)
             return "blur" if self.limit.closed(video) else action
         # The share is only right if hidden stretches are judged as well.
+        classify.timing = timing
         classify.thorough = self.limit.current()["enabled"]
         return classify
 
@@ -186,8 +277,10 @@ class Gateway:
                 raise Refused("private address")
         return self.session.request("GET" if body is None else "POST", url, data=body, headers=headers, allow_redirects=False)
 
-    async def part(self, address, headers, first, last):
+    async def part(self, address, headers, first, last, *, eof_ok=False):
         async with self.ask(address, headers, {"Range": f"bytes={first}-{last}", "Accept-Encoding": "identity"}.items()) as r:
+            if eof_ok and r.status == 416 and r.headers.get("Content-Range") == f"bytes */{first}":
+                return b""  # Standalone init file ending exactly at moov.
             if r.status != 206 or not r.headers.get("Content-Range", "").startswith(f"bytes {first}-"):
                 raise Unsupported("origin without ranges")
             # One read returns only what has arrived so far, which cuts a header that comes in pieces.
@@ -242,17 +335,22 @@ class Gateway:
 
     async def fragments(self, address, headers, at):
         """Players may ask for any part of a fragmented file; its own list says where parts start."""
-        self.remember(self.parts, address, (), 200)
+        # indexed() treats even an empty entry as final. Never publish a pending read.
+        parts = ()
         try:
-            head = await self.part(address, headers, at, at + 65535)
+            head = await self.part(address, headers, at, at + 65535, eof_ok=True)
         except Unsupported:
             return
         inner = 0
         while (found := mp4_index.box(head, inner, len(head))) and found[2] and found[0] != b"moof":
-            if found[0] == b"sidx" and found[2] <= len(head):
-                self.remember(self.parts, address, mp4_index.read_sidx(head, found[1], found[2], at + found[2]), 200)
-                return
+            if found[0] == b"sidx":
+                if found[2] > len(head):
+                    return
+                parts = mp4_index.read_sidx(head, found[1], found[2], at + found[2])
+                break
             inner = found[2]
+        if found is not None or inner == len(head):  # retry a truncated box header
+            self.remember(self.parts, address, parts, 200)
 
     def start_of(self, address):
         """The header file of a segment, when a playlist or manifest named it."""
@@ -297,9 +395,14 @@ class Gateway:
         if request.headers.get(TOKEN_HEADER) != self.token:
             return web.Response(status=403)
         if request.path == "/health" and "X-Pureline-Origin" not in request.headers:
+            if request.query.get("pieces") == "1":
+                return web.json_response({"places": PARALLEL, "pieces": list(self.pieces)},
+                                         headers={"Cache-Control": "no-store"})
             return web.json_response({"ready": True, "counts": dict(self.counts)})
         address = request.headers.get("X-Pureline-Origin", "") + request.raw_path
         headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP | OWN}
+        timing = PieceTiming()
+        request[TIMING] = timing
         try:
             if request.method == "POST" and request.content_length is not None and request.content_length <= 4 << 20 \
                     and (URL(address).host or "").endswith(".googlevideo.com" if not ALLOW_PRIVATE else ""):
@@ -316,6 +419,10 @@ class Gateway:
         except (OSError, asyncio.TimeoutError, EOFError) as error:
             self.counts["origin_" + type(error).__name__] += 1
             return web.Response(status=502)
+        finally:
+            if timing.video:
+                transport = request.transport
+                self.pieces.append(timing.row(transport is None or transport.is_closing()))
 
     async def media(self, request, address, headers):
         try:
@@ -340,6 +447,8 @@ class Gateway:
             if origin.headers.get("Content-Type", "").lower().startswith(UMP):
                 return await self.mixed(request, origin)
             head = await self.peek(origin)
+            timing = request[TIMING]
+            timing.seconds["download"] = time.monotonic() - timing.start
             total = self.total(origin)
             kind = kind_of(head)
             if not kind and wanted and start and self.looks_like_video(origin):
@@ -376,11 +485,22 @@ class Gateway:
                 raise Unsupported("unknown youtube answer")
             return await self.plain(request, origin, b"", None)
 
+    @staticmethod
+    async def chunks(origin, timing):
+        while True:
+            with timing.measure("download"):
+                data = await origin.content.read(PIECE)
+            if not data:
+                return
+            yield data
+
     async def mixed(self, request, origin):
         """YouTube's format: several files in one answer, passed on part by part."""
-        cleaner, out = UmpCleaner(self.judge_for, self.formats), None
+        timing = request[TIMING]
+        timing.seconds["download"] = time.monotonic() - timing.start
+        cleaner, out = UmpCleaner(lambda name: self.judge_for(name, timing), self.formats), None
         try:
-            async for piece in origin.content.iter_chunked(PIECE):
+            async for piece in self.chunks(origin, request[TIMING]):
                 ready = await cleaner.feed(piece)
                 if ready and out is None:
                     out = await self.stream(request, origin, origin.status, self.reply(origin), None)
@@ -473,7 +593,8 @@ class Gateway:
         return out
 
     async def segment(self, request, origin, head, address, headers):
-        data = head + await self.whole(origin, SEGMENT)
+        with request[TIMING].measure("download"):
+            data = head + await self.whole(origin, SEGMENT)
 
         async def before():
             """A segment may start with pictures that depend on the previous one."""
@@ -490,7 +611,7 @@ class Gateway:
         try:
             if "Range" not in headers:
                 self.remember(self.tails, address, tail(data), 40)
-            data = await clean_ts(data, self.judge_for(address), before)
+            data = await clean_ts(data, self.judge_for(address, request[TIMING]), before)
             self.counts["ts_segments"] += 1
         except Unsupported as error:
             if "protected" in str(error) or "stream type" in str(error):
@@ -514,17 +635,29 @@ class Gateway:
         elif length:
             size = int(length)
         plain = {k: v for k, v in headers.items() if k.lower() != "range"}
-        classify = self.judge_for(address)
+        classify = self.judge_for(address, request[TIMING])
         if tracks is None and (known := self.start_of(address)) and known != address:
-            tracks = await self.header(known, plain)
-        try:
+            with request[TIMING].measure("download"):
+                tracks = await self.header(known, plain)
+
+        if wanted and start and len(head) < 8 and any(
+                t.kind == b"vide" and not t.samples for t in (tracks or {}).values()):
+            raise Unsupported("unmapped fragment range")
+
+        async def begin(tracks):
             cleaner = Mp4Cleaner(classify, start, tracks)
-            ready = await cleaner.feed(head)
+            try:
+                return cleaner, await cleaner.feed(head)
+            except BaseException:
+                cleaner.cancel()
+                raise
+
+        try:
+            cleaner, ready = await begin(tracks)
         except Unsupported as error:
             if str(error) == "pictures before the index":
                 await self.header(address, headers)
-                cleaner = Mp4Cleaner(classify, start, self.index[address])
-                ready = await cleaner.feed(head)
+                cleaner, ready = await begin(self.index[address])
             elif str(error) == "fragment without a header":
                 # No playlist told which header it needs: the newest from the same place.
                 # A wrong one cannot be decoded, and what is not decoded is hidden.
@@ -532,8 +665,7 @@ class Gateway:
                 if not near:
                     raise
                 tracks = await self.header(near, plain)
-                cleaner = Mp4Cleaner(classify, start, tracks)
-                ready = await cleaner.feed(head)
+                cleaner, ready = await begin(tracks)
             elif self.can_pass(error) and start == first:
                 self.counts["passed_" + str(error).replace(" ", "_")] += 1
                 return await self.plain(request, origin, head, None)
@@ -542,9 +674,10 @@ class Gateway:
         self.counts["mp4_answers"] += 1
         if address not in self.index and cleaner.tracks and tracks is None:
             self.keep(address, cleaner.tracks)  # a small file has fully arrived by now
-        out = await self.stream(request, origin, origin.status, reply, size)
         place, left = start, size
         try:
+            out = await self.stream(request, origin, origin.status, reply, size)
+
             async def send(data):
                 nonlocal place, left
                 skip = max(0, first - place) if wanted else 0
@@ -556,7 +689,7 @@ class Gateway:
                 if data:
                     await out.write(data)
             await send(ready)
-            async for piece in origin.content.iter_chunked(PIECE):
+            async for piece in self.chunks(origin, request[TIMING]):
                 await send(await cleaner.feed(piece))
                 if address not in self.index and cleaner.tracks and tracks is None:
                     self.keep(address, cleaner.tracks)
@@ -607,4 +740,4 @@ if __name__ == "__main__":
     secret = Path(os.environ.get("PURELINE_TOKEN_FILE", "/srv/pureline-poc/modal-client/relay.token")).read_text().strip()
     web.run_app(application(relay_classifier(secret), secret), host="127.0.0.1",
                 port=int(os.environ.get("PURELINE_VIDEO_PORT", "18240")), access_log=None, print=None,
-                shutdown_timeout=2)  # open videos must not hold up a restart
+                handler_cancellation=True, shutdown_timeout=2)  # open videos must not hold up a restart

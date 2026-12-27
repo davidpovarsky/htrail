@@ -1,5 +1,5 @@
 """Relay queue: newest screen first, parallel calls, abandoned images skipped."""
-import threading, time, unittest
+import threading, unittest
 from unittest import mock
 from test_cold_start import fake_verify, relay
 
@@ -12,10 +12,20 @@ class ScrollOrder(unittest.TestCase):
             self.addCleanup(patch.stop)
         self.gate = threading.Event()
         self.batches = []
+        self.sent = threading.Condition()
+        self.threads = []
+        self.addCleanup(self.release)
+
+    def release(self):
+        self.gate.set()
+        for thread in self.threads:
+            thread.join(3)
 
     def remote(self, items):
-        self.batches.append([b.decode() for b, _, _ in items])
-        self.gate.wait(3)
+        with self.sent:
+            self.batches.append([b.decode() for b, _, _ in items])
+            self.sent.notify_all()
+        self.gate.wait(10)
         return {"backend": relay.BACKEND, "rows": [{"model_ms": 1} for _ in items]}
 
     def send(self, b, name, wave, **kw):
@@ -23,8 +33,15 @@ class ScrollOrder(unittest.TestCase):
             try: b.submit(name.encode(), "image/png", wave, **kw)
             except Exception: pass
         t = threading.Thread(target=call)
+        self.threads.append(t)
         t.start()
-        time.sleep(.02)
+        # Arrange distinct occupied slots or an ordered backlog even on a busy host.
+        if name == "busy" or name.isdigit():
+            with self.sent:
+                self.assertTrue(self.sent.wait_for(lambda: any(name in batch for batch in self.batches), 3))
+        else:
+            with b.changed:
+                self.assertTrue(b.changed.wait_for(lambda: any(j.body == name.encode() for j in b.waiting), 3))
         return t
 
     def test_newest_wave_first_and_oldest_not_starved(self):
@@ -39,18 +56,27 @@ class ScrollOrder(unittest.TestCase):
 
     def test_calls_run_in_parallel_and_watchdog_sees_the_oldest(self):
         b = relay.Batcher(self.remote, parallel=3)
+        finished = threading.Barrier(4, timeout=5)
+        dispatch = b.dispatch
+
+        def tracked(slot, jobs):
+            dispatch(slot, jobs)
+            finished.wait()
+
+        b.dispatch = tracked
         threads = [self.send(b, str(i), 1) for i in range(3)]
         self.assertEqual(len(self.batches), 3)
         self.assertEqual(b.last_start, min(b.running.values()))
         self.gate.set()
         [t.join(3) for t in threads]
-        time.sleep(.05)
+        finished.wait()
         self.assertEqual(b.last_start, 0.0)
 
     def test_abandoned_image_never_reaches_the_gpu(self):
         b = relay.Batcher(self.remote, parallel=1)
         threads = [self.send(b, "busy", 1), self.send(b, "gone", 2, abandoned=lambda: True), self.send(b, "kept", 1)]
-        time.sleep(.4)
+        threads[1].join(3)
+        self.assertFalse(threads[1].is_alive())
         self.gate.set()
         [t.join(3) for t in threads]
         self.assertEqual([n for x in self.batches for n in x], ["busy", "kept"])

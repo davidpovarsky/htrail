@@ -4,6 +4,15 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — v22 is live: parent accounts, invited only
+
+- **Was** v21 with manual households only. **Changed** v22-accounts serves since 17:57 UTC, with iTorah a45e1c0. The account
+  options are in the join unit and the accounts block is in the shared Caddyfile. Everything below marked "NOT live" that
+  belongs to accounts, the website or the release tools is live with it. The video entries are not, until v23.
+- **Why** the owner approved parent sign-in for people they approve.
+- **Must not break** `--signups invited` stays until the owner decides otherwise. A release from here on must keep the
+  account options and the accounts block, and a return must leave both databases in place.
+
 ## 2026-12-27 — Retry unresolved filter units during a return (NOT live)
 
 - **Was** a single status timeout or a late systemd job could leave the proxy down until a manual retry.
@@ -888,3 +897,41 @@ Area: `server/pureline-verdict-cache/downstream/verdict_store.py`.
 - **Must not break:** a damaged store is still replaced, and a locked or full one still raises an error.
 - **Test:** `test_two_proxy_processes_start_together` in `server/pureline-verdict-cache/test_verdict_store.py`. It fails
   on the old code.
+
+## 2026-12-27 — App video inspection places and anonymous piece timings (NOT live)
+
+- Three gateway checks could hold up playback, and a disconnected request could keep its queued checks alive.
+  Admit four across all app videos. Set `PURELINE_VIDEO_PLACES=3` and restart the gateway to restore three.
+  Other unrecognized values also select three.
+- Keep FIFO. On disconnect, drop queued checks only after the last caller leaves. Sent calls keep their place
+  until they finish. Pace the one retry by 500 ms inside that place and skip it when nobody needs the answer.
+- Authenticated, origin-free `/health?pieces=1` returns the last 256 media response timings in memory.
+  Preserve the ordinary health response, process-local labels and absence of addresses, images and timing logs.
+- Keep page ordering, relay limits, idle policy, sample selection, verdict checks, byte order and concealment intact.
+  Cover shared work, actual disconnects, timing privacy, restart, missing evidence, partial replies and deadlines
+  in `test_gateway.py` and `test_places.py`.
+
+## 2026-12-27 — Keep interrupted reads and denials consistent (NOT live)
+
+- Publish a fragment index only after the read succeeds. Interrupting the probe used to leave a
+  cached initialization header marked complete, so a later range could miss the picture check.
+  Reject tiny unmapped fragment ranges and retry after an origin error.
+- Keep v21 request completion when the optional whole-video rule is enabled. A late denial must
+  affect later sections even if the first viewer disconnects. Keep ordinary disconnect cleanup.
+- Regression tests in `test_places.py` cover interrupted and failed index reads and a denial after disconnect.
+
+## 2026-12-27 — Count late app-video answers after request cleanup (NOT live)
+
+- With the optional whole-video rule on, the cleaner could lose a refusal when the client left
+  before headers, a write failed, the origin reset or cleaning stopped. The next piece could
+  then play in full. The gateway now records each sent answer for every distinct video and
+  moment waiting on that picture, even after cleanup. Cached answers still count. The rule
+  stays off by default. Keep last-viewer cancellation of queued work and the bound on sent calls.
+- Added generated MP4, TS and UMP regressions and shared-picture coverage. Relay ordering tests
+  now wait for dispatch and queue state. The restart fixture fails one call regardless of pairing.
+  Relay scheduling and production retries are unchanged.
+- A successful four-byte fragment probe could cache an incomplete header as an empty index.
+  Leave it retryable. A follow-up range must still go through the picture check.
+- Follow-up kept separate: failed checks retain tasks and tracebacks until replacement or eviction.
+  The local probe retained about 3.95 MB after 32 distinct 120 KB failures, below 5 KB after
+  clearing the test cache. Future cleanup must preserve a newer check for the same picture.
