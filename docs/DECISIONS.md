@@ -673,3 +673,17 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
 - Keep the site closed by default and require approval by default once configured. Forward
   only the listed methods and paths. Suppress Caddy access logs and handle upstream failures
   locally because a default error log can include a callback query even with access logs off.
+
+## 2026-12-27: Bound join traffic and preserve the v21 fallback (NOT live)
+
+- Keep the v21 public block and direct responses when account options are absent. A single
+  expanded block would forward disabled routes and change device method handling. Activation
+  must match the block to the join arguments, including during rollback.
+- Track outstanding codes by a second, domain-separated hash of the stored digest. A new
+  device alone cannot identify which code was spent. Avoid a registry migration so the v21
+  proxy can keep reading the same file.
+- Admit requests before creating threads. Under load, inspect buffered bytes without waiting
+  for a sender. Waiting for a request line on the listener would stall every route.
+- Run each bounded token exchange in a separate process. A thread with a timed wait would
+  leave DNS or a trickling response running after the callback had returned. Keep the fixed
+  HTTPS destination and pass exchange data through pipes only.

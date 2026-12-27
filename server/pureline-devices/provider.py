@@ -3,11 +3,18 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
+import sys
+import threading
 import time
 from contextlib import closing
 from http.client import HTTPSConnection
 from pathlib import Path
 from urllib.parse import urlencode
+
+EXCHANGES = threading.BoundedSemaphore(3)
+EXCHANGE_SECONDS = 5
+TOKEN_COMMAND = [sys.executable, "-I", "-B", str(Path(__file__).resolve())]
 
 HOST = "api.itorah.pp.ua"
 PATH = "/oauth/pureline"
@@ -34,6 +41,27 @@ def challenge(verifier):
 
 
 def post_token(**fields):
+    # A socket timeout cannot cancel DNS or a trickling response. Keep the whole
+    # exchange in a killable process, with credentials only in the private pipes.
+    if not EXCHANGES.acquire(blocking=False):
+        raise ValueError
+    try:
+        deadline = time.monotonic() + EXCHANGE_SECONDS
+        with subprocess.Popen(TOKEN_COMMAND, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL) as child:
+            try:
+                data, _ = child.communicate(json.dumps(fields).encode(), timeout=deadline - time.monotonic())
+            except subprocess.TimeoutExpired:
+                child.kill()
+                raise TimeoutError from None
+            if child.returncode or time.monotonic() > deadline:
+                raise ValueError
+            return json.loads(data)
+    finally:
+        EXCHANGES.release()
+
+
+def request_token(**fields):
     # HTTPSConnection verifies the fixed host and does not follow redirects.
     with closing(HTTPSConnection(HOST, timeout=5)) as conn:
         conn.request("POST", PATH + "/token", urlencode(fields),
@@ -91,3 +119,11 @@ class ITorah:
                 or ("nbf" in claims and (type(claims["nbf"]) is not int or claims["nbf"] > now))):
             raise ValueError
         return "itorah", claims["sub"]
+
+
+def token_worker():
+    json.dump(request_token(**json.load(sys.stdin)), sys.stdout)
+
+
+if __name__ == "__main__":
+    token_worker()

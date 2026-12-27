@@ -5,6 +5,7 @@ import json
 import os
 import re
 import secrets
+import socket
 import subprocess
 import sys
 import tempfile
@@ -13,7 +14,7 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stderr, redirect_stdout
-from http.client import HTTPConnection
+from http.client import HTTPConnection, parse_headers
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -44,6 +45,22 @@ def params(url):
     return dict(parse_qsl(urlsplit(url).query))
 
 
+def local_token_server(port, setup=""):
+    command = f"""
+import sys, socket, time
+sys.path.insert(0, {str(Path(provider.__file__).parent)!r})
+import provider
+from http.client import HTTPConnection
+def connect(host, timeout):
+    assert host == provider.HOST
+    return HTTPConnection("127.0.0.1", {port}, timeout=timeout)
+provider.HTTPSConnection = connect
+{setup}
+provider.token_worker()
+"""
+    return patch("provider.TOKEN_COMMAND", [sys.executable, "-B", "-c", command])
+
+
 class ProviderTest(unittest.TestCase):
     def setUp(self):
         self.provider = ITorah(PUBLIC, CLIENT)
@@ -51,6 +68,7 @@ class ProviderTest(unittest.TestCase):
         now = int(time.time())
         self.claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope="pureline:signin",
                            client_id=CLIENT, sub=SUBJECT, iat=now, exp=now + 900)
+        self.enterContext(patch("provider.post_token", provider.request_token))
         self.connection = self.enterContext(patch("provider.HTTPSConnection"))
         self.conn = self.connection.return_value
         self.response = self.conn.getresponse.return_value
@@ -374,6 +392,124 @@ class BrowserTest(Case):
         self.assertEqual(self.call("POST", "/v1/enroll", body=body)[1], {"error": "bad_code"})
         return joined
 
+    def socket(self, data):
+        client = self.enterContext(socket.create_connection(self.server.server_address, timeout=5))
+        client.sendall(data)
+        return client
+
+    def test_reserved_workers_and_ceiling(self):
+        joined = self.r.enroll(self.r.make_code(self.person), key(), "phone", "ios")
+        auth = {"Authorization": "Bearer " + joined["token"]}
+        body = dict(code=self.r.make_code(self.person), public_key=key(), name="tablet", platform="ios")
+        path, cookie = self.start()
+        slow, held, release = threading.Event(), threading.Event(), threading.Event()
+        original = self.provider.exchange
+
+        def callback(*args):
+            slow.set()
+            release.wait(10)
+            return original(*args)
+
+        def device(*args):
+            held.set()
+            release.wait(10)
+
+        pool = self.enterContext(ThreadPoolExecutor(2))
+        self.addCleanup(release.set)
+        self.enterContext(patch.object(self.provider, "exchange", callback))
+        self.enterContext(patch("service.proxy_ready", return_value=True))
+        self.enterContext(patch("service.WORKERS", 4))
+        self.enterContext(patch("service.DEVICE_RESERVE", 1))
+        waiting = pool.submit(self.call, "GET", path, cookie)
+        self.assertTrue(slow.wait(5))
+        partial = (f"POST /v1/account/people HTTP/1.1\r\nOrigin: {self.public}\r\n"
+                   "Content-Type: application/json\r\nContent-Length: 100\r\n\r\n{").encode()
+        self.socket(partial)
+        self.socket(b"GE")
+        # A fragmented device line, incomplete body and further visitors share no reserved slot.
+        for data in (b"G", b"GET /v1/device HTTP/1.1\r\n", b"POST /v1/enroll HTTP/1.1\r\nContent-Length: 4\r\n\r\n{",
+                     partial, b"GET /account/signin HTTP/1.0\r\n\r\n"):
+            self.socket(data)
+        self.assertEqual(self.call("GET", "/v1/apps", **auth)[0], 200)
+        self.assertEqual(self.call("POST", "/v1/enroll", body=body)[0], 200)
+        self.assertFalse(waiting.done())
+        with patch.object(self.r, "device_by_token", side_effect=device):
+            request = pool.submit(self.call, "GET", "/v1/device", **auth)
+            self.assertTrue(held.wait(5))
+            self.assertEqual(sum(t.is_alive() for t, _ in self.server.workers.values()), 4)
+            with patch.object(self.server, "process_request_thread", wraps=self.server.process_request_thread) as run:
+                extras = [self.socket(b"GET /v1/device HTTP/1.0\r\n\r\n") for _ in range(5)]
+                extras[-1].settimeout(.3)
+                with self.assertRaises(TimeoutError):
+                    extras[-1].recv(1)
+                run.assert_not_called()
+            release.set()
+            self.assertEqual(request.result()[0], 401)
+        for extra in extras:
+            extra.settimeout(5)
+            self.assertIn(b"401", extra.recv(100))
+        self.assertEqual(waiting.result()[2]["Location"], "/")
+
+    def test_total_receive_deadline(self):
+        with patch("service.RECEIVE_SECONDS", 1):
+            for first in (b"G", b"GET / HTTP/1.0\r\nX: ",
+                          b"POST /v1/enroll HTTP/1.0\r\nContent-Length: 100\r\n\r\n{"):
+                start = time.monotonic()
+                client = self.socket(first)
+                client.settimeout(.1)
+                while time.monotonic() - start < 3:
+                    try:
+                        client.sendall(b" ")
+                        client.recv(1)
+                        break
+                    except TimeoutError:
+                        continue
+                    except (BrokenPipeError, ConnectionResetError):
+                        break
+                elapsed = time.monotonic() - start
+                self.assertGreaterEqual(elapsed, .9)
+                self.assertLess(elapsed, 2.5)
+        self.assertEqual(self.call("GET", "/v1/device")[0], 401)
+
+    def test_provider_deadline_and_exchange_slots(self):
+        listener = self.enterContext(socket.socket())
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        listener.settimeout(8)
+        self.enterContext(local_token_server(listener.getsockname()[1]))
+        self.enterContext(patch("provider.EXCHANGES", threading.BoundedSemaphore(1)))
+        pool = self.enterContext(ThreadPoolExecutor(1))
+        start = time.monotonic()
+        future = pool.submit(provider.post_token, trial="local")
+        with listener.accept()[0] as upstream:
+            upstream.settimeout(1)
+            with upstream.makefile("rb") as stream:
+                self.assertTrue(stream.readline().startswith(b"POST "))
+                size = int(parse_headers(stream)["Content-Length"])
+                self.assertEqual(len(stream.read(size)), size)
+            upstream.sendall(b"HTTP/1.0 200 OK\r\nContent-Length: 500\r\n\r\n{")
+            with self.assertRaises(ValueError):
+                provider.post_token(trial="busy")
+            while not future.done() and time.monotonic() - start < 8:
+                try:
+                    upstream.sendall(b" ")
+                except OSError:
+                    break
+                time.sleep(.2)
+            with self.assertRaises(TimeoutError):
+                future.result(timeout=2)
+            elapsed = time.monotonic() - start
+            self.assertGreaterEqual(elapsed, 4.9)
+            self.assertLess(elapsed, 7.5)
+            self.assertEqual(upstream.recv(1), b"")
+        # The slot must be reusable even if resolution or connect never returns.
+        for hook in ("socket.getaddrinfo", "socket.create_connection"):
+            with local_token_server(1, f"{hook} = lambda *a, **kw: time.sleep(30)"), patch("provider.EXCHANGE_SECONDS", 2):
+                start = time.monotonic()
+                with self.assertRaises(TimeoutError):
+                    provider.post_token(trial="local")
+                self.assertLess(time.monotonic() - start, 4)
+
     def test_only_outstanding_code_refs_for_each_person(self):
         parent = self.login()
         first, second = self.add(parent), self.add(parent)
@@ -675,15 +811,9 @@ class BrowserTest(Case):
         callback = visit("POST", approval.path, approval.query + "&decision=approve")
         self.assertEqual(callback._replace(query="").geturl(), PUBLIC + "/account/callback")
 
-        # Keep the real provider's host, form, response validation and signature checks.
-        def local_connection(host, timeout):
-            self.assertEqual(host, provider.HOST)
-            return HTTPConnection("127.0.0.1", oauth.server_port, timeout=timeout)
-
-        with patch("provider.HTTPSConnection", side_effect=local_connection) as connect:
+        with local_token_server(oauth.server_port):
             status, _, headers = self.call("GET", callback.path + "?" + callback.query, cookie)
         self.assertEqual((status, headers["Location"]), (303, "/"))
-        self.assertEqual(connect.call_count, 1)
         session = headers.get_all("Set-Cookie")[-1].split(";")[0]
         self.assertEqual(self.api(session)[:2], (200, {"people": []}))
         with self.store.transaction() as (db, _):

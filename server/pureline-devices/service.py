@@ -4,9 +4,13 @@ Listens on loopback only. Opening it to the internet needs HTTPS in front of it 
 owner's decision. The optional account site uses the same origin.
 """
 import argparse
+import io
 import json
 import re
+import socket
 import threading
+from http.client import HTTPException, parse_headers
+from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -16,6 +20,10 @@ from registry import Refused, Registry
 from tunnel import DNS, Tunnel
 
 MAXIMUM_BODY = 4096
+RECEIVE_SECONDS = 10
+WORKERS = 16
+DEVICE_RESERVE = 4
+MAX_PENDING = 32
 
 
 class Devices:
@@ -43,7 +51,92 @@ class Devices:
                 "certificate": self.certificate}
 
 
+class RequestInput(io.RawIOBase):
+    def __init__(self, sock, deadline):
+        self.connection, self.deadline = sock, deadline
+
+    def readable(self):
+        return True
+
+    def readinto(self, buffer):
+        remaining = self.deadline - monotonic()
+        if remaining <= 0:
+            raise TimeoutError
+        self.connection.settimeout(remaining)
+        return self.connection.recv_into(buffer)
+
+
+def ready_device(request):
+    # Only inspect overflow traffic. Peeking leaves the original request for the HTTP parser.
+    try:
+        data = request.recv(65537, socket.MSG_PEEK | socket.MSG_DONTWAIT)
+    except BlockingIOError:
+        return None
+    line, newline, rest = data.partition(b"\n")
+    if not data or len(data) > 65536:
+        return False
+    if not newline:
+        return None
+    if not re.fullmatch(rb"(GET /v1/(device|apps)|DELETE /v1/device|POST /v1/enroll|PUT /v1/apps/[^\s/]+)"
+                        rb" HTTP/1\.[01]\r?", line):
+        return False
+    if not re.search(rb"\n\r?\n", data):
+        return None
+    stream = io.BytesIO(rest)
+    headers = parse_headers(stream)
+    size = int(headers.get("Content-Length", "0"))
+    if len(rest) - stream.tell() < size <= MAXIMUM_BODY:
+        return None
+    return True
+
+
 class JoinServer(ThreadingHTTPServer):
+    request_queue_size = 64
+
+    def __init__(self, *args, **kwargs):
+        self.workers = {}
+        self.pending = {}
+        super().__init__(*args, **kwargs)
+
+    def process_request(self, request, client_address):
+        if len(self.pending) >= MAX_PENDING:
+            oldest = next(iter(self.pending))
+            del self.pending[oldest]
+            self.shutdown_request(oldest)
+        self.pending[request] = (client_address, monotonic() + RECEIVE_SECONDS)
+
+    def serve_forever(self, poll_interval=.05):
+        try:
+            super().serve_forever(poll_interval)
+        finally:
+            for request in self.pending:
+                self.shutdown_request(request)
+            self.pending.clear()
+
+    def service_actions(self):
+        # The listener alone owns admission. A partial request never blocks accept or uses
+        # a reserved thread, even if its first bytes look like a device request.
+        self.workers = {s: row for s, row in self.workers.items() if row[0].is_alive()}
+        for request, (address, deadline) in list(self.pending.items()):
+            try:
+                ready = deadline > monotonic()
+                if ready and len(self.workers) >= WORKERS - DEVICE_RESERVE:
+                    ready = ready_device(request)
+            except (OSError, HTTPException, ValueError):
+                ready = False
+            if ready is None or (ready and len(self.workers) >= WORKERS):
+                continue
+            del self.pending[request]
+            if ready:
+                thread = threading.Thread(target=self.process_request_thread, args=(request, address), daemon=True)
+                self.workers[request] = thread, deadline
+                try:
+                    thread.start()
+                    continue
+                except RuntimeError:
+                    del self.workers[request]
+            self.shutdown_request(request)
+
     def handle_error(self, request, client_address):
         # The default socketserver diagnostic includes the peer and exception text.
         print("join request failed", flush=True)
@@ -51,8 +144,15 @@ class JoinServer(ThreadingHTTPServer):
 
 def handler_for(devices, website=None):
     class Handler(BaseHTTPRequestHandler):
-        timeout = 10
+        timeout = RECEIVE_SECONDS
         account_reply = False
+
+        def setup(self):
+            super().setup()
+            if isinstance(self.server, JoinServer):
+                self.rfile.close()
+                deadline = self.server.workers[self.request][1]
+                self.rfile = io.BufferedReader(RequestInput(self.request, deadline))
 
         def log_message(self, *_):
             pass  # addresses of customers do not belong in a log

@@ -28,9 +28,9 @@ Accounts require all three options on the loopback join service. Without any one
 applies even for previously linked customers. There are no household limits. Unknown routes
 return 404 `refused` on loopback for GET, DELETE and PUT, and 400 `bad_request` for POST.
 The default public block answers unknown paths with 404. Only account responses add
-`Referrer-Policy` and `X-Content-Type-Options`. Keep the registry and accounts file together on local storage, with separate
-filenames, default SQLite rollback journals and private permissions. Back up both while writes are
-paused. The proxy only needs the registry.
+`Referrer-Policy` and `X-Content-Type-Options`. Keep the registry and accounts file together on
+local storage, with separate filenames, default SQLite rollback journals and private permissions.
+Back up both while writes are paused. The proxy only needs the registry.
 
 ### Enable on an authorized release
 
@@ -69,8 +69,9 @@ paused. The proxy only needs the registry.
 5. Check `python3 -B check_app_release.py public --host pureline-130-110-238-163.nip.io` and open
    the HTTPS site. A first invited-mode attempt returns `not_invited`. Confirm the waiting identity
    independently before approving it. The parent signs in again after approval.
-6. To close access, install the default block, remove the new arguments, reload systemd and restart join. Before a v21
-   rollback restore the original unit arguments and marked block. Keep both databases. V21
+6. To close access, install the default block, remove the new arguments, reload systemd and
+   restart join. Before a v21 rollback restore the original unit arguments and marked block.
+   Keep both databases. V21
    reads registry version 1 and ignores the account store. Stored sessions can remain valid on
    reactivation until expiry, so disable an account first if access must be revoked.
 
@@ -121,6 +122,13 @@ The join service accepts account cookies only. Every change needs the exact publ
 One process limits sign-in starts to 12 per address and 120 total per minute, code requests
 to 30 and 600 respectively. Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
 The waiting list retains the newest 256 distinct requests.
+
+The join listener allows 16 request threads. When 12 are busy, only complete device
+requests can start another thread. Up to 32 sockets can wait for more data or a device
+slot. Excess visitors can be disconnected. The ten-second receive deadline starts at
+acceptance and includes the request line, headers and body. JSON bodies allow 4,096 bytes.
+At most three iTorah exchanges can run together. Each has five seconds in total, including
+name lookup, connection and response. A busy or timed-out exchange ends in a failed sign-in.
 
 ### Local trial
 

@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Reserve device workers and bound sign-in waits (NOT live)
+
+- Slow visitors and callbacks could tie up unbounded join threads. The listener caps workers before dispatch, keeps four slots for complete device requests and gives each incoming request ten seconds from acceptance.
+- Socket inactivity timeouts allowed slow token replies to run indefinitely. Limit iTorah exchanges to three and stop and reap the exchange process after five seconds including lookup, connection and reads.
+- Preserve v21 device responses, local-only binding, the fixed provider endpoint and the no-logging rule. Loopback tests cover stalled visitors, concurrent device operations, worker admission and elapsed deadlines.
+
 ## 2026-12-27: Recover failed join block installations (NOT live)
 
 - A failed Docker command could leave rejected bytes in the shared file. The installer locks the existing inode, validates through stdin, checks for edits and explicitly verifies and reloads the prior bytes on failure.
