@@ -9,7 +9,8 @@ engine="$(cd "$(dirname "$0")/../Packages/PurelineTunnelEngine" && pwd)"
 
 case "$platform" in
   iphoneos) target=aarch64-apple-ios ;;
-  iphonesimulator) target=aarch64-apple-ios-sim ;;
+  # The simulator runs the Mac's own kind of code, and GitHub's Intel Macs are the ones that are free.
+  iphonesimulator) if [[ "$(uname -m)" == x86_64 ]]; then target=x86_64-apple-ios; else target=aarch64-apple-ios-sim; fi ;;
   macosx) target=aarch64-apple-darwin ;;
   *) echo "error: the tunnel engine is not built for $platform" >&2; exit 1 ;;
 esac

@@ -10,8 +10,9 @@ permissions:
 jobs:
   # The connection, joining and home screens in their own small app; the full app needs models that are not in the repository.
   ipad:
-    runs-on: macos-26
-    timeout-minutes: 40
+    # Intel, because the Apple silicon ones were not free for hours. Slower, so more time.
+    runs-on: macos-26-intel
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - run: git submodule update --init --depth 1 Vendor/WireGuard

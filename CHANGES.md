@@ -4,6 +4,15 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: The iPad check can run on an Intel Mac
+
+Area: `scripts/build_tunnel_engine.sh`, `rust-toolchain.toml` of the tunnel engine, `pureline-ipad.yml`.
+
+- **Was:** the iPad check waited hours for a free Mac with an Apple chip, and GitHub dropped it each time.
+- **Changed:** it runs on GitHub's Intel Macs, and there the engine is also built for the Intel simulator.
+- **Must not break:** devices, Macs and Apple chip simulators get the same engine as before.
+- **Tests:** the `Pureline iPad` workflow.
+
 ## 2026-12-27: The iPad lock screens have their own test, and the Windows check finds the network card again
 
 Area: `App/Join/PurelineDevice.swift`, `PurelineConnectionUITests.swift`, `pureline-ipad.yml`, `windowsapp/Tests/common.ps1`.
