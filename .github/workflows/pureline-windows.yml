@@ -1,6 +1,7 @@
 name: Pureline Windows
 
 on:
+  workflow_dispatch:
   push:
     paths: ["windowsapp/**", "macapp/Tests/join_service.py", "server/pureline-devices/**", "server/pureline-smart-compat/*.json", ".github/workflows/pureline-windows.yml"]
 
