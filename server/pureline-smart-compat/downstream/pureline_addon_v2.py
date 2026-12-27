@@ -6,6 +6,7 @@ Preserves the existing content policy. All allowed images are forwarded unchange
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from time import monotonic
@@ -46,6 +47,32 @@ def strip_unsupported_accept(accept_value: str) -> str:
     return ", ".join(kept) if kept else "*/*"
 
 
+def _svg_root(body: bytes) -> bool:
+    # Only examine the prolog. Parsing an untrusted XML tree belongs in the isolated renderer.
+    if body.startswith((b"\xff\xfe", b"\xfe\xff", b"\0\0\xfe\xff", b"<\0", b"\0<", b"\0\0\0<")):
+        body = body.replace(b"\0", b"").removeprefix(b"\xff\xfe").removeprefix(b"\xfe\xff")
+    pos = 3 if body.startswith(b"\xef\xbb\xbf") else 0
+    while True:
+        pos = _XML_SPACE.match(body, pos).end()
+        if body.startswith(b"<!--", pos):
+            end = body.find(b"-->", pos + 4)
+            if end < 0:
+                return False
+            pos = end + 3
+        elif body.startswith(b"<?", pos):
+            end = body.find(b"?>", pos + 2)
+            if end < 0:
+                return False
+            pos = end + 2
+        else:
+            return bool(_SVG_START.match(body, pos))
+
+
+_XML_SPACE = re.compile(rb"[ \t\r\n]*")
+_SVG_START = re.compile(rb"<(?:!DOCTYPE\s+)?(?:[\w.-]+:)?svg(?=[\s/>])", re.I)
+_IMAGE_BRAND = re.compile(rb"avif|avis|heic|heix|hevc|hevx|mif1|msf1")
+
+
 def sniff_image_mime(body: bytes) -> str | None:
     """Recognize safe image signatures; do not trust a filename or URL."""
     if body.startswith(bytes.fromhex("ffd8ff")):
@@ -60,14 +87,26 @@ def sniff_image_mime(body: bytes) -> str | None:
         return "image/x-icon"
     if body.startswith(b"BM") and len(body) >= 26:
         return "image/bmp"
+    if body.startswith((b"II*\0", b"MM\0*")):
+        return "image/tiff"
+    if body.startswith((b"\xff\x0a", b"\0\0\0\x0cJXL \r\n\x87\n")):
+        return "image/jxl"
     if len(body) >= 16 and body[4:8] == b"ftyp":
-        brands = {body[8:12], body[12:16]}
-        if brands & {b"avif", b"avis"}:
-            return "image/avif"
-        if brands & {b"heic", b"heix", b"hevc", b"hevx", b"mif1", b"msf1"}:
-            return "image/heic"
-    head = body[:512].lstrip()
-    if head.startswith((b"<svg", b"<?xml", b"<!DOCTYPE svg", b"<!doctype svg")) and b"<svg" in body[:4096].lower():
+        # Skip the minor version and stop at the box boundary, even with a large-size header.
+        end = int.from_bytes(body[:4], "big") or len(body)
+        start = 8
+        if end == 1:
+            end = int.from_bytes(body[8:16], "big")
+            start = 16
+        detected = None
+        for brand in _IMAGE_BRAND.finditer(body, start, min(end, len(body))):
+            if brand.start() % 4 or brand.start() == start + 4:
+                continue
+            if brand.group() in {b"avif", b"avis"}:
+                return "image/avif"
+            detected = "image/heic"
+        return detected
+    if _svg_root(body):
         return "image/svg+xml"
     return None
 

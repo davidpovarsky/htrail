@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Recognize pictures after decoding an untyped response (not live)
+
+- The SVG check skipped byte order marks and comments, but mistook XML containing SVG for a picture. The AVIF check read the version as a brand and skipped compatible brands. Untyped TIFF and JPEG XL were missed.
+- Inspect the XML root and the aligned brands inside the file type box. Send recognized signatures through existing eligibility and failure handling.
+- Keep non-image XML and unrelated binary files intact. `test_picture_response.py` exercises compressed bodies and an unavailable classifier.
+
 ## 2026-12-27 — Require the inspected SVG drawing on delivery (not live)
 
 - A raster-only allow without its PNG returned the original SVG. A malformed evidence flag could also become true during decoding.

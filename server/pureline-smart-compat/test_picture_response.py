@@ -78,3 +78,32 @@ class Pictures(unittest.IsolatedAsyncioTestCase):
                 }
                 response = await self.send(svg, {"content-type": "image/svg+xml"})
                 self.assertEqual(response.content, expected)
+
+    async def test_sniff_ambiguous_bodies_after_decoding(self):
+        import gzip
+        self.inspect.side_effect = TimeoutError
+        svg = '<svg xmlns="http://www.w3.org/2000/svg"/>'
+        for body, mime in (
+            (b"\xef\xbb\xbf<!--icon-->" + svg.encode(), "image/svg+xml"),
+            (("<?xml version='1.0'?>" + "<!--" + " " * 4096 + "-->" + svg).encode(), "image/svg+xml"),
+            (svg.encode("utf-16"), "image/svg+xml"),
+            (b"\0\0\0\x18ftypmif1\0\0\0\0miafavif", "image/avif"),
+            (b"\0\0\0\x14ftypisom\0\0\0\0avis", "image/avif"),
+            (b"\0\0\0\1ftyp" + b"\xff" * 8 + b"avif\0\0\0\0", "image/avif"),
+            (b"\xff\x0aexample", "image/jxl"),
+            (b"II*\0example", "image/tiff"),
+        ):
+            with self.subTest(mime=mime, prefix=body[:16]):
+                self.inspect.reset_mock()
+                response = await self.send(gzip.compress(body), {"content-encoding": "gzip"})
+                self.inspect.assert_awaited_once_with(body, mime, timeout=unittest.mock.ANY)
+                self.assertEqual(response.content, b"hidden")
+
+    async def test_nonimage_xml_and_non_brand_bytes_stay_unchanged(self):
+        for body in (b'<?xml version="1.0"?><doc><svg/></doc>', b"<svgdescription/>",
+                     b"\0\0\0\x10ftypisomavif", b"\0\0\0\x10ftypisom\0\0\0\0avif"):
+            with self.subTest(body=body):
+                response = await self.send(body, {})
+                self.inspect.assert_not_awaited()
+                self.assertEqual(response.content, body)
+                self.assertNotIn("x-local-image-filter", response.headers)
