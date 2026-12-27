@@ -33,7 +33,9 @@ jobs:
           cd macapp
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /dev/null -out "$RUNNER_TEMP/ca.pem" -days 2 -subj "/CN=Pureline test" 2>/dev/null
           python3 -B Tests/join_service.py "$RUNNER_TEMP/ca.pem" & service=$!
-          for _ in $(seq 50); do [ -s /tmp/pureline-join-test.json ] && break; sleep 0.2; done
+          # Python can take long to start serving on GitHub's Mac. Without the file the real-service tests skip themselves.
+          for _ in $(seq 450); do [ -s /tmp/pureline-join-test.json ] && break; sleep 0.2; done
+          [ -s /tmp/pureline-join-test.json ] || { echo "error: the join service did not start"; kill $service; exit 1; }
           result=0
           xcodebuild test-without-building -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \
             -destination "platform=macOS,arch=arm64" -testLanguage he >test.txt 2>&1 || result=$?
