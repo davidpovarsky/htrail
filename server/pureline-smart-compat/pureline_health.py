@@ -95,6 +95,7 @@ class CRLRenewal:
     def __init__(self):
         self.lock = asyncio.Lock()
         self.retry_at = 0
+        self.signing = None
 
     async def requestheaders(self, flow):
         # TlsConfig.request reads default_crl after all requestheaders hooks.
@@ -112,8 +113,15 @@ class CRLRenewal:
                 if old.next_update_utc - now > (old.next_update_utc - old.last_update_utc) / 2:
                     return
                 ca = store.default_ca.to_cryptography()
-                # A stuck signing must not hold the request: after two seconds the old list is served.
-                der = await asyncio.wait_for(asyncio.to_thread(certs.dummy_crl, store.default_privatekey, ca), 2)
+                # A stuck signing must not hold the request: after two seconds the old list is served. The thread itself
+                # cannot be stopped, so later tries wait for the same one instead of filling the shared pool.
+                if self.signing is None:
+                    self.signing = asyncio.create_task(asyncio.to_thread(certs.dummy_crl, store.default_privatekey, ca))
+                await asyncio.wait({self.signing}, timeout=2)
+                if not self.signing.done():
+                    raise TimeoutError
+                signing, self.signing = self.signing, None
+                der = signing.result()
                 new = x509.load_der_x509_crl(der)
                 if (new.last_update_utc <= old.last_update_utc or new.issuer != old.issuer
                         or not new.is_signature_valid(ca.public_key())):

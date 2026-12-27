@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from types import SimpleNamespace
 import unittest
@@ -59,13 +60,36 @@ class Renewal(unittest.TestCase):
 
 
     def test_stuck_signing_does_not_hold_the_request(self):
+        release, now, real = threading.Event(), self.start + timedelta(days=4), certs.dummy_crl
+
+        def stuck(*args):
+            release.wait(30)
+            return real(*args)
+
         async def ask():
             started = time.monotonic()
-            await self.renewal.refresh(self.store, self.start + timedelta(days=4))
-            return time.monotonic() - started
-        with patch.object(certs, "dummy_crl", side_effect=lambda *_: time.sleep(4)), self.assertLogs(level="ERROR"):
-            self.assertLess(asyncio.run(ask()), 3.5)
-        self.assertIs(self.store.default_crl, self.old)
+            await self.renewal.refresh(self.store, now)
+            self.assertLess(time.monotonic() - started, 3.5)
+            # A request that goes away, and a retry, both leave the one stuck thread alone.
+            self.renewal.retry_at = 0
+            gone = asyncio.create_task(self.renewal.refresh(self.store, now))
+            await asyncio.sleep(.1)
+            gone.cancel()
+            await asyncio.gather(gone, return_exceptions=True)
+            await self.renewal.refresh(self.store, now)
+            self.assertIs(self.store.default_crl, self.old)
+            sign.assert_called_once()
+            release.set()
+            self.renewal.retry_at = 0
+            await self.renewal.refresh(self.store, now)
+            sign.assert_called_once()
+
+        with patch.object(certs, "dummy_crl", side_effect=stuck) as sign, self.assertLogs(level="ERROR"):
+            try:
+                asyncio.run(ask())
+            finally:
+                release.set()
+        check_renewal(self, self.old, self.store.default_crl, self.ca)
 
     def test_no_tlsconfig_leaves_the_request_alone(self):
         master = SimpleNamespace(addons=SimpleNamespace(get=lambda name: None))
