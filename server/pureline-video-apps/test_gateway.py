@@ -575,3 +575,58 @@ def test_a_depth_picture_beside_the_video_does_not_stop_it(tmp_path):
         return await get("/x.mov")
     status, _, body = drive(tmp_path, work, judge)
     assert (status, body) == (200, data) and calls
+
+
+@pytest.mark.parametrize("before", ["mov", "mp4"])
+@pytest.mark.parametrize("tag", ["none", "changes", "only sign"])
+def test_another_file_at_the_same_address_is_read_again(tmp_path, before, tag):
+    """The old file's table was used for the new one: its pictures passed unchecked and allowed files did not open."""
+    for name, size, seconds in ("old", "160x90", 1), ("new", "320x180", 6):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s={size}:r=24:d={seconds}", "-g", "24",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-f", before if name == "old" else "mp4",
+                        tmp_path / name], check=True)
+    old, new = (tmp_path / "old").read_bytes(), (tmp_path / "new").read_bytes()
+    if tag == "only sign":  # same length, so only the tag tells them apart
+        free = len(new) - len(old)
+        old += free.to_bytes(4, "big") + b"free" + bytes(free - 8)
+    now, calls, action = ["old"], [], ["blur"]
+
+    async def judge(body):
+        calls.append(1)
+        return action[0]
+
+    async def serve(request, path):
+        data = old if now[0] == "old" else new
+        first, last = re.fullmatch(r"bytes=(\d+)-(\d*)", request.headers["Range"]).groups() if "Range" in request.headers \
+            else (0, "")
+        end = min(int(last or len(data)), len(data) - 1)
+        headers = {"Content-Range": f"bytes {first}-{end}/{len(data)}"} if "Range" in request.headers else {}
+        if tag != "none":
+            headers["ETag"] = f'"{now[0]}"'
+        return web.Response(status=206 if headers.get("Content-Range") else 200, body=data[int(first):end + 1],
+                            headers=headers, content_type="video/mp4")
+
+    async def work(get):
+        moov = old.index(b"mdat") - 5
+        middle = len(new) // 2
+        for whole_first in False, True:
+            now[0] = "old"
+            assert (await get("/x.mp4", Range=f"bytes=0-{moov}"))[0] == 206
+            now[0] = "new"
+            calls.clear()
+            if whole_first:
+                hidden = (await get("/x.mp4"))[2]
+            status, _, tail = await get("/x.mp4", Range=f"bytes={middle}-")
+            assert status == 206 and calls and tail != new[middle:]
+            assert not whole_first or tail == hidden[middle:]
+
+    async def allowed(get):
+        moov, middle = old.index(b"mdat") - 5, len(new) // 2
+        now[0], action[0] = "old", "allow"
+        assert (await get("/y.mp4", Range=f"bytes=0-{moov}"))[0] == 206
+        now[0] = "new"
+        for first, last in (0, 1), (0, None), (middle, None):
+            status, _, body = await get("/y.mp4", Range=f"bytes={first}-{'' if last is None else last}")
+            assert (status, body) == (206, new[first:None if last is None else last + 1])
+    drive(tmp_path, work, judge, serve)
+    drive(tmp_path, allowed, judge, serve)

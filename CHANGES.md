@@ -4,6 +4,17 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Forget a movie's table when its file changes (NOT live)
+
+- **Was** the table of a movie was remembered by address alone. When another file took that address, its pictures could
+  pass unchecked after a jump, and an allowed file could fail to open.
+- **Changed** the length and ETag of the file are remembered too. When either differs, the old table is dropped and
+  read again. A length that changes in the middle of one request is refused.
+- **Why** a review of the QuickTime change found it. MP4 files already had this fault.
+- **Must not break** an ETag that differs between servers of one origin only costs another read of the header.
+- **Still open** a new file with the same length and no ETag can't be told apart.
+- **Tests** a QuickTime movie or an MP4 replaced by another MP4: without a tag, with one, and told apart only by it.
+
 ## 2026-12-27 — Judge the pictures of QuickTime movies (NOT live)
 
 - **Was** every QuickTime movie, such as a .mov from an iPhone, passed the app video gate without a single check.

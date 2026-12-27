@@ -138,6 +138,7 @@ class Gateway:
         self.label_key = os.urandom(32)
         self.index = OrderedDict()   # address -> tracks of its movie header
         self.parts = OrderedDict()   # address -> places of its fragments, when listed
+        self.files = OrderedDict()   # address -> length and tag of the file those two describe
         self.maps = OrderedDict()    # segment address -> address of its header
         self.manifests = OrderedDict()  # DASH address -> [(segment expression, header address)]
         self.starts = OrderedDict()  # folder -> header files that passed by
@@ -337,6 +338,22 @@ class Gateway:
         tracks = self.index.get(address)
         return bool(tracks) and (bool(self.parts.get(address)) or any(t.samples for t in tracks.values()))
 
+    def replaced(self, address, origin):
+        """What says that another file is at this address now, if anything. What was remembered of the old one goes."""
+        total = origin.headers.get("Content-Range", "").rpartition("/")[2] if origin.status == 206 \
+            else origin.headers.get("Content-Length", "")
+        now = {"length": int(total) if total.isdigit() else None, "tag": origin.headers.get("ETag")}
+        before = self.files.get(address)
+        self.remember(self.files, address, now, 5000)
+        if before is None:
+            change = "unknown" if address in self.index else None
+        else:
+            change = next((k for k in now if before[k] and now[k] and before[k] != now[k]), None)
+        if change:
+            self.index.pop(address, None)
+            self.parts.pop(address, None)
+        return change
+
     async def fragments(self, address, headers, at):
         """Players may ask for any part of a fragmented file; its own list says where parts start."""
         try:
@@ -455,6 +472,7 @@ class Gateway:
             wanted = None
         first, last = wanted or (0, None)
         start, stop = first, last
+        fresh = tracks is not None
         if wanted and tracks is None and self.indexed(address):
             tracks = self.index[address]
         if wanted and tracks is not None:
@@ -465,6 +483,12 @@ class Gateway:
         async with self.ask(address, headers, extra.items()) as origin:
             if origin.status not in (200, 206):
                 return await self.plain(request, origin, b"", None)
+            change = self.replaced(address, origin)
+            if fresh and change == "length":
+                raise Unsupported("file changed")
+            if change and wanted and tracks is not None and not fresh:
+                origin.close()
+                return await self.media(request, address, headers)
             if origin.status == 200:
                 start, wanted = 0, None
             elif not wanted:
