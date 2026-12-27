@@ -117,6 +117,10 @@ def clean_key(value):
     return base64.b64encode(raw).decode()
 
 
+def stored_code(code):
+    return digest(str(code).strip().upper())
+
+
 def clean_name(value):
     if not isinstance(value, str) or not 0 < len(value.strip()) <= 60 or not value.isprintable():
         raise Refused("bad_name")
@@ -131,6 +135,11 @@ def check_capacity(db, customer, *, people=0, devices=0):
                             (customer,)).fetchone()
         if count + devices > 30:
             raise Refused("too_many_devices")
+
+
+def code_ref(stored):
+    """Names a code without giving it away."""
+    return hashlib.sha256(b"join-ref" + stored).hexdigest()[:20]
 
 
 def issue_code(db, person, now):
@@ -243,7 +252,7 @@ class Registry:
         token = secrets.token_urlsafe(32)
         with self.write() as db:
             row = db.execute("DELETE FROM codes WHERE code=? AND expires>? RETURNING person",
-                             (digest(str(code).strip().upper()), self.clock())).fetchone()
+                             (stored_code(code), self.clock())).fetchone()
             if row is None:
                 raise Refused("bad_code")
             if db.execute("SELECT 1 FROM devices WHERE public_key=?", (key,)).fetchone():
@@ -263,6 +272,17 @@ class Registry:
             address = str(NETWORK[device])
             db.execute("UPDATE devices SET address=? WHERE id=?", (address, device))
         return {"device": device, "address": address, "token": token}
+
+    def follow_accounts(self):
+        """Only with accounts on. A table of its own: v21 and the proxy never read it, and a removed device clears its row."""
+        with self.write() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS joined(device INTEGER PRIMARY KEY REFERENCES devices(id) ON DELETE CASCADE,"
+                       " ref TEXT NOT NULL)")
+        self.account_limits = True
+
+    def record_joined(self, device, code):
+        with self.write() as db:
+            db.execute("INSERT INTO joined VALUES(?,?)", (device, code_ref(stored_code(code))))
 
     def remove_device(self, device):
         with self.write() as db:

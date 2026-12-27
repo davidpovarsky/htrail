@@ -5,6 +5,7 @@ import json
 import os
 import re
 import secrets
+import sqlite3
 import socket
 import subprocess
 import sys
@@ -17,7 +18,7 @@ from contextlib import closing, redirect_stderr, redirect_stdout
 from http.client import HTTPConnection, parse_headers
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import ANY, patch
 from urllib.parse import parse_qsl, urlsplit
 
 import account_http
@@ -323,6 +324,21 @@ class StoreTest(Case):
         self.assertEqual(registry.peers(), self.r.peers())
         registry.set_level(person, "blocked")
         self.assertEqual(levels.refresh(), {joined["address"]})
+        # V21 removes a device together with the mark it doesn't know, and an added table changes nothing for it.
+        self.r.record_joined(joined["device"], other["code"])
+        registry.remove_device(joined["device"])
+        self.assertEqual(self.r.read("SELECT * FROM joined"), [])
+        registry.enroll(registry.make_code(person), key(), "phone", "ios")
+
+    def test_registry_file_is_untouched_until_accounts_are_on(self):
+        fresh = Registry(Path(self.db).with_name("fresh.db"))
+        tables = lambda: {row[0] for row in fresh.read("SELECT name FROM sqlite_master WHERE type='table'")}
+        before = tables()
+        self.assertNotIn("joined", before)
+        for _ in range(2):  # a restart finds the table already there
+            Accounts(Path(self.db).with_name("fresh-accounts.db"), fresh)
+        self.assertEqual(tables() - before, {"joined"})
+        self.assertEqual(fresh.read("PRAGMA user_version"), [(1,)])
 
 
 class BrowserTest(Case):
@@ -548,7 +564,7 @@ class BrowserTest(Case):
             elapsed = time.monotonic() - start
             self.assertGreaterEqual(elapsed, 4.9)
             self.assertLess(elapsed, 7.5)
-            self.assertEqual(upstream.recv(1), b"")
+            self.assertTrue(self.closed(upstream))
         # The slot must be reusable even if resolution or connect never returns.
         for hook in ("socket.getaddrinfo", "socket.create_connection"):
             with local_token_server(1, f"{hook} = lambda *a, **kw: time.sleep(30)"), patch("provider.EXCHANGE_SECONDS", 2):
@@ -568,7 +584,7 @@ class BrowserTest(Case):
             return result
 
         def refs(cookie):
-            return [p["codes"] for p in self.api(cookie)[1]["people"]]
+            return [[c["ref"] for c in p["codes"]] for p in self.api(cookie)[1]["people"]]
 
         a, b, c = issue(first), issue(first), issue(second)
         self.assertNotEqual(a["ref"], b["ref"])
@@ -576,8 +592,37 @@ class BrowserTest(Case):
         self.assertEqual(refs(self.login(True)), [[], []])
         self.r.enroll(a["code"], key(), "phone", "ios")
         self.assertEqual(refs(parent), [[b["ref"]], [c["ref"]]])
+        self.now += 100
+        self.assertEqual((a["left"], self.api(parent)[1]["people"][0]["codes"]), (900, [dict(ref=b["ref"], left=800)]))
         self.now = b["expires"]
         self.assertEqual(refs(parent), [[], []])
+
+    def test_device_names_the_code_that_finished_joining(self):
+        parent = self.login()
+        person = self.add(parent)
+        issue = lambda: self.api(parent, "POST", "/codes", {"person": person})[1]
+        join = lambda code: self.call("POST", "/v1/enroll", body=dict(code=code, public_key=key(), name="phone", platform="ios"))
+        devices = lambda: [d["ref"] for d in self.api(parent)[1]["people"][0]["devices"]]
+        first, second, third = issue(), issue(), issue()
+        seen = []
+        with patch.object(self.devices.tunnel, "sync", side_effect=lambda peers: seen.append(devices())):
+            self.assertEqual(join(first["code"].lower())[0], 200)
+        self.assertEqual(seen, [[None]])  # not a success before the tunnel took it
+        self.assertEqual(devices(), [first["ref"]])
+        self.devices.tunnel.broken = True
+        self.assertEqual(join(second["code"])[0], 503)
+        self.devices.tunnel.broken = False
+        self.assertEqual(devices(), [first["ref"]])
+        # The device is what matters: a mark that can't be written doesn't undo its joining.
+        with patch.object(self.r, "record_joined", side_effect=sqlite3.OperationalError):
+            self.assertEqual(join(third["code"])[0], 200)
+        self.assertEqual(devices(), [first["ref"], None])
+        # Joined by hand, or before accounts existed.
+        self.r.enroll(self.r.make_code(person), key(), "old", "ios")
+        self.assertEqual(devices(), [first["ref"], None, None])
+        self.assertEqual(self.api(self.login(True))[1]["people"][0]["devices"], [])
+        self.r.remove_device(1)
+        self.assertEqual(self.r.read("SELECT * FROM joined"), [])
 
     def test_body_size_boundary(self):
         cookie = self.login()
@@ -601,7 +646,7 @@ class BrowserTest(Case):
         joined = self.enroll(cookie, person)
         auth = dict(Authorization="Bearer " + joined["token"])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[1]["person"], "Child")
-        device = dict(id=joined["device"], name="phone", platform="ios", joined=int(self.now))
+        device = dict(id=joined["device"], name="phone", platform="ios", joined=int(self.now), ref=ANY)
         self.assertEqual(self.api(cookie)[1]["people"], [dict(id=person, name="Child", level="high", devices=[device], codes=[])])
         self.assertEqual(self.api(cookie, "DELETE", "/devices/" + str(device["id"]))[1], {"removed": True})
         self.assertEqual(self.devices.tunnel.peers, [])

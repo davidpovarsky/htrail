@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from account_http import SITE, Website
 from accounts import Accounts
 from provider import encode
+import registry
 from registry import Registry
 from service import Devices, JoinServer, handler_for
 
@@ -36,8 +37,12 @@ class StandIn:
 
 
 class TrialTunnel:
+    def __init__(self, broken):
+        self.broken = broken
+
     def sync(self, peers):
-        pass
+        if self.broken and self.broken.exists():
+            raise RuntimeError
 
     def public_key(self):
         return "trial"
@@ -47,15 +52,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--public", default="http://127.0.0.1:18261")
     parser.add_argument("--site", type=Path, default=SITE)
+    parser.add_argument("--code-seconds", type=int, default=registry.CODE_SECONDS)
+    parser.add_argument("--broken", type=Path, help="while this file exists, no device can finish joining")
     args = parser.parse_args()
+    registry.CODE_SECONDS = args.code_seconds
     try:
         provider = StandIn(args.public)
     except ValueError as error:
         parser.error(str(error))
     with tempfile.TemporaryDirectory() as folder:
-        registry = Registry(Path(folder) / "devices.db")
-        devices = Devices(registry, TrialTunnel(), "127.0.0.1:1", "trial")
-        store = Accounts(Path(folder) / "accounts.db", registry, "open")
+        store_file = Registry(Path(folder) / "devices.db")
+        devices = Devices(store_file, TrialTunnel(args.broken), "127.0.0.1:1", "trial")
+        store = Accounts(Path(folder) / "accounts.db", store_file, "open")
         site = Website(store, args.public, provider, args.site)
         port = int(args.public.rsplit(":", 1)[1])
         with JoinServer(("127.0.0.1", port), handler_for(devices, site)) as server:

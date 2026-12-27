@@ -8,7 +8,9 @@ import io
 import json
 import re
 import socket
+import sqlite3
 import threading
+from contextlib import suppress
 from http.client import HTTPException, parse_headers
 from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -46,6 +48,10 @@ class Devices:
         except Exception:
             self.registry.remove_device(joined["device"])
             raise
+        if self.registry.account_limits:
+            # Only now has the device really joined. A failure here costs the page its confirmation, not the device its place.
+            with suppress(sqlite3.Error):
+                self.registry.record_joined(joined["device"], body["code"])
         return {**joined, "dns": DNS, "endpoint": self.endpoint, "server_public_key": self.tunnel.public_key(),
                 "allowed_ips": ["0.0.0.0/0", "::/0"],  # IPv6 enters and stops here, so it cannot go around the filter
                 "certificate": self.certificate}

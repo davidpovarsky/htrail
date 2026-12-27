@@ -1,7 +1,7 @@
 /* Walks the family website in Chromium against the local trial (check_accounts.py). Only this computer, made-up names.
    PLAYWRIGHT=/path/to/playwright node check_site.cjs [folder for pictures] */
 const {chromium} = require(process.env.PLAYWRIGHT || "playwright");
-const {spawn} = require("child_process"), assert = require("assert"), net = require("net");
+const {spawn} = require("child_process"), assert = require("assert"), net = require("net"), fs = require("fs"), os = require("os"), path = require("path");
 const pictures = process.argv[2];
 const LONG = ["W".repeat(60), "ש".repeat(60)];
 
@@ -9,11 +9,13 @@ const freePort = () => new Promise(done => {
   const s = net.createServer().listen(0, "127.0.0.1", () => { const {port} = s.address(); s.close(() => done(port)); });
 });
 
-async function trial(browser, walk) {
+async function trial(browser, walk, {seconds = 900, clock = 0} = {}) {
   const port = await freePort(), home = `http://127.0.0.1:${port}`;
-  const server = spawn(process.env.PYTHON || "python3", ["-B", "check_accounts.py", "--public", home], {cwd: __dirname, stdio: ["ignore", "pipe", "inherit"]});
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "pureline-site-")), broken = path.join(folder, "broken");
+  const server = spawn(process.env.PYTHON || "python3", ["-B", "check_accounts.py", "--public", home, "--code-seconds", String(seconds), "--broken", broken], {cwd: __dirname, stdio: ["ignore", "pipe", "inherit"]});
   const context = await browser.newContext({viewport: {width: 320, height: 568}, locale: "he-IL"});
   context.setDefaultTimeout(15000);
+  if (clock) await context.addInitScript(by => { const now = Date.now; Date.now = () => now() + by; }, clock);
   try {
     await new Promise((ready, stop) => { server.stdout.once("data", ready); server.once("exit", () => stop(Error("the trial did not start"))); });
     const page = await context.newPage(), errors = [];
@@ -25,10 +27,10 @@ async function trial(browser, walk) {
       const answer = await fetch(path, {method, headers: {"Content-Type": "application/json"}, body: body && JSON.stringify(body)});
       return {status: answer.status, value: await answer.json()};
     }, [method, path, body]);
-    const enroll = async (code, name) => {
+    const enroll = async (code, name, status = 200) => {
       const key = require("crypto").randomBytes(32).toString("base64");
       const joined = await call(page, "POST", "/v1/enroll", {code, public_key: key, name, platform: "linux"});
-      assert.equal(joined.status, 200, "joining");
+      assert.equal(joined.status, status, "joining");
     };
     const code = p => p.locator("#code").innerText().then(t => t.replace(/\s/g, ""));
     const focus = p => p.evaluate(() => document.activeElement.id || document.activeElement.textContent.trim());
@@ -44,13 +46,47 @@ async function trial(browser, walk) {
       await page.locator("h2", {hasText: name}).waitFor();
     };
     const connect = n => page.locator(".add button").nth(n);
-    await walk({home, context, page, call, enroll, code, focus, fits, add, connect});
+    await walk({home, broken, context, page, call, enroll, code, focus, fits, add, connect});
     assert.deepEqual(errors, [], "page errors");
   } finally {
     await context.close();
     server.kill();
+    fs.rmSync(folder, {recursive: true});
   }
 }
+
+/* Two codes for one person: the first joins a device while the second is on the screen. Returns the second. */
+async function twoCodes({page, add, connect, code, enroll}) {
+  await add("דנה");
+  await connect(0).click();
+  await page.waitForSelector("#device-ready", {state: "visible"});
+  const first = await code(page);
+  await page.keyboard.press("Escape");
+  await connect(0).click();
+  await page.waitForFunction(old => { const t = document.getElementById("code").textContent.replace(/\s/g, ""); return t && t !== old; }, first);
+  await enroll(first, "המכשיר הראשון");
+  return code(page);
+}
+
+async function wrongClock({page, add, connect, code, enroll}) {
+  await add("דנה");
+  await connect(0).click();
+  await page.waitForSelector("#device-ready", {state: "visible"});
+  assert.match(await page.locator("#left").innerText(), /15 דקות/);
+  await page.waitForResponse(r => r.url().endsWith("/v1/account") && r.request().method() === "GET");
+  await page.waitForTimeout(200);
+  assert.match(await page.locator("#left").innerText(), /15 דקות/);
+  await enroll(await code(page), "מחשב");
+  await page.waitForSelector("#device-done", {state: "visible"});
+}
+
+const DAY = 86400000;
+const settings = {
+  "an expired code is never reported as used": {seconds: 5},
+  "joining just before expiry is still reported": {seconds: 3},
+  "a computer whose clock is a day ahead": {clock: DAY},
+  "a computer whose clock is a day behind": {clock: -DAY},
+};
 
 const walks = {
   "a late code never appears under another person's name": async ({page, add, connect, code}) => {
@@ -121,31 +157,31 @@ const walks = {
     await page.waitForSelector("#device-done", {state: "visible"});
     assert.match(await page.locator("#device-done").innerText(), /המכשיר השני/);
   },
-  "an expired code is never reported as used": async ({page, add, connect, code, enroll}) => {
+  "an expired code is never reported as used": async walk => {
+    await twoCodes(walk);
+    await walk.page.waitForSelector("#new-code", {state: "visible"});
+    assert(!await walk.page.locator("#device-done").isVisible(), "an unused code was reported as used");
+    assert(!await walk.page.locator("#device-ready").isVisible());
+  },
+  "joining just before expiry is still reported": async ({page, add, connect, code, enroll}) => {
     await add("דנה");
     await connect(0).click();
     await page.waitForSelector("#device-ready", {state: "visible"});
-    const first = await code(page);
-    await page.keyboard.press("Escape");
-    let expires;
-    await page.route("**/v1/account/codes", async route => {
-      const response = await route.fetch();
-      ({expires} = await response.json());
-      await route.fulfill({response});
-    });
-    // The server's list as it looks when this code ran out just before it was read.
-    await page.route("**/v1/account", async route => {
-      const response = await route.fetch(), value = await response.json();
-      if (expires && value.people[0].devices.length) { value.people[0].codes = []; value.now = expires; }
-      await route.fulfill({response, json: value});
-    });
-    await connect(0).click();
-    await page.waitForFunction(old => { const t = document.getElementById("code").textContent.replace(/\s/g, ""); return t && t !== old; }, first);
-    await enroll(first, "המכשיר הראשון");
-    await page.waitForSelector("#new-code", {state: "visible"});
-    assert(!await page.locator("#device-done").isVisible(), "an unused code was reported as used");
-    assert(!await page.locator("#device-ready").isVisible());
+    await enroll(await code(page), "ברגע האחרון");
+    await page.waitForSelector("#device-done", {state: "visible"});
+    assert.match(await page.locator("#device-done").innerText(), /ברגע האחרון/);
   },
+  "a join that failed on the server is not a success": async walk => {
+    const second = await twoCodes(walk);
+    fs.writeFileSync(walk.broken, "");
+    await walk.enroll(second, "לא הצטרף", 503);
+    await walk.page.locator(".device", {hasText: "המכשיר הראשון"}).waitFor({state: "attached"});
+    await walk.page.waitForSelector("#new-code", {state: "visible"});
+    assert(!await walk.page.locator("#device-done").isVisible(), "a failed join was reported as a success");
+    assert.equal(await walk.page.locator(".device").count(), 1);
+  },
+  "a computer whose clock is a day ahead": wrongClock,
+  "a computer whose clock is a day behind": wrongClock,
   "the keyboard returns to where it was after the list was refreshed": async ({page, add, connect, code, enroll, focus}) => {
     await add("דנה"); await add("יוסף");
     const refreshed = () => page.waitForResponse(r => r.url().endsWith("/v1/account") && r.request().method() === "GET");
@@ -227,7 +263,7 @@ const walks = {
 (async () => {
   const browser = await chromium.launch({args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]});
   const failed = (await Promise.all(Object.entries(walks).map(async ([name, walk]) => {
-    try { await trial(browser, walk); console.log("ok  ", name); } catch (error) {
+    try { await trial(browser, walk, settings[name]); console.log("ok  ", name); } catch (error) {
       console.log("FAIL", name, "\n    ", String(error.message).split("\n").slice(0, 5).join(" | "));
       return true;
     }

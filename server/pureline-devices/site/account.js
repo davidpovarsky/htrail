@@ -14,7 +14,7 @@ const SIGNIN = {
   not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
   failed: "הכניסה לא הצליחה. נסו שוב.",
 };
-let people = [], serverTime = 0, asked = 0;
+let people = [], asked = 0;
 /* What the open window is about. A late answer for an earlier window finds another value here and changes nothing. */
 let shown = null, opener;
 
@@ -119,7 +119,6 @@ async function refresh() {
   const turn = ++asked, answer = await ask("GET", "");
   if (turn !== asked) return false;  // a newer list is on its way
   people = answer.people;
-  serverTime = answer.now;
   draw();
   return true;
 }
@@ -171,8 +170,8 @@ function newCode(person) {
   again.hidden = false;
   again.onclick = () => newCode(person);
   busy(again, "device-error", async () => {
-    let before = new Set(person.devices.map(d => d.id));
-    const {code, expires, ref} = await ask("POST", "/codes", {person: person.id});
+    // Times come from the server and are counted here without the computer's own clock, which may be wrong.
+    const asked = performance.now(), {code, ref, left} = await ask("POST", "/codes", {person: person.id});
     // Another person's window, or a newer code, may be open by now.
     if (mine !== shown) return;
     // After the # it stays in the browser and out of every server log.
@@ -182,29 +181,32 @@ function newCode(person) {
     ready.hidden = false;
     again.hidden = true;
     (async () => {
-      while (mine === shown) {
-        const minutes = Math.ceil((expires * 1000 - Date.now()) / 60000);
-        if (minutes <= 0) break;
+      let end = asked + left * 1000, missing = 0;
+      while (true) {
+        const minutes = Math.max(1, Math.ceil((end - performance.now()) / 60000));
         $("left").textContent = minutes === 1 ? "הקוד תקף לעוד דקה." : `הקוד תקף לעוד ${minutes} דקות.`;
         await new Promise(done => setTimeout(done, 3000));
         if (mine !== shown) return;
+        const over = performance.now() >= end;
         try { if (!await refresh()) continue; } catch (problem) {
           if (problem.message === "signed_out") return;
+          if (over) break;
           continue;  // a short loss of connection; the code is still good
         }
         if (mine !== shown) return;
-        const now = people.find(p => p.id === person.id), added = now?.devices.filter(d => !before.has(d.id)) ?? [];
-        // A device may also have joined with an earlier code. Only this code's own end counts.
-        if (now?.codes.includes(ref)) {
-          before = new Set(now.devices.map(d => d.id));
-          continue;
+        const now = people.find(p => p.id === person.id), device = now?.devices.find(d => d.ref === ref);
+        // Only a device that finished joining with this very code is a success. A used or expired code alone says nothing.
+        if (device) {
+          ready.hidden = true;
+          $("device-done").textContent = `${apart(device.name)} מחובר.`;
+          $("device-done").hidden = false;
+          return;
         }
-        // An expired code leaves the list too, so its absence then says nothing about who joined.
-        if (serverTime >= expires || !added.length) break;
-        ready.hidden = true;
-        $("device-done").textContent = added.length === 1 ? `${apart(added[0].name)} מחובר.` : "המכשיר מחובר.";
-        $("device-done").hidden = false;
-        return;
+        const waiting = now?.codes.find(c => c.ref === ref);
+        if (waiting) {
+          end = performance.now() + waiting.left * 1000;
+          missing = 0;
+        } else if (over || ++missing === 3) break;  // the device may be finishing right now
       }
       if (mine !== shown) return;
       ready.hidden = true;
