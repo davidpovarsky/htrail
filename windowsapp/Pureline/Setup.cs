@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Security.Principal;
 using System.ServiceProcess;
 using Microsoft.Win32;
 
@@ -34,6 +35,14 @@ public static class Setup
     /// </summary>
     public static void Install()
     {
+        using var identity = WindowsIdentity.GetCurrent();
+        if (Held && !identity.IsSystem && !FailedStart())
+        {
+            AskForUpdate();
+            return;
+        }
+        Store.Prepare();
+        using var installing = InstallGuard();
         // The services run with full rights, so their files must be where only administrators can write.
         var target = Path.Combine(Folder, Update.Current.ToString(3));
         var (program, before) = (Path.Combine(target, "Pureline.exe"), ServiceProgram(BackgroundService.Id));
@@ -76,7 +85,8 @@ public static class Setup
         var command = $"\"{program}\" --service";
         if (Installed) Commands.Run("sc.exe", "config", BackgroundService.Id, "binPath=", command);
         else Commands.Run("sc.exe", "create", BackgroundService.Id, "type=", "own", "start=", "auto", "DisplayName=", "Pureline", "binPath=", command);
-        Commands.Run("sc.exe", "failure", BackgroundService.Id, "reset=", "60", "actions=", "restart/2000/restart/5000/restart/30000");
+        ServicePermissions.Recovery(BackgroundService.Id, Held);
+        if (WireGuardTunnel.Installed) Commands.Run("sc.exe", "config", WireGuardTunnel.ServiceName, "binPath=", WireGuardTunnel.Command(program));
         Commands.Run("sc.exe", "start", BackgroundService.Id);
         // Started is not enough: it has to answer.
         for (var i = 0; Pipe.Ask(new("state")).GetAwaiter().GetResult() == null; i++)
@@ -84,7 +94,31 @@ public static class Setup
             if (i == 10) throw new InvalidOperationException("the service does not answer");
             Thread.Sleep(1000);
         }
-        if (WireGuardTunnel.Installed) Commands.Run("sc.exe", "config", WireGuardTunnel.ServiceName, "binPath=", WireGuardTunnel.Command(program));
+    }
+
+    static FileStream InstallGuard() => File.Open(Path.Combine(Store.Folder, "installing"), FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+
+    static void AskForUpdate()
+    {
+        var version = Update.Current.ToString(3);
+        var source = Directory.GetParent(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))!.FullName;
+        var ticket = Guid.NewGuid().ToString("N");
+        var inbox = Directory.CreateDirectory(Path.Combine(Update.Inbox, ticket)).FullName;
+        try
+        {
+            foreach (var file in new[] { "latest.json", "package.zip" })
+                File.Copy(Path.Combine(source, file), Path.Combine(inbox, file));
+            var reply = Pipe.Ask<string>(new("install", version, ticket)).GetAwaiter().GetResult();
+            if (reply != "accepted") throw new InvalidDataException(reply ?? "no installer reply");
+        }
+        finally { Directory.Delete(inbox, true); }
+        for (var i = 0; i < 120; i++)
+        {
+            using var key = Registry.LocalMachine.OpenSubKey(Entry);
+            if (key?.GetValue("DisplayVersion") as string == version) return;
+            Thread.Sleep(500);
+        }
+        throw new InvalidOperationException("update did not finish");
     }
 
     /// <summary>The program Windows starts for a service, or null.</summary>
@@ -108,22 +142,57 @@ public static class Setup
         if (!string.Equals(Path.GetDirectoryName(own), Folder, StringComparison.OrdinalIgnoreCase)) return;
         // An update is still checking this service, and may go back to the version before it.
         Thread.Sleep(TimeSpan.FromMinutes(2));
-        var tunnel = ServiceProgram(WireGuardTunnel.ServiceName);
+        using var installing = InstallGuard();
+        using var entry = Registry.LocalMachine.OpenSubKey(Entry);
+        using var run = Registry.LocalMachine.OpenSubKey(AtSignIn);
+        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
+        string? shortcut = File.Exists(Shortcut) ? shell.CreateShortcut(Shortcut).TargetPath : null;
+        string?[] programs = [ServiceProgram(WireGuardTunnel.ServiceName), shortcut, entry?.GetValue("DisplayIcon") as string,
+            entry?.GetValue("UninstallString") as string, run?.GetValue("Pureline") as string];
         foreach (var folder in Directory.GetDirectories(Folder))
             try
             {
-                if (folder.Equals(own, StringComparison.OrdinalIgnoreCase) || tunnel?.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) == true || InUse(folder)) continue;
+                if (folder.Equals(own, StringComparison.OrdinalIgnoreCase) || Referenced(folder, programs) || InUse(folder)) continue;
                 Directory.Delete(folder, true);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { Log.Write(error); }
     }
+
+    internal static bool Referenced(string folder, params string?[] programs) =>
+        programs.Any(p => p?.TrimStart('"').StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) == true);
 
     /// <summary>The program of the installed version; another one than ours after an update.</summary>
     public static string? InstalledProgram => ServiceProgram(BackgroundService.Id) is { } program && File.Exists(program) ? program : null;
 
     /// <summary>Locked, also when the service was stopped to get around it. Only an administrator can read the file.</summary>
     public static bool Held => Environment.IsPrivilegedProcess && new Vault().LoadLock() != null;
-    public static async Task<bool> Freed() => await Pipe.Ask(new("state")) is { Locked: false };
+
+    // A silent pipe, a crash awaiting recovery, or the stop between versions is not a failed start.
+    internal static bool FailedStart()
+    {
+        using var installing = InstallGuard();
+        if (Installed)
+        {
+            using var service = new ServiceController(BackgroundService.Id);
+            if (!CannotStart(() => { service.Refresh(); return service.Status; }, () =>
+            {
+                service.Start();
+                service.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(15));
+            })) return false;
+        }
+        ServicePermissions.Apply(false);
+        return true;
+    }
+
+    internal static bool CannotStart(Func<ServiceControllerStatus> status, Action start)
+    {
+        if (status() != ServiceControllerStatus.Stopped) return false;
+        try { start(); return false; }
+        catch (Exception error) when (error is InvalidOperationException or System.ServiceProcess.TimeoutException)
+        {
+            return status() == ServiceControllerStatus.Stopped;
+        }
+    }
 
     public static async Task Uninstall()
     {
@@ -142,8 +211,8 @@ public static class Setup
         foreach (var file in Directory.Exists(Folder) ? Directory.GetFiles(Folder, "*", SearchOption.AllDirectories) : [])
             try { File.Delete(file); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { DeleteLater(file); }
         if (!Directory.Exists(Folder)) return;
-        foreach (var folder in Directory.GetDirectories(Folder, "*", SearchOption.AllDirectories).OrderByDescending(f => f.Length)) DeleteLater(folder);
-        DeleteLater(Folder);
+        foreach (var folder in Directory.GetDirectories(Folder, "*", SearchOption.AllDirectories).OrderByDescending(f => f.Length).Append(Folder))
+            try { Directory.Delete(folder); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { DeleteLater(folder); }
     }
 
     static void StopService()
@@ -152,7 +221,7 @@ public static class Setup
         using var service = new ServiceController(BackgroundService.Id);
         if (service.Status != ServiceControllerStatus.Stopped)
         {
-            service.Stop();
+            if (service.Status != ServiceControllerStatus.StopPending) service.Stop();
             service.WaitForStatus(ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(30));
         }
     }

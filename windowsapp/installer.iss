@@ -30,6 +30,10 @@ en.Failed=The installation did not finish. Restart the PC and try again.
 
 [Files]
 Source: "{#App}\*"; DestDir: "{tmp}\Pureline"; Flags: recursesubdirs
+#ifdef Package
+Source: "{#Package}"; DestDir: "{tmp}"; DestName: "package.zip"; Flags: nocompression
+Source: "{#Out}\latest.json"; DestDir: "{tmp}"
+#endif
 
 [Run]
 Filename: "{commonprograms}\Pureline.lnk"; Description: "{cm:Open}"; Flags: postinstall shellexec nowait skipifsilent runasoriginaluser

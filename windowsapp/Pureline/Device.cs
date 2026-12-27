@@ -26,15 +26,32 @@ public interface ICertificates { bool Trusted(string pem); void Trust(string pem
 public interface IVault { Membership? Load(); void Save(Membership? value); CodeLock? LoadLock(); void SaveLock(CodeLock? value); }
 
 /// <summary>This PC's membership and connection. Lives in the background service; one operation at a time.</summary>
-public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault vault, Func<JoinClient> service, Func<Task<bool>> health, Func<Report?>? outside = null)
+public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault vault, Func<JoinClient> service, Func<Task<bool>> health,
+    Func<Report?>? outside = null, Action<bool>? serviceLock = null)
 {
     readonly SemaphoreSlim gate = new(1, 1);
-    Membership? member = vault.Load();
-    CodeLock? held = vault.LoadLock();
+    Membership? member = LoadMembership(vault);
+    CodeLock? held = LoadLock(vault);
     bool removed, busy, answered;
     int silent;
     string? error;
     DateTime levelRead = DateTime.MinValue;
+
+    static Membership? LoadMembership(IVault vault)
+    {
+        if (vault.Load() is { } current) return current;
+        if (vault.LoadLock()?.Backup is not { } backup) return null;
+        vault.Save(backup);
+        return backup;
+    }
+
+    static CodeLock? LoadLock(IVault vault)
+    {
+        var saved = vault.LoadLock();
+        var resumed = saved?.Resume(DateTime.UtcNow, Environment.TickCount64);
+        if (resumed != saved) vault.SaveLock(resumed);
+        return resumed;
+    }
 
     public State State
     {
@@ -48,39 +65,51 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
                 TunnelState.Running => answered ? Phase.On : silent < 3 ? Phase.Checking : Phase.Unconfirmed,
                 _ => Phase.Off,
             };
-            return new(current != null, phase, current != null && certificates.Trusted(current.Certificate), removed,
+            return new(current != null || Locked, current == null && Locked ? Phase.Failed : phase, current != null && certificates.Trusted(current.Certificate), removed,
                 current?.Person ?? "", current?.Level ?? "", busy, error, Locked, Update.Current.ToString(3));
         }
     }
 
     // Removal from the account opens the lock, so a forgotten code can always be solved by whoever manages the account.
-    bool Locked => held != null && !removed;
+    internal bool Locked => held != null;
     void NeedsUnlocked() { if (Locked) throw new PurelineException("lock.held"); }
 
     public Task SetLock(string code) => Work(() =>
     {
         NeedsUnlocked();
         // Locking a PC that does not filter yet would keep it that way.
-        if (member == null || tunnel.State != TunnelState.Running || !certificates.Trusted(member.Certificate)) throw new PurelineException("lock.notReady");
-        var made = CodeLock.Create(code);
+        if (removed || member == null || tunnel.State != TunnelState.Running || !certificates.Trusted(member.Certificate)) throw new PurelineException("lock.notReady");
+        var made = CodeLock.Create(code) with { Backup = member };
         vault.SaveLock(made);
         held = made;
+        try { serviceLock?.Invoke(true); }
+        catch { OpenLock(); throw; }
         return Task.CompletedTask;
     });
+
+    void OpenLock()
+    {
+        if (!Locked) return;
+        vault.SaveLock(null);
+        held = null;
+        serviceLock?.Invoke(false);
+        if (member == null) { tunnel.Remove(); vault.Save(null); }
+    }
 
     public Task Unlock(string code) => Work(() =>
     {
         if (held is not { } current) return Task.CompletedTask;
-        if (current.Until > DateTime.UtcNow) throw new PurelineException("lock.wait");
-        var opens = current.Opens(code);
-        var next = opens ? null : current.AfterWrong(DateTime.UtcNow);
+        if (current.Waiting(Environment.TickCount64)) throw new PurelineException("lock.wait");
+        if (current.Opens(code)) { OpenLock(); return Task.CompletedTask; }
+        var next = current.AfterWrong(DateTime.UtcNow);
         vault.SaveLock(next);
         held = next;
-        return opens ? Task.CompletedTask : throw new PurelineException("lock.wrong");
+        throw new PurelineException("lock.wrong");
     });
 
     public Task Join(string code, string name) => Work(async () =>
     {
+        NeedsUnlocked();
         if (member != null) return;
         var join = service();
         var keys = tunnel.NewKeys();
@@ -120,8 +149,8 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
     /// </summary>
     public Task Leave() => Work(async () =>
     {
-        if (member == null) return;
         NeedsUnlocked();
+        if (member == null) { tunnel.Remove(); vault.Save(null); return; }
         var connected = tunnel.State is TunnelState.Running or TunnelState.Starting;
         if (connected) tunnel.Stop();
         try { await LeaveOutside(member.Token); }
@@ -156,6 +185,12 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
     /// <summary>Called every few seconds: the filter's own answer, and now and then the level.</summary>
     public async Task Refresh()
     {
+        var report = outside?.Invoke();
+        if (!removed && member is { } known && report is { Removed: true } && report.Fresh(known.Token))
+            await Removed(known);
+        if (Locked)
+            try { await KeepOn(); }
+            catch (Exception error) { Log.Write(error); }  // The account can still release a PC whose tunnel cannot start.
         if (tunnel.State == TunnelState.Running)
         {
             var ready = await health();
@@ -163,13 +198,11 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         }
         else (answered, silent) = (false, 0);
 
-        if (Locked) await KeepOn();
         var current = member;
-        if (current == null || busy) return;
-        if (tunnel.State == TunnelState.Running && outside?.Invoke() is { } report && report.Fresh(current.Token))
+        if (current == null || busy || removed) return;
+        if (tunnel.State == TunnelState.Running && report is { Removed: false } && report.Fresh(current.Token))
         {
-            removed = report.Removed;
-            if (!removed) Learn(current, report.Person, report.Level);
+            Learn(current, report.Person, report.Level);
             return;
         }
         if (DateTime.UtcNow - levelRead < TimeSpan.FromSeconds(30)) return;
@@ -177,10 +210,21 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         try
         {
             var (person, level) = await service().Read(current.Token);
-            removed = false;
             Learn(current, person, level);
         }
-        catch (PurelineException refused) { removed |= refused.Key == "join.removed"; }  // offline: keep the last known level
+        catch (PurelineException refused) { if (refused.Key == "join.removed") await Removed(current); }
+    }
+
+    async Task Removed(Membership current)
+    {
+        await gate.WaitAsync();
+        try
+        {
+            if (member?.Token != current.Token) return;
+            OpenLock();
+            removed = true;
+        }
+        finally { gate.Release(); }
     }
 
     void Learn(Membership current, string person, string level)

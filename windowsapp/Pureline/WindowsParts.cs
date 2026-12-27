@@ -109,7 +109,7 @@ public sealed partial class WireGuardTunnel : ITunnel
         Commands.Run("sc.exe", "create", ServiceName, "type=", "own", "start=", "auto", "depend=", "Nsi/TcpIp",
             "DisplayName=", "Pureline connection", "binPath=", Command(Environment.ProcessPath!));
         Commands.Run("sc.exe", "sidtype", ServiceName, "unrestricted");  // WireGuard's firewall rules depend on it
-        Commands.Run("sc.exe", "failure", ServiceName, "reset=", "60", "actions=", "restart/2000/restart/5000/restart/30000");
+        ServicePermissions.Recovery(ServiceName, false);
     }
 
     public static string Command(string program) => $"\"{program}\" /service \"{File_}\"";

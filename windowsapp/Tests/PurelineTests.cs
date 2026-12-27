@@ -1,4 +1,7 @@
 using System.Diagnostics;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.ServiceProcess;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
@@ -10,11 +13,11 @@ namespace Tests;
 sealed class FakeTunnel : ITunnel
 {
     public string? Configuration;
-    public bool Refuses;
+    public bool Refuses, CannotStart;
     public TunnelState State { get; set; }
     public (string, string) NewKeys() => (Convert.ToBase64String(new byte[32]), Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
     public void Install(string configuration) { if (Refuses) throw new InvalidOperationException(); Configuration = configuration; }
-    public void Start() => State = TunnelState.Running;
+    public void Start() { if (CannotStart) throw new InvalidOperationException(); State = TunnelState.Running; }
     public void Stop() => State = TunnelState.Stopped;
     public void Remove() => (Configuration, State) = (null, TunnelState.Stopped);
 }
@@ -196,6 +199,130 @@ public class DeviceTests
         report = new(Report.Mark("t"), DateTime.UtcNow, true, "", "");
         await device.Refresh();
         Assert.Equal((true, false), (device.State.Removed, device.State.Locked));
+        Assert.Null(vault.Code);
+        Assert.False(Fresh().State.Locked);
+        await device.SetLock("1357");
+        Assert.Equal("lock.notReady", device.State.Error);
+    }
+
+    [Fact]
+    public async Task Removal_while_off_opens_the_saved_lock_on_the_first_account_read()
+    {
+        using var server = new JoinServer();
+        var device = New(server.Url);
+        await device.Join(server.Codes[0], "PC");
+        await device.Trust();
+        await device.SetLock("2468");
+        Assert.True(device.State.Locked);
+        using var account = new JoinClient(server.Url);
+        await account.Leave(vault.Value!.Token);
+        var changes = new List<bool>();
+        var restarted = new Device(tunnel, certificates, vault, () => new JoinClient(server.Url), () => Task.FromResult(false),
+            serviceLock: changes.Add);
+        await restarted.Refresh();
+        Assert.Equal([false], changes);
+        Assert.True(restarted.State.Removed);
+        Assert.False(New(server.Url).State.Locked);
+    }
+
+    [Fact]
+    public async Task Removal_is_checked_even_when_starting_the_stopped_tunnel_throws()
+    {
+        using var server = new JoinServer();
+        var device = New(server.Url);
+        await device.Join(server.Codes[0], "PC");
+        await device.Trust();
+        await device.SetLock("2468");
+        using var account = new JoinClient(server.Url);
+        await account.Leave(vault.Value!.Token);
+        tunnel.Stop();
+        tunnel.CannotStart = true;
+        device = New(server.Url);
+        Assert.True(device.State.Locked);
+        await device.Refresh();
+        Assert.True(device.State.Removed);
+        Assert.Null(vault.Code);
+    }
+
+    [Fact]
+    public async Task A_lock_without_membership_still_offers_unlock_and_cleans_the_orphan()
+    {
+        vault.Code = CodeLock.Create("2468");  // saved before locks had a backup
+        tunnel.Configuration = "old";
+        tunnel.Start();
+        var device = New(null);
+        Assert.True(device.State.Joined && device.State.Locked);
+        await device.Join("another", "PC");
+        Assert.Equal("lock.held", device.State.Error);
+        await device.Leave();
+        Assert.Equal("lock.held", device.State.Error);
+        await device.Unlock("2468");
+        Assert.False(device.State.Joined);
+        Assert.Null(vault.Code);
+        Assert.Null(tunnel.Configuration);
+    }
+
+    [Fact]
+    public async Task A_new_lock_recovers_the_membership_needed_for_removal_and_certificate_cleanup()
+    {
+        using var server = new JoinServer();
+        var device = New(server.Url);
+        await device.Join(server.Codes[0], "PC");
+        await device.Trust();
+        await device.SetLock("2468");
+        using var account = new JoinClient(server.Url);
+        await account.Leave(vault.Value!.Token);
+        vault.Value = null;
+        device = New(server.Url);
+        await device.Refresh();
+        Assert.True(device.State.Removed && !device.State.Locked);
+        await device.Leave();
+        Assert.Empty(certificates.Known);
+        Assert.Null(tunnel.Configuration);
+    }
+
+    [Fact]
+    public void Changing_the_clock_cannot_shorten_or_extend_the_wait_across_restarts()
+    {
+        var now = DateTime.UtcNow;
+        var ahead = now.AddMonths(1);
+        var code = CodeLock.Create("2468");
+        for (var i = 0; i < 5; i++) code = code.AfterWrong(ahead, 100_000);
+        code = code.Resume(now, 110_000).Resume(ahead.AddMonths(1), 120_000);
+        Assert.True(code.Waiting(159_999));
+        Assert.False(code.Waiting(160_000));
+        Assert.Equal(5, code.Wrong);
+        var legacy = (code with { UntilTick = null }).Resume(now, 100);
+        Assert.True(legacy.Waiting(101));
+        Assert.False(legacy.Waiting(60_100));
+        var reboot = (code with { Wrong = 15, UntilTick = long.MaxValue }).Resume(now, 1_000);
+        Assert.True(reboot.Waiting(3_600_999));
+        Assert.False(reboot.Waiting(3_601_000));
+    }
+
+    [Fact]
+    public async Task Permissions_follow_the_code_and_roll_back_a_failed_lock()
+    {
+        var changes = new List<bool>();
+        var fail = true;
+        vault.Value = new("t", "pem", "person", "high");
+        var device = new Device(tunnel, certificates, vault, () => throw new PurelineException("join.unreachable"),
+            () => Task.FromResult(false), () => new(Report.Mark("t"), DateTime.UtcNow.AddMinutes(-5), true, "", ""),
+            locked => { changes.Add(locked); if (locked && fail) throw new IOException(); });
+        await device.TurnOn();
+        await device.Trust();
+        await device.SetLock("2468");
+        Assert.Null(vault.Code);
+        Assert.Equal([true, false], changes);
+        fail = false;
+        await device.SetLock("2468");
+        await device.Unlock("1111");
+        await device.Refresh();
+        Assert.True(device.State.Locked);
+        Assert.Equal([true, false, true], changes);
+        await device.Unlock("2468");
+        Assert.Equal([true, false, true, false], changes);
+        Assert.Null(vault.Code);
     }
 
     [Fact]
@@ -251,6 +378,91 @@ public class DeviceTests
 public class UpdateTests
 {
     [Fact]
+    public void Repair_requires_a_failed_start_and_a_service_that_is_still_down()
+    {
+        foreach (var status in new[] { ServiceControllerStatus.Running, ServiceControllerStatus.StartPending, ServiceControllerStatus.StopPending })
+            Assert.False(Setup.CannotStart(() => status, () => throw new Exception("must not start")));
+        var state = ServiceControllerStatus.Stopped;
+        Assert.False(Setup.CannotStart(() => state, () => { }));
+        Assert.True(Setup.CannotStart(() => state, () => throw new InvalidOperationException()));
+        Assert.False(Setup.CannotStart(() => state, () => { state = ServiceControllerStatus.StartPending; throw new System.ServiceProcess.TimeoutException(); }));
+    }
+
+    sealed class TestPermissions() : ObjectSecurity<int>(false, ResourceType.Service);
+
+    [Fact]
+    public void Restoring_preserves_custom_rights_and_damaged_backups_restore_service_defaults()
+    {
+        var permissions = new TestPermissions();
+        permissions.SetSecurityDescriptorSddlForm(ServicePermissions.DefaultAccess + "(A;;0x4;;;LS)");
+        var original = permissions.GetSecurityDescriptorBinaryForm();
+        ServicePermissions.Restrict(permissions);
+        ServicePermissions.Restore(permissions, () => original);
+        Assert.Equal(original, permissions.GetSecurityDescriptorBinaryForm());
+        var defaults = new TestPermissions();
+        defaults.SetSecurityDescriptorSddlForm(ServicePermissions.DefaultAccess);
+        foreach (byte[] damaged in new byte[][] { [], [0, 1, 2], new byte[32], original[..^3] })
+        {
+            ServicePermissions.Restrict(permissions);
+            ServicePermissions.Restore(permissions, () => damaged);
+            Assert.Equal(defaults.GetSecurityDescriptorBinaryForm(), permissions.GetSecurityDescriptorBinaryForm());
+        }
+    }
+
+    [Fact]
+    public void Cleanup_preserves_every_registered_program_after_an_interrupted_update()
+    {
+        const string folder = @"C:\Program Files\Pureline\1.0.1";
+        const string old = folder + @"\Pureline.exe";
+        Assert.True(Setup.Referenced(folder, null, old));
+        Assert.True(Setup.Referenced(folder, $"\"{old}\" --uninstall"));
+        Assert.True(Setup.Referenced(folder, $"\"{old.ToUpperInvariant()}\" --quiet"));
+        Assert.False(Setup.Referenced(folder, folder + @"0\Pureline.exe", null));
+    }
+
+    [Fact]
+    public void An_installer_that_never_started_can_be_retried()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        var tried = Path.Combine(folder.FullName, "tried");
+        try
+        {
+            Assert.Throws<IOException>(() => Update.Launch(tried, "1.0.1", () => throw new IOException()));
+            Assert.False(File.Exists(tried));
+            Update.Launch(tried, "1.0.1", () => Assert.False(File.Exists(tried)));
+            Assert.Equal("1.0.1", File.ReadAllText(tried));
+        }
+        finally { folder.Delete(true); }
+    }
+
+    [Fact]
+    public void Administrators_keep_query_start_and_repair_rights_and_System_can_still_update()
+    {
+        var permissions = new TestPermissions();
+        permissions.SetSecurityDescriptorSddlForm("D:(A;;0x201fd;;;SY)(A;;0xf01ff;;;BA)(A;;0x2018d;;;IU)");
+        ServicePermissions.Restrict(permissions);
+        ServicePermissions.Restrict(permissions);
+        int Rights(WellKnownSidType who) => permissions.GetAccessRules(true, false, typeof(SecurityIdentifier))
+            .Cast<AccessRule<int>>().Where(rule => ((SecurityIdentifier)rule.IdentityReference).IsWellKnown(who))
+            .Aggregate(0, (mask, rule) => mask | rule.Rights);
+        Assert.Equal(0xf01ff & ~0x10022, Rights(WellKnownSidType.BuiltinAdministratorsSid));
+        Assert.Equal(0x10022, Rights(WellKnownSidType.LocalSystemSid) & 0x10022);
+        Assert.Equal(0x2018d, Rights(WellKnownSidType.InteractiveSid));
+    }
+
+    [Fact]
+    public async Task The_package_must_match_the_signed_hash_and_is_read_from_the_verified_stream()
+    {
+        byte[] bytes = [1, 2, 3];
+        var release = new Release("1.0.1", "", Convert.ToHexString(SHA256.HashData(bytes)));
+        using var package = new MemoryStream(bytes);
+        await Update.Verify(package, release, default);
+        Assert.Equal(0, package.Position);
+        bytes[1]++;
+        await Assert.ThrowsAsync<InvalidDataException>(() => Update.Verify(package, release, default));
+    }
+
+    [Fact]
     public void Only_a_newer_release_with_our_signature_is_taken()
     {
         using var ours = ECDsa.Create(ECCurve.NamedCurves.nistP256);
@@ -266,6 +478,21 @@ public class UpdateTests
         Assert.Null(Update.Newer(Feed(ours, "1.2.0"), key, now));
         Assert.Null(Update.Newer(Feed(ours, "1.1.9"), key, now));
         Assert.Throws<InvalidDataException>(() => Update.Newer(Feed(other, "9.0.0"), key, now));
+
+        var root = Directory.CreateTempSubdirectory();
+        try
+        {
+            var ticket = Guid.NewGuid().ToString("N");
+            var feed = Path.Combine(root.CreateSubdirectory(ticket).FullName, "latest.json");
+            File.WriteAllBytes(feed, Feed(ours, "1.2.1"));
+            Assert.Equal("1.2.1", Update.Staged(root.FullName, "1.2.1", ticket, key, now)?.Version);
+            Assert.Null(Update.Staged(root.FullName, "1.2.1", "../", key, now));
+            Assert.Null(Update.Staged(root.FullName, "1.2.2", ticket, key, now));
+            Assert.Null(Update.Staged(root.FullName, "1.2.1", ticket, key, new Version(1, 2, 1)));
+            File.WriteAllBytes(feed, Feed(other, "1.2.1"));
+            Assert.Throws<InvalidDataException>(() => Update.Staged(root.FullName, "1.2.1", ticket, key, now));
+        }
+        finally { root.Delete(true); }
     }
 }
 

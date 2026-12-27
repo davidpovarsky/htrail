@@ -29,5 +29,23 @@ through the live server; needs a one-time code in the secret `PURELINE_JOIN_CODE
   `latest.json` in `PurelineUpdateUrl`. Both are empty now, so the app does not look for updates. Losing the private key means
   installed apps can never be updated again; anyone who has it can install programs on every customer's PC. Never in Git.
 
-The lock stops people without administrator rights. An administrator of the PC can always remove a program, so a child needs
-an ordinary Windows account. A forgotten code: remove the PC from the account, which opens the lock.
+## The filtering lock
+
+The parent should keep the administrator password and give the child an ordinary Windows account.
+While locked, Windows refuses ordinary requests to stop, change or delete `PurelineService` and
+`WireGuardTunnel$Pureline`, even from an administrator. Task Manager can still end a process. Windows asks it to
+start again after two seconds, including after repeated failures. Losing the tunnel can briefly interrupt filtering.
+Shutdown and restart work as usual.
+
+The code restores the previous service permissions. If the code is forgotten, remove this PC from the account.
+The lock opens when the PC learns of the removal, including after it was off. Losing internet access alone keeps it locked.
+
+For a locked upgrade, the installed service checks the package against its own update key. A manual installer needs
+the signed package too. Build it with `PURELINE_UPDATE_PRIVATE_KEY` and put the corresponding public key in
+`PurelineUpdateKey` from the first installation. With no key, unlock before upgrading. A failed upgrade can return
+to the previous version without stopping the tunnel.
+
+If the service cannot start, an administrator can run a working installer to repair it or use a working copy of
+`Pureline.exe --uninstall` elevated. Files still in use are removed at the next restart.
+A determined administrator can change permissions, take ownership, use Safe Mode, edit the disk from another
+operating system or reinstall Windows. An already open service handle can also retain its earlier rights.

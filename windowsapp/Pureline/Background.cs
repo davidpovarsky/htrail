@@ -72,7 +72,8 @@ public sealed class BackgroundService : ServiceBase
 #if DEBUG
         if (File.Exists(Path.Combine(AppContext.BaseDirectory, "broken-for-test"))) throw new InvalidOperationException("broken for the test");
 #endif
-        var device = new Device(new WireGuardTunnel(), new Certificates(), new Vault(), JoinClient.Configured, Health.Ready, Outside.Last);
+        var device = new Device(new WireGuardTunnel(), new Certificates(), new Vault(), JoinClient.Configured, Health.Ready, Outside.Last, ServicePermissions.Apply);
+        ServicePermissions.Apply(device.Locked);
         _ = Task.Run(() => Watch(device, stop.Token));
         _ = Task.Run(() => Serve(device, stop.Token));
         _ = Task.Run(() => Update.Watch(stop.Token));
@@ -112,6 +113,12 @@ public sealed class BackgroundService : ServiceBase
             {
                 limit.CancelAfter(TimeSpan.FromSeconds(5));  // a silent caller must not hold a place
                 var request = JsonSerializer.Deserialize<Request>(await Pipe.Read(pipe, limit.Token));
+                if (request?.Action == "install")
+                {
+                    var result = await Update.FromInstaller(request.Code, request.App, stop);
+                    await Pipe.Write(pipe, result, stop);
+                    return;
+                }
                 if (request?.Action is "apps" or "choose")
                 {
                     await Pipe.Write(pipe, request.Action == "apps" ? await device.Apps() : await device.Choose(request.App ?? "", request.Code ?? ""), stop);
