@@ -1,7 +1,7 @@
 """What an app calls to join a device and to read its own level.
 
 Listens on loopback only. Opening it to the internet needs HTTPS in front of it and the
-owner's decision. Managing people and levels is not here: that waits for customer login.
+owner's decision. The optional account site uses the same origin.
 """
 import argparse
 import json
@@ -10,6 +10,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from account_http import FILES, configured
 from check_app_release import proxy_ready
 from registry import Refused, Registry
 from tunnel import DNS, Tunnel
@@ -42,21 +43,43 @@ class Devices:
                 "certificate": self.certificate}
 
 
-def handler_for(devices):
+class JoinServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # The default socketserver diagnostic includes the peer and exception text.
+        print("join request failed", flush=True)
+
+
+def handler_for(devices, website=None):
     class Handler(BaseHTTPRequestHandler):
         timeout = 10
 
         def log_message(self, *_):
             pass  # addresses of customers do not belong in a log
 
-        def answer(self, status, value):
-            data = json.dumps(value).encode()
+        def send_bytes(self, status, data, content_type, *headers):
             self.send_response(status)
-            for name, content in (("Content-Type", "application/json"), ("Cache-Control", "no-store"),
-                                  ("Content-Length", str(len(data)))):
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(data)))
+            for name, content in headers:
                 self.send_header(name, content)
             self.end_headers()
             self.wfile.write(data)
+
+        def answer(self, status, value, *headers):
+            self.send_bytes(status, json.dumps(value).encode(), "application/json", *headers)
+
+        def account_request(self):
+            path = self.path.partition("?")[0]
+            if path not in FILES and not path.startswith(("/account/", "/v1/account")):
+                return False
+            if website:
+                website.serve(self, devices)
+            else:
+                self.answer(404, {"error": "not_found"})
+            return True
 
         def device(self, valid_path):
             match = re.fullmatch(r"Bearer ([\w-]{20,100})", self.headers.get("Authorization", ""))
@@ -66,6 +89,8 @@ def handler_for(devices):
             return found
 
         def do_GET(self):
+            if self.account_request():
+                return
             if self.path == "/v1/device":
                 if device := self.device(True):
                     self.answer(200, device)
@@ -77,6 +102,8 @@ def handler_for(devices):
                 self.answer(503, {"error": "unavailable"})
 
         def do_DELETE(self):
+            if self.account_request():
+                return
             if device := self.device(self.path == "/v1/device"):
                 devices.registry.remove_device(device["device"])
                 devices.sync()
@@ -92,6 +119,8 @@ def handler_for(devices):
             return body
 
         def do_PUT(self):
+            if self.account_request():
+                return
             try:
                 match = re.fullmatch(r"/v1/apps/([^/]+)", self.path)
                 device = self.device(match is not None and proxy_ready(choices_only=True))
@@ -111,6 +140,8 @@ def handler_for(devices):
                 self.answer(503, {"error": "unavailable"})
 
         def do_POST(self):
+            if self.account_request():
+                return
             try:
                 if self.path != "/v1/enroll":
                     raise Refused("bad_request")
@@ -133,9 +164,15 @@ def main():
     p.add_argument("--port", type=int, default=51821)
     p.add_argument("--listen", type=int, default=18260)
     p.add_argument("--wg", default="wg")
+    p.add_argument("--accounts-db")
+    p.add_argument("--public")
+    p.add_argument("--client-id")
+    p.add_argument("--public-key", help="iTorah Ed25519 public key (PEM)")
+    p.add_argument("--signups", choices=("invited", "open"), default="invited")
     a = p.parse_args()
     tunnel = Tunnel(a.interface, Path(a.key_file).read_text().strip(), a.port, a.wg)
     devices = Devices(Registry(a.db), tunnel, a.endpoint, Path(a.certificate).read_text())
+    website = configured(a, devices.registry)
     devices.sync()
 
     def keep_in_step():
@@ -147,7 +184,7 @@ def main():
             except Exception as error:
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()
-    ThreadingHTTPServer(("127.0.0.1", a.listen), handler_for(devices)).serve_forever()
+    JoinServer(("127.0.0.1", a.listen), handler_for(devices, website)).serve_forever()
 
 
 if __name__ == "__main__":

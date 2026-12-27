@@ -3,9 +3,25 @@
 One server filters for all systems. An app joins, connects, shows the truth, and leaves. The reference is `macapp/`.
 Each system has its own folder (`macapp/`, `windowsapp/`, `androidapp/`, `linuxapp/`) and uses that system's own interface and VPN mechanism.
 
+## Sign in and connect a device (NOT live)
+
+Open `{public}/account/signin?for=device` in the system browser. The parent signs in there,
+selects or adds a person and the page opens `pureline://join?code=ABCDEFGHJK`. The ten-minute
+browser session ends when the page makes its one code. Apps never receive an account session,
+an iTorah token or a provider callback. Use only the configured Pureline HTTPS origin.
+
+For a child's device, sign in on the parent's own device. Give the child only a code or the
+QR containing `{public}/join#ABCDEFGHJK`. The fragment stays in the browser. The page offers
+the same app link. Never put the parent's session on the child's device. Ending the Pureline
+session does not sign the browser out of iTorah.
+
+Accept a single ten-character base32 code on the exact join link, prefill it and ask before
+joining. Do not log the link, accept a server address from it or automatically enroll on open.
+A typed code works too. Only the enrolled device token belongs in app storage.
+
 ## Joining
 
-1. The person types a one-time code: 10 letters and digits, valid 15 minutes. Remove spaces and hyphens, make it upper case.
+1. Use the prefilled or manually entered one-time code: 10 letters and digits, valid 15 minutes. Remove spaces and hyphens, make it upper case.
 2. The app makes a WireGuard key pair. The private key never leaves the device.
 3. `POST {join address}/v1/enroll` with JSON `code`, `public_key`, `name` (up to 60 characters), `platform` (`macos`, `windows`, `linux`, `android`, `ios`).
    Apps with a screen for choosing which apps to open send `"app_choices": true`. Older clients can omit it.

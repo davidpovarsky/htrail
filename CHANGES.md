@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Add cookie-only parent and device sign-in (NOT live)
+
+Area: `server/pureline-devices/` and `docs/PLATFORM_APPS.md`.
+
+- **Was:** a new device required a manually supplied code.
+- **Changed:** add opt-in parent and one-device browser sign-in, family JSON routes, an allowlist for the three pages and their assets, and a temporary loopback trial.
+- **Why:** a parent can choose a person and hand the app one join code. A child can receive a QR without a parent login.
+- **Must not break:** accounts stay off by default. Only a cookie authorizes family operations. A device session cannot list or remove devices, sign out others or create a second code.
+- **Tests:** `BrowserTest` covers both paths, origin, isolation, expiry, failures, replay, races, rollback and static paths. Chromium exercised the website in a separate worktree.
+
 ## 2026-12-27: Link Pureline accounts to existing households (NOT live)
 
 Area: `server/pureline-devices/`.
