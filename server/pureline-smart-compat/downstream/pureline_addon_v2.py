@@ -47,6 +47,28 @@ def strip_unsupported_accept(accept_value: str) -> str:
     return ", ".join(kept) if kept else "*/*"
 
 
+_DTD_TOKEN = re.compile(rb"<!--|<\?|['\"\[\]>]")
+
+
+def _doctype_end(body: bytes, pos: int) -> int:
+    # Skip the declaration without expanding entities or reading an external subset.
+    subset = False
+    while token := _DTD_TOKEN.search(body, pos):
+        part, pos = token.group(), token.end()
+        if part == b">":
+            if not subset:
+                return pos
+        elif part in (b"[", b"]"):
+            subset = part == b"["
+        else:
+            closing = {b"<!--": b"-->", b"<?": b"?>"}.get(part, part)
+            end = body.find(closing, pos)
+            if end < 0:
+                break
+            pos = end + len(closing)
+    return -1
+
+
 def _svg_root(body: bytes) -> bool:
     # Only examine the prolog. Parsing an untrusted XML tree belongs in the isolated renderer.
     if body.startswith((b"\xff\xfe", b"\xfe\xff", b"\0\0\xfe\xff", b"<\0", b"\0<", b"\0\0\0<")):
@@ -64,6 +86,11 @@ def _svg_root(body: bytes) -> bool:
             if end < 0:
                 return False
             pos = end + 2
+        elif body[pos:pos + 9].upper() == b"<!DOCTYPE":
+            end = _doctype_end(body, pos + 9)
+            if end < 0:
+                return bool(_SVG_START.match(body, pos))
+            pos = end
         else:
             return bool(_SVG_START.match(body, pos))
 

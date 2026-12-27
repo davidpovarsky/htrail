@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Read the XML root after a document type declaration (not live)
+
+- The declared name could hide an untyped SVG from inspection or send a different XML document for replacement.
+- Skip the declaration in `pureline_addon_v2.py` without resolving entities. Use the actual root, preserving ordinary XML and the existing isolated SVG checks.
+- `test_picture_response.py` checks both mismatches, including delimiters inside the declaration.
+
 ## 2026-12-27 — Keep remote error text out of picture diagnostics (not live)
 
 - A failed picture reply could put arbitrary remote text, including private paths, into the relay log.

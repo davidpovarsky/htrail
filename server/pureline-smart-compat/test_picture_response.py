@@ -99,6 +99,24 @@ class Pictures(unittest.IsolatedAsyncioTestCase):
                 self.inspect.assert_awaited_once_with(body, mime, timeout=unittest.mock.ANY)
                 self.assertEqual(response.content, b"hidden")
 
+    async def test_xml_declaration_cannot_override_the_actual_root(self):
+        import xml.etree.ElementTree as ET
+        self.inspect.side_effect = TimeoutError
+        svg = (b'<?xml version="1.0"?><!DOCTYPE doc [<!-- ]> --><?note ]> ?><!ENTITY note "a>b">]>'
+               b'<svg xmlns="http://www.w3.org/2000/svg"/>')
+        doc = b'<!DOCTYPE svg SYSTEM "a>b"><doc><svg/></doc>'
+        self.assertEqual(ET.fromstring(svg).tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertEqual(ET.fromstring(doc).tag, "doc")
+        with self.subTest(root="svg"):
+            response = await self.send(svg, {})
+            self.inspect.assert_awaited_once_with(svg, "image/svg+xml", timeout=unittest.mock.ANY)
+            self.assertEqual(response.content, b"hidden")
+        with self.subTest(root="doc"):
+            self.inspect.reset_mock()
+            response = await self.send(doc, {})
+            self.inspect.assert_not_awaited()
+            self.assertEqual(response.content, doc)
+
     async def test_nonimage_xml_and_non_brand_bytes_stay_unchanged(self):
         for body in (b'<?xml version="1.0"?><doc><svg/></doc>', b"<svgdescription/>",
                      b"\0\0\0\x10ftypisomavif", b"\0\0\0\x10ftypisom\0\0\0\0avif"):
