@@ -29,8 +29,10 @@ Area: `server/pureline-devices/`, the accounts Caddy block, release staging and 
   changes, limits, worker admission, the Caddy block and a v23 upgrade and restart. Added stale
   buttons, strict JSON, 120 anonymous attempts, code and choice freshness, delayed callbacks,
   reversed clocks and five simultaneous lists. Checked PUT and DELETE bodies through Caddy. Also ran
-  `test_devices`, `test_app_release` and local Caddy. Against the page at `bd26712`, 20 of 21
-  `check_site.cjs` checks passed. App confirmation still sends `{}` and needs the displayed handoff.
+  `test_devices`, `test_app_release` and local Caddy. All 23
+  `check_site.cjs` checks passed. They cover the confirmation page with a second sign-in in the same browser,
+  “כניסה מחדש” in the windows that remove a device, allow free removal or give a code, and the website's new
+  “יציאה מכל המכשירים”, which the app points to when it cannot end its own sign-in.
 
 ## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
 
