@@ -1,4 +1,5 @@
 """Pureline sign-in, using local fixtures only."""
+import fcntl
 import io
 import json
 import os
@@ -691,6 +692,69 @@ class BrowserTest(Case):
 
 
 class RoutingTest(unittest.TestCase):
+    def test_open_join_transaction(self):
+        source = Path(__file__).resolve().parents[2] / "deploy/pureline-devices-join"
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        live = root / "Caddyfile"
+        script = root / "open_join.sh"
+        original = (source / script.name).read_text()
+        target = "/pds/caddy/etc/caddy/Caddyfile"
+        self.assertEqual(original.count(target), 1)
+        script.write_text(original.replace(target, str(live)))
+        for block in source.glob("Caddyfile*.block"):
+            (root / block.name).write_bytes(block.read_bytes())
+        prefix, suffix = b"a.test {}\r\n", b"b.test {}\n"
+        old = prefix + (root / "Caddyfile.block").read_bytes() + suffix
+        new = prefix + (root / "Caddyfile.accounts.block").read_bytes() + suffix
+        docker = root / "docker"
+        docker.write_text("""#!/bin/bash
+set -eu
+if [[ $2 == -i ]]; then
+    [[ $5 == validate && $7 == - ]]
+    cat >validated
+    cp Caddyfile during
+    if [[ $FAIL == edit-before ]]; then echo edit >>Caddyfile; fi
+    [[ $FAIL != validate ]]
+else
+    [[ $4 == reload && $6 == /etc/caddy/Caddyfile ]]
+    cp Caddyfile reload-$(wc -l <calls)
+    echo reload >>calls
+    if [[ $FAIL == edit-after ]]; then echo edit >>Caddyfile; exit 1; fi
+    [[ $FAIL != recovery && ( $FAIL != reload || $(wc -l <calls) == 2 ) ]]
+fi
+""")
+        docker.chmod(0o700)
+
+        def run(before, args, fail, after, reloads, message=b""):
+            live.write_bytes(before)
+            inode = live.stat().st_ino
+            (root / "calls").write_bytes(b"")
+            result = subprocess.run(["bash", script, *args], cwd=root, capture_output=True,
+                                    env=dict(os.environ, PATH=f"{root}:/usr/bin:/bin", FAIL=fail))
+            self.assertEqual(result.returncode == 0, not fail, result.stderr)
+            self.assertIn(message, result.stderr)
+            self.assertEqual(live.stat().st_ino, inode)
+            self.assertEqual(live.read_bytes(), after)
+            self.assertEqual((root / "calls").read_bytes(), b"reload\n" * len(reloads))
+            for i, data in enumerate(reloads):
+                self.assertEqual((root / f"reload-{i}").read_bytes(), data)
+            if fail not in ("locked", "args", "markers"):
+                self.assertEqual((root / "during").read_bytes(), before)
+                self.assertEqual((root / "validated").read_bytes(), new if args else old)
+
+        run(new, [], "", old, [old])
+        run(old, ["accounts"], "", new, [new])
+        run(old, ["account"], "args", old, [], b"usage")
+        run(old + old, [], "markers", old + old, [], b"ambiguous")
+        run(old, ["accounts"], "validate", old, [old], b"verified and reloaded")
+        run(old, ["accounts"], "reload", old, [new, old], b"verified and reloaded")
+        run(old, ["accounts"], "recovery", old, [new, old], b"RECOVERY FAILED")
+        run(old, ["accounts"], "edit-before", old + b"edit\n", [], b"refusing")
+        run(old, ["accounts"], "edit-after", new + b"edit\n", [new], b"refusing")
+        with live.open() as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            run(old, ["accounts"], "locked", old, [], b"locked")
+
     def test_exact_proxy_routes_and_staging(self):
         root = Path(__file__).resolve().parents[2]
         folder = root / "deploy/pureline-devices-join"

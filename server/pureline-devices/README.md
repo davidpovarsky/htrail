@@ -61,6 +61,10 @@ paused. The proxy only needs the registry.
    paths and methods. For manual installation as root, run
    `bash deploy/pureline-devices-join/open_join.sh accounts` for accounts or omit `accounts`
    for the v21 block. The installer backs up the shared file and replaces only the marked block.
+   It locks the shared file and validates through stdin before writing in place. On failure it
+   verifies and reloads the previous bytes. An intervening edit stops the operation. On a
+   conflict or failed recovery, check the shared file and active configuration against the
+   reported backup before retrying.
    Keep request tracing and debug logging off on every proxy in front of this origin.
 5. Check `python3 -B check_app_release.py public --host pureline-130-110-238-163.nip.io` and open
    the HTTPS site. A first invited-mode attempt returns `not_invited`. Confirm the waiting identity

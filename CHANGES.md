@@ -4,6 +4,11 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Recover failed join block installations (NOT live)
+
+- A failed Docker command could leave rejected bytes in the shared file. The installer locks the existing inode, validates through stdin, checks for edits and explicitly verifies and reloads the prior bytes on failure.
+- Preserve neighboring sites and edits by other writers. Recovery must never hide an installation failure. Local shell tests inspect reload inputs, file bytes, inode and exit status with a Docker stand-in.
+
 ## 2026-12-27: Keep v21 behavior by default and identify outstanding account codes (NOT live)
 
 - The disabled join service changed replies and limited existing customers. It now uses v21 routing, headers and unlimited enrollment until accounts are enabled. Stage both blocks and opt in to account routes with `open_join.sh accounts`.
