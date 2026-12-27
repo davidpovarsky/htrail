@@ -13,6 +13,8 @@ Area: `androidapp/`.
 - **Changed:** added Android setup handlers and a local signed-APK QR payload tool. While locked, protect
   user switching, debugging and Settings reset along with the VPN and app. Retry individual policy failures.
   Use elapsed time and boot count. Recover the newest of two encrypted copies and remember account removal.
+- **On screen:** before and after locking, the phone says whether it is ordinary (Settings can still end filtering) or managed,
+  and what becoming managed costs. Unreadable settings show their own message, never the joining screen.
 - **Must not break:** ordinary installation, joining with a separate code, calls, updates and recovery reset.
   Release by code after the bounded wait or by confirmed account removal even during it. Retry a failed save.
   Never turn a damaged record into a new membership or accept an old account's answer for a new one.

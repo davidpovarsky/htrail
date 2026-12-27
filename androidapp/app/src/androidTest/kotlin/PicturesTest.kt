@@ -32,7 +32,8 @@ class PicturesTest {
             "join" to State(), "bad" to State(problem = Problem.BadCode), "leftover" to State(leftover = true),
             "on" to on, "off" to on.copy(phase = Phase.Off), "approval" to on.copy(trusted = false), "unconfirmed" to on.copy(phase = Phase.Unconfirmed),
             "unfiltered" to on.copy(level = "none"), "blocked" to on.copy(level = "blocked"), "removed" to on.copy(removed = true),
-            "locked" to on.copy(locked = true, chosen = setOf("a", "b"), checking = true), "check-off" to on.copy(chosen = setOf("a")),
+            "locked" to on.copy(locked = true, chosen = setOf("a", "b"), checking = true), "locked-managed" to on.copy(locked = true, managed = true),
+            "unreadable" to State(locked = true, unreadable = true), "check-off" to on.copy(chosen = setOf("a")),
         )
         var shown by mutableStateOf(Triple(State(), "iw", false))
         rule.setContent {

@@ -241,6 +241,7 @@ class DeviceTest {
         val device = device(offline)
         device.join("AAAAAAAAAA", "Phone")
         assertTrue(device.state.value.unreadable && device.state.value.locked)
+        assertEquals(Sentence.Unreadable, device.sentence())
         assertEquals(Problem.System, device.state.value.problem)
         vault.unreadable = false
         device.unlock("1234")

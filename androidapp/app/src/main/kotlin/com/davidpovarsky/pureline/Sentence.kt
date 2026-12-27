@@ -6,6 +6,7 @@ enum class Mark { On, Wait, Attention, Off, Plus }
 
 /** The one sentence on screen. "On" only when pictures are really checked. Order as in docs/PLATFORM_APPS.md. */
 enum class Sentence(@StringRes val title: Int, @StringRes val detail: Int, val mark: Mark) {
+    Unreadable(R.string.status_unreadable_title, R.string.status_unreadable_detail, Mark.Attention),
     Removed(R.string.status_removed_title, R.string.status_removed_detail, Mark.Attention),
     Unfiltered(R.string.status_unfiltered_title, R.string.status_unfiltered_detail, Mark.Off),
     Blocked(R.string.status_blocked_title, R.string.status_blocked_detail, Mark.Off),
@@ -19,6 +20,7 @@ enum class Sentence(@StringRes val title: Int, @StringRes val detail: Int, val m
 
     companion object {
         fun of(state: State): Sentence {
+            if (state.unreadable) return Unreadable
             if (state.removed) return Removed
             if (state.connected && state.level == "none") return Unfiltered
             if (state.connected && state.level == "blocked") return Blocked

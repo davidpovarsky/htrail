@@ -73,7 +73,12 @@ fun Home(state: State, actions: Actions, dark: Boolean = isSystemInDarkTheme()) 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Box(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()), Alignment.TopCenter) {
             Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(24.dp)) {
-                if (state.joined) Member(state, actions) else Join(state, actions)
+                when {
+                    // Never the joining screen: this phone may be locked, and its account is only waiting to be read again.
+                    state.unreadable -> Sentence.of(state).let { Heading(it.mark, it.title, it.detail) }
+                    state.joined -> Member(state, actions)
+                    else -> Join(state, actions)
+                }
             }
         }
     }
@@ -147,7 +152,7 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
     }
     Spacer(Modifier.height(8.dp))
     if (!state.removed && state.locked) {
-        Text(stringResource(R.string.lock_on), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(if (state.managed) R.string.lock_on_managed else R.string.lock_on), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(14.dp))
         FilledTonalButton({ question = "unlock" }, Modifier.fillMaxWidth().heightIn(min = 52.dp), !state.busy) { Text(stringResource(R.string.unlock_action)) }
     } else if (!state.removed) {
@@ -172,7 +177,7 @@ private fun ColumnScope.Member(state: State, actions: Actions) {
         "leave" -> Ask(R.string.leave_question, R.string.leave_message, R.string.leave_action, close, actions.leave)
         // Android and Google Play want this explained and agreed to before the accessibility settings.
         "consent" -> Ask(R.string.screen_consent_title, R.string.screen_consent, R.string.screen_consent_action, close, actions.screenSettings)
-        "lock" -> AskCode(R.string.lock_question, R.string.lock_message, R.string.lock_action, true, close, actions.lock)
+        "lock" -> AskCode(R.string.lock_question, if (state.managed) R.string.lock_message_managed else R.string.lock_message, R.string.lock_action, true, close, actions.lock)
         "unlock" -> AskCode(R.string.unlock_action, R.string.unlock_message, R.string.unlock_action, false, close, actions.unlock)
         "unfiltered" -> UnfilteredApps(state, actions, close)
         "apps" -> actions.apps?.let { Choose(it, state.chosen, close, actions.choose) }
