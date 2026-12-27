@@ -2,11 +2,16 @@
 # Run as root. Only our marked block may change in the shared, bind-mounted file.
 set -euo pipefail
 here=$(dirname "$(readlink -f "$0")") file=/pds/caddy/etc/caddy/Caddyfile
+case "$#:${1-}" in
+    0:) block=Caddyfile.block ;;
+    1:accounts) block=Caddyfile.accounts.block ;;
+    *) echo "usage: $0 [accounts]" >&2; exit 2 ;;
+esac
 backup=$(mktemp "$file.before-pureline-join-$(date -u +%Y%m%d-%H%M%S).XXXXXX")
 cp -p "$file" "$backup"
 candidate=$(mktemp "$file.join.XXXXXX")
 trap 'rm -f "$candidate"' EXIT
-python3 - "$backup" "$here/Caddyfile.block" > "$candidate" <<'PY'
+python3 - "$backup" "$here/$block" > "$candidate" <<'PY'
 import sys
 from pathlib import Path
 

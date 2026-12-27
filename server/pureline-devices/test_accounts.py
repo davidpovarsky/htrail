@@ -25,10 +25,11 @@ from account_http import LOGIN, SESSION, Website, configured
 from accounts import Accounts
 from check_accounts import StandIn
 from provider import ITorah, encode
-from registry import Levels, Refused
+from registry import Refused, Registry, digest
 from service import Devices, JoinServer, handler_for
 from test_devices import Case, FakeTunnel, key
 
+V21 = "38ae8e5fdaea268995edf8fba28d5f227a95cc26"
 PUBLIC = "https://join.example"
 CLIENT = "c" * 43
 SUBJECT = "itorah-account:" + "a" * 43
@@ -255,8 +256,23 @@ class StoreTest(Case):
         with self.assertRaisesRegex(Refused, "too_many_devices"):
             self.store.move(self.person, list(self.store.listing())[-1][1])
 
+    def test_v21_without_options_has_no_limits_even_after_shutdown(self):
+        self.store.signups = "open"
+        self.login()
+        customer = list(self.store.listing())[0][1]
+        off = Registry(self.db, clock=lambda: self.now)
+        for _ in range(13):
+            person = off.add_person(customer, "child")
+        for _ in range(30):
+            off.enroll(off.make_code(person), key(), "phone", "ios")
+        code = off.make_code(person)
+        with self.assertRaisesRegex(Refused, "too_many_devices"):
+            self.r.enroll(code, key(), "phone", "ios")
+        off.enroll(code, key(), "phone", "ios")
+        self.assertEqual(len(off.peers()), 31)
+
     def test_v21_registry_rollback_and_session_only_writes(self):
-        ref = "origin/feature/pureline-refused-addresses-20261227:server/pureline-devices/registry.py"
+        ref = V21 + ":server/pureline-devices/registry.py"
         source = subprocess.check_output(["git", "show", ref], cwd=Path(__file__).parent)
         old = {"__file__": str(Path(__file__).with_name("registry.py"))}
         exec(compile(source, ref, "exec"), old)
@@ -265,9 +281,17 @@ class StoreTest(Case):
         token, _ = self.login()
         person = self.store.request(token, "people", "Child")[0]["id"]
         joined = self.r.enroll(self.store.request(token, "codes", person)[0]["code"], key(), "phone", "ios")
-        levels = Levels(self.db)
+        levels = old["Levels"](self.db)
         levels.refresh()
         self.addCleanup(levels.db.close)
+        identity = levels.enrollments.copy()
+        other = self.store.request(token, "codes", person)[0]
+        extra = self.r.enroll(other["code"], key(), "tablet", "ios")
+        levels.refresh()
+        self.assertEqual(levels.get(extra["address"]), "high")
+        self.store.request(token, "remove", extra["device"])
+        self.assertEqual(levels.refresh(), {extra["address"]})
+        self.assertEqual(levels.enrollments, identity)
         before = levels.version
         self.store.request(token, "session")
         self.login()
@@ -349,6 +373,43 @@ class BrowserTest(Case):
         self.assertEqual(self.call("POST", "/v1/enroll", body=body)[1], {"error": "bad_code"})
         return joined
 
+    def test_only_outstanding_code_refs_for_each_person(self):
+        parent = self.login()
+        first, second = self.add(parent), self.add(parent)
+        def issue(person):
+            status, result, _ = self.api(parent, "POST", "/codes", {"person": person})
+            self.assertEqual(status, 200)
+            self.assertRegex(result["ref"], r"^[0-9a-f]{20}$")
+            self.assertNotIn(result["ref"], digest(result["code"]).hex())
+            return result
+
+        def refs(cookie):
+            return [p["codes"] for p in self.api(cookie)[1]["people"]]
+
+        a, b, c = issue(first), issue(first), issue(second)
+        self.assertNotEqual(a["ref"], b["ref"])
+        self.assertEqual(refs(parent), [[a["ref"], b["ref"]], [c["ref"]]])
+        self.assertEqual(refs(self.login(True)), [[], []])
+        self.r.enroll(a["code"], key(), "phone", "ios")
+        self.assertEqual(refs(parent), [[b["ref"]], [c["ref"]]])
+        self.now = b["expires"]
+        self.assertEqual(refs(parent), [[], []])
+
+    def test_body_size_boundary(self):
+        cookie = self.login()
+        for path, payload in (("/v1/account/people", {"name": "Child"}), ("/v1/enroll", {})):
+            for size in (4095, 4096, 4097):
+                if path == "/v1/enroll":
+                    payload = dict(code=self.r.make_code(self.person), name="phone", public_key=key(), platform="ios")
+                data = json.dumps(payload).encode().ljust(size)
+                with closing(HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)) as conn:
+                    conn.request("POST", path, data, {"Origin": self.public, "Cookie": cookie,
+                                                     "Content-Type": "application/json"})
+                    reply = conn.getresponse()
+                    self.assertEqual(reply.status, 200 if size <= 4096 else 400, (path, size))
+                    if size > 4096:
+                        self.assertEqual(json.load(reply), {"error": "bad_request"})
+
     def test_full_browser_path(self):
         cookie = self.login()
         self.assertEqual(self.api(cookie, "POST", "/people", {"name": " "})[:2], (400, {"error": "bad_name"}))
@@ -357,7 +418,7 @@ class BrowserTest(Case):
         auth = dict(Authorization="Bearer " + joined["token"])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[1]["person"], "Child")
         device = dict(id=joined["device"], name="phone", platform="ios", joined=int(self.now))
-        self.assertEqual(self.api(cookie)[1], {"people": [dict(id=person, name="Child", level="high", devices=[device])]})
+        self.assertEqual(self.api(cookie)[1], {"people": [dict(id=person, name="Child", level="high", devices=[device], codes=[])]})
         self.assertEqual(self.api(cookie, "DELETE", "/devices/" + str(device["id"]))[1], {"removed": True})
         self.assertEqual(self.devices.tunnel.peers, [])
         self.assertEqual(self.call("GET", "/v1/device", **auth)[0], 401)
@@ -371,7 +432,7 @@ class BrowserTest(Case):
         person = self.add(ordinary)
         device = self.enroll(ordinary, person)["device"]
         limited = self.login(True)
-        self.assertEqual(self.api(limited)[1]["people"], [dict(id=person, name="Child", level="high", devices=[])])
+        self.assertEqual(self.api(limited)[1]["people"], [dict(id=person, name="Child", level="high", devices=[], codes=[])])
         for path in (f"/devices/{device}", "/sessions"):
             self.assertEqual(self.api(limited, "DELETE", path)[:2], (403, {"error": "not_allowed"}))
         self.assertEqual(self.api(ordinary)[1]["people"][0]["devices"][0]["id"], device)
@@ -491,10 +552,20 @@ class BrowserTest(Case):
         for path in ("/qr.js", "//account.js", "/%2e%2e/service.py", "/../service.py", "/index.html",
                      "/account.js/..", "/join.js%00", "/connect.html", "/account/../account.js", "/site/account.css"):
             self.assertEqual(self.call("GET", path)[0], 404)
+        headers = self.api("")[2]
+        self.assertEqual(headers["Referrer-Policy"], "no-referrer")
+        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        for path in ("/v1/device", "/v1/apps", "/other"):
+            headers = self.call("GET", path)[2]
+            self.assertNotIn("Referrer-Policy", headers)
+            self.assertNotIn("X-Content-Type-Options", headers)
         self.server.RequestHandlerClass = handler_for(self.devices)
         for path in (*account_http.FILES, "/account/signin", "/account/callback", "/v1/account", "/v1/account/people"):
-            for method in "GET", "POST", "DELETE":
-                self.assertEqual(self.call(method, path)[0], 404)
+            for method in "GET", "POST", "DELETE", "PUT":
+                status, body, headers = self.call(method, path)
+                expected = (400, "bad_request") if method == "POST" else (404, "refused")
+                self.assertEqual((status, body), (expected[0], {"error": expected[1]}))
+                self.assertEqual(list(headers), ["Server", "Date", "Content-Type", "Cache-Control", "Content-Length"])
 
     def test_configuration_and_no_app_redirect(self):
         options = dict(public=PUBLIC, accounts_db=self.store.path, client_id=CLIENT, public_key=None, signups="invited")
@@ -622,7 +693,12 @@ class BrowserTest(Case):
 class RoutingTest(unittest.TestCase):
     def test_exact_proxy_routes_and_staging(self):
         root = Path(__file__).resolve().parents[2]
-        block = (root / "deploy/pureline-devices-join/Caddyfile.block").read_text()
+        folder = root / "deploy/pureline-devices-join"
+        original = subprocess.check_output(["git", "show", V21 + ":deploy/pureline-devices-join/Caddyfile.block"])
+        self.assertEqual((folder / "Caddyfile.block").read_bytes(), original)
+        block = (folder / "Caddyfile.accounts.block").read_text()
+        device = original.decode().split("@device expression")[1].split("\n\thandle {")[0]
+        self.assertIn("@device expression" + device, block)
         self.assertIn("log_skip", block)
         self.assertRegex(block, r"handle_errors\s*\{\s*respond ")
         self.assertIn("header_up X-Real-IP {remote_host}", block)
@@ -638,7 +714,8 @@ class RoutingTest(unittest.TestCase):
             self.assertNotRegex(bad, pattern)
         stage = (root / "server/pureline-smart-compat/stage_candidate.py").read_text()
         compile(stage, "stage_candidate.py", "exec")
-        for name in ("provider.py", "accounts.py", "account_http.py", *account_http.FILES.values()):
+        for name in ("Caddyfile.block", "Caddyfile.accounts.block", "provider.py", "accounts.py", "account_http.py",
+                     *account_http.FILES.values()):
             self.assertIn(f'"{name}"', stage)
         self.assertNotIn("check_accounts.py", stage)
 

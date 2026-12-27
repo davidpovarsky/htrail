@@ -52,6 +52,7 @@ class JoinServer(ThreadingHTTPServer):
 def handler_for(devices, website=None):
     class Handler(BaseHTTPRequestHandler):
         timeout = 10
+        account_reply = False
 
         def log_message(self, *_):
             pass  # addresses of customers do not belong in a log
@@ -60,8 +61,9 @@ def handler_for(devices, website=None):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Cache-Control", "no-store")
-            self.send_header("Referrer-Policy", "no-referrer")
-            self.send_header("X-Content-Type-Options", "nosniff")
+            if self.account_reply:
+                self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Length", str(len(data)))
             for name, content in headers:
                 self.send_header(name, content)
@@ -73,12 +75,11 @@ def handler_for(devices, website=None):
 
         def account_request(self):
             path = self.path.partition("?")[0]
-            if path not in FILES and not path.startswith(("/account/", "/v1/account")):
+            if not website or (path not in FILES and path != "/v1/account"
+                               and not path.startswith(("/account/", "/v1/account/"))):
                 return False
-            if website:
-                website.serve(self, devices)
-            else:
-                self.answer(404, {"error": "not_found"})
+            self.account_reply = True
+            website.serve(self, devices)
             return True
 
         def device(self, valid_path):

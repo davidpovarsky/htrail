@@ -50,7 +50,8 @@ if site.is_dir():
     for name in ("index.html", "connect.html", "join.html", "account.js", "connect.js", "join.js", "account.css", "qr.js"):
         shutil.copyfile(site / name, REL / "site" / name)
 shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py", REL / "wireguard_lifecycle.py")
-shutil.copyfile(src.parent / "deploy/pureline-devices-join/Caddyfile.block", REL / "Caddyfile.block")
+for block in ("Caddyfile.block", "Caddyfile.accounts.block"):
+    shutil.copyfile(src.parent / "deploy/pureline-devices-join" / block, REL / block)
 for p in [REL, *REL.rglob("*")]:
     os.chown(p, 0, 0)
     os.chmod(p, 0o755 if p.is_dir() else 0o644)

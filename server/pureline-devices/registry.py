@@ -144,6 +144,7 @@ def issue_code(db, person, now):
 class Registry:
     def __init__(self, path, clock=time.time):
         self.path, self.clock = str(path), clock
+        self.account_limits = False
         # Not WAL: the proxy opens this file read-only, and WAL readers must write.
         with self.write() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
@@ -179,7 +180,7 @@ class Registry:
             row = db.execute("SELECT account FROM customers WHERE id=?", (customer,)).fetchone()
             if not row:
                 raise Refused("unknown_customer")
-            if row[0] is not None:
+            if self.account_limits and row[0] is not None:
                 check_capacity(db, customer, people=1)
             return db.execute("INSERT INTO people(customer,name,level) VALUES(?,?,?)", (customer, clean_name(name), level)).lastrowid
 
@@ -247,10 +248,11 @@ class Registry:
                 raise Refused("bad_code")
             if db.execute("SELECT 1 FROM devices WHERE public_key=?", (key,)).fetchone():
                 raise Refused("key_in_use")
-            owner = db.execute("SELECT c.id FROM customers c JOIN people p ON p.customer=c.id"
-                               " WHERE p.id=? AND c.account IS NOT NULL", row).fetchone()
-            if owner:
-                check_capacity(db, owner[0], devices=1)
+            if self.account_limits:
+                owner = db.execute("SELECT c.id FROM customers c JOIN people p ON p.customer=c.id"
+                                   " WHERE p.id=? AND c.account IS NOT NULL", row).fetchone()
+                if owner:
+                    check_capacity(db, owner[0], devices=1)
             device = db.execute("INSERT INTO devices(person,name,platform,public_key,address,token,created,undecided)"
                                 " VALUES(?,?,?,?,?,?,?,?)",
                                 (row[0], name, platform, key, "", digest(token), int(self.clock()), undecided)).lastrowid

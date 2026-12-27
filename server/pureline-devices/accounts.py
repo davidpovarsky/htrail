@@ -1,4 +1,5 @@
 """Pureline accounts. Only family operations need the device registry attached."""
+import hashlib
 import secrets
 import sqlite3
 from contextlib import closing, contextmanager
@@ -38,17 +39,25 @@ def create_account(db, provider, subject, now):
     return account, customer
 
 
-def family(db, customer, device_session):
+def code_ref(stored):
+    return hashlib.sha256(b"join-ref" + stored).hexdigest()[:20]
+
+
+def family(db, customer, device_session, now):
     if device_session:
         rows = db.execute("SELECT id,name,level FROM people WHERE customer=? ORDER BY id", (customer,))
-        return {"people": [dict(id=key, name=name, level=level, devices=[]) for key, name, level in rows]}
+        return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows]}
     people = {}
     for person, name, level, device, label, platform, joined in db.execute(
             "SELECT p.id,p.name,p.level,d.id,d.name,d.platform,d.created FROM people p"
             " LEFT JOIN devices d ON d.person=p.id WHERE p.customer=? ORDER BY p.id,d.id", (customer,)):
-        row = people.setdefault(person, dict(id=person, name=name, level=level, devices=[]))
+        row = people.setdefault(person, dict(id=person, name=name, level=level, devices=[], codes=[]))
         if device is not None:
             row["devices"].append(dict(id=device, name=label, platform=platform, joined=joined))
+    for person, stored in db.execute(
+            "SELECT person,code FROM codes JOIN people ON people.id=codes.person"
+            " WHERE customer=? AND expires>? ORDER BY codes.rowid", (customer, now)):
+        people[person]["codes"].append(code_ref(stored))
     return {"people": list(people.values())}
 
 
@@ -61,6 +70,7 @@ class Accounts:
             self.path.touch(mode=0o600)
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript(SCHEMA)
+        registry.account_limits = True
 
     @contextmanager
     def transaction(self, *, attach=False, read=False):
@@ -126,7 +136,7 @@ class Accounts:
             if device_session and action in ("remove", "sessions"):
                 raise Refused("not_allowed")
             if action == "family":
-                return family(db, customer, device_session), False
+                return family(db, customer, device_session, now), False
             if action == "people":
                 name = clean_name(value)
                 check_capacity(db, customer, people=1)
@@ -140,6 +150,7 @@ class Accounts:
                     raise Refused("not_found")
                 check_capacity(db, customer, devices=1)
                 result = issue_code(db, value, now)
+                result["ref"] = code_ref(digest(result["code"]))
                 if device_session:
                     db.execute("DELETE FROM sessions WHERE token=?", (digest(token),))
                 return result, bool(device_session)

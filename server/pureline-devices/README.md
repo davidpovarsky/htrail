@@ -24,9 +24,11 @@ replacement tables. The proxy can read the original database before that upgrade
 
 ## Parent sign-in (NOT live)
 
-Accounts require all three options on the loopback join service. Without any one, the website,
-sign-in routes and account API return 404. Device enrollment, device tokens and app choices use
-their existing paths. Keep the registry and accounts file together on local storage, with separate
+Accounts require all three options on the loopback join service. Without any one, v21 behavior
+applies even for previously linked customers. There are no household limits. Unknown routes
+return 404 `refused` on loopback for GET, DELETE and PUT, and 400 `bad_request` for POST.
+The default public block answers unknown paths with 404. Only account responses add
+`Referrer-Policy` and `X-Content-Type-Options`. Keep the registry and accounts file together on local storage, with separate
 filenames, default SQLite rollback journals and private permissions. Back up both while writes are
 paused. The proxy only needs the registry.
 
@@ -53,14 +55,17 @@ paused. The proxy only needs the registry.
    the direct verified TLS exchange. Only use `--signups open` to allow self-registration.
 4. Run `systemctl daemon-reload` and `systemctl restart pureline-devices-join.service`. Check
    `python3 -B check_app_release.py service` in the release and expect 401 `signed_out` on an
-   anonymous loopback GET of `/v1/account`. The staged Caddy block is installed by activation.
-   If the prior block remains, run `bash deploy/pureline-devices-join/open_join.sh` as root from
-   the combined checkout. It backs up the shared file and replaces only the marked block.
+   anonymous loopback GET of `/v1/account`. Release activation must select the staged block by
+   the join unit's options. Use `Caddyfile.accounts.block` only with `--accounts-db`, `--public`
+   and `--client-id` together. Otherwise use the v21 `Caddyfile.block`. Both keep the v21 device
+   paths and methods. For manual installation as root, run
+   `bash deploy/pureline-devices-join/open_join.sh accounts` for accounts or omit `accounts`
+   for the v21 block. The installer backs up the shared file and replaces only the marked block.
    Keep request tracing and debug logging off on every proxy in front of this origin.
 5. Check `python3 -B check_app_release.py public --host pureline-130-110-238-163.nip.io` and open
    the HTTPS site. A first invited-mode attempt returns `not_invited`. Confirm the waiting identity
    independently before approving it. The parent signs in again after approval.
-6. To close access, remove the new arguments, reload systemd and restart join. Before a v21
+6. To close access, install the default block, remove the new arguments, reload systemd and restart join. Before a v21
    rollback restore the original unit arguments and marked block. Keep both databases. V21
    reads registry version 1 and ignores the account store. Stored sessions can remain valid on
    reactivation until expiry, so disable an account first if access must be revoked.
@@ -99,9 +104,12 @@ The join service accepts account cookies only. Every change needs the exact publ
 `Content-Type: application/json`, including DELETE. Times are Unix seconds.
 
 - `GET /v1/account` returns people with id, name, level and devices (id, name, platform, joined).
-  Device sessions always see empty device lists.
+  Each person also has `codes`, the references of unused, unexpired codes for that person.
+  Device sessions always see empty `devices` and `codes` lists.
 - `POST /v1/account/people` with `{"name":"Sam"}` adds a person at level `high`.
-- `POST /v1/account/codes` with `{"person":1}` returns a one-use code and expiry. In a device
+- `POST /v1/account/codes` with `{"person":1}` returns `code`, `expires` and a non-secret `ref`.
+  Match this reference when tracking a code. Another device can join with a different code.
+  Expiry also removes a reference. Only the one-use code authorizes enrollment. In a device
   session this atomically ends the session and clears the cookie on success.
 - `DELETE /v1/account/devices/1` removes a device. `DELETE /v1/account/session` signs out here.
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.

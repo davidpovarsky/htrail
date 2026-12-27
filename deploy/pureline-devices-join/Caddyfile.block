@@ -1,28 +1,15 @@
 # BEGIN PURELINE DEVICE JOIN
+# Joining needs a one-time code, reading or leaving needs the device's own token.
+# Only device operations and the two app routes reach the loopback service.
 pureline-130-110-238-163.nip.io {
-	# Never put OAuth callbacks, credentials or client addresses in access logs.
-	log_skip
-	# An unhandled proxy error would also log the original callback URI.
-	handle_errors {
-		respond "{err.status_code}" {err.status_code}
-	}
 	header X-Robots-Tag "noindex, nofollow"
 	header Strict-Transport-Security "max-age=31536000"
-	@device expression (method('POST') && path('/v1/enroll')) || (method('GET', 'DELETE') && path('/v1/device')) || (method('GET') && path('/v1/apps')) || (method('PUT') && path_regexp('app', '^/v1/apps/[a-z0-9][a-z0-9-]*$'))
+	@device expression path('/v1/enroll', '/v1/device') || (method('GET') && path('/v1/apps')) || (method('PUT') && path_regexp('app', '^/v1/apps/[a-z0-9][a-z0-9-]*$'))
 	handle @device {
 		request_body {
 			max_size 4KB
 		}
 		reverse_proxy 127.0.0.1:18260
-	}
-	@account expression (method('GET') && path('/', '/connect', '/join', '/account.js', '/connect.js', '/join.js', '/account.css', '/qr.js', '/account/signin', '/account/callback', '/v1/account')) || (method('POST') && path('/v1/account/people', '/v1/account/codes')) || (method('DELETE') && (path('/v1/account/session', '/v1/account/sessions') || path_regexp('device_id', '^/v1/account/devices/[1-9][0-9]{0,18}$')))
-	handle @account {
-		request_body {
-			max_size 4KB
-		}
-		reverse_proxy 127.0.0.1:18260 {
-			header_up X-Real-IP {remote_host}
-		}
 	}
 	handle {
 		respond 404

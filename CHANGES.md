@@ -4,6 +4,12 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep v21 behavior by default and identify outstanding account codes (NOT live)
+
+- The disabled join service changed replies and limited existing customers. It now uses v21 routing, headers and unlimited enrollment until accounts are enabled. Stage both blocks and opt in to account routes with `open_join.sh accounts`.
+- A different enrollment could appear to spend the displayed code. The account API now returns a reference and lists unspent, unexpired references per person for parents.
+- Preserve the v21 block byte for byte, manual households, the transactional last-slot check, device session privacy, registry version 1 and the 4,096-byte JSON boundary. Tests load the deployed v21 reader and writer.
+
 ## 2026-12-27: The family's website for the account sign-in (NOT live)
 
 Area: `server/pureline-devices/site/`.
