@@ -8,9 +8,9 @@ import runpy
 import subprocess
 import time
 
-from release_ops import (FORWARD, RETURN, PendingJob, budget, check_unit, command, control, engine_ready, flag,
-                         install_atomic, limit, process_matches, progress, require, require_switch_unit, settle, show,
-                         switch_command, sync, verified_public)
+from release_ops import (FORWARD, RETURN, CaddyChanged, PendingJob, budget, caddy_stop, check_unit, command, control,
+                         engine_ready, flag, install_atomic, limit, process_matches, progress, require,
+                         require_switch_unit, settle, show, switch_command, sync, verified_public)
 
 back = Path(__file__).resolve().parent
 active = back.parents[1] / "active"
@@ -28,8 +28,10 @@ def step(name, work, *args, tries=1):
             results[name] = "ok" if done else "restarted"
             return done
         except Exception as error:
-            explain = isinstance(error, PendingJob) or (name == "restore public" and isinstance(error, RuntimeError))
-            results[name] = str(error) if explain else type(error).__name__
+            if name == "restore public":
+                results[name] = str(caddy_stop(back, error, new))
+            else:
+                results[name] = str(error) if isinstance(error, PendingJob) else type(error).__name__
     if results[name] != previous:
         # The last words may be a command the operator needs to copy.
         progress(f"{name} failed. {results[name]}")
@@ -129,7 +131,7 @@ def probe(script, *args, timeout=35):
         # Only the helper's deliberate diagnostic belongs in the return report.
         if script == "open_choices.py":
             if answer.stderr.startswith("Caddy: "):
-                raise RuntimeError(answer.stderr.splitlines()[0])
+                raise CaddyChanged(answer.stderr.splitlines()[0])
             raise RuntimeError(f"Caddy helper exited with status {answer.returncode}")
         raise RuntimeError("route unavailable")
 

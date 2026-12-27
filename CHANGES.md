@@ -51,6 +51,10 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   name the files. After manual review and repair of the entire file, `confirm-checked-file` checks the
   block and validates under lock, saves a private copy and retires the intent without editing the file.
   Test both sides of the block, interrupted growth, stale tails, damaged backups and explicit confirmation.
+- **Pair selection** losing `caddy-current` could hide a pending write and lose a neighboring site.
+  Select the original pair explicitly before starting the first refresh. One reader verifies the selector,
+  marker and both images. Never fall back to the original after a refresh. Even if the helper fails, name
+  the selector, shared file and candidate images and explain how to review, confirm and resume.
 - **Completed return** once the active pointer moves, a failed directory sync needs only `sync`.
   The completed return cannot be replayed.
 

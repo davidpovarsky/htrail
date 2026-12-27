@@ -20,7 +20,8 @@ from contextlib import closing
 from pathlib import Path
 
 from check_app_release import check
-from release_ops import CADDY, caddy_folder, control, finish_caddy, install_atomic, marked, pending_caddy, save_caddy, sync
+from release_ops import (CADDY, CaddyChanged, caddy_pair, caddy_stop, control, finish_caddy, install_atomic,
+                         marked, save_caddy, sync)
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("/srv/pureline-poc")
@@ -90,31 +91,8 @@ def install_unit(text, *, restore=False, forward=False):
     control("restart", UNIT.name, timeout=90, forward=forward)
 
 
-class CaddyChanged(RuntimeError):
-    pass
-
-
-def caddy_images(marker):
-    paths = marker.parent / "caddy-before", marker.parent / "caddy-after"
-    images = tuple(path.read_bytes() for path in paths)
-    try:
-        hashes = json.loads(marker.read_text())
-    except FileNotFoundError:
-        raise CaddyChanged(f"missing Caddy write intent or hash file {marker}") from None
-    except ValueError:
-        raise CaddyChanged(f"invalid Caddy write hashes in {marker}") from None
-    if not isinstance(hashes, list) or len(hashes) != 2:
-        raise CaddyChanged(f"invalid Caddy write hashes in {marker}")
-    for path, data, digest in zip(paths, images, hashes):
-        if hashlib.sha256(data).hexdigest() != digest:
-            raise CaddyChanged(f"damaged Caddy write backup {path}")
-    return images
-
-
 def written_prefix(marker, images, data):
     before, after = images
-    if not re.fullmatch(r"caddy-(write|undo)(-\d+)*\.json", marker.name):
-        raise CaddyChanged("invalid Caddy write intent")
     _, direction, *lengths = marker.stem.split("-")
     if direction == "undo":
         before, after = after, before
@@ -133,26 +111,17 @@ def written_prefix(marker, images, data):
 
 
 def repair_image(back, data):
-    marker = pending_caddy(back)
-    if not marker:
-        # Require proof of completion even when the public block needs no change.
-        folder = caddy_folder(back)
-        if (back / "complete.json").exists() or (folder / "caddy-before").exists():
-            caddy_images(folder / "caddy-hashes.json")
+    marker, images = caddy_pair(back, HERE, CADDY)
+    if not marker or marker.name == "caddy-hashes.json":
         return data
-    images = caddy_images(marker)
     # A growing write can finish the marked block and still overwrite the next site.
     target, _ = written_prefix(marker, images, data)
     return data if data in images else target
 
 
 def begin_caddy(back, actual, proposed):
-    pending = pending_caddy(back)
-    marker = pending or caddy_folder(back) / "caddy-hashes.json"
-    if not marker.exists() and not (back / "complete.json").exists():
-        return save_caddy(back, actual, proposed)
-    images = caddy_images(marker)
-    if proposed not in images or (actual not in images and not pending):
+    marker, images = caddy_pair(back, HERE, CADDY)
+    if proposed not in images or (actual not in images and marker.name == "caddy-hashes.json"):
         # A manual mode switch or neighboring site edit can require a different pair.
         return save_caddy(back, actual, proposed)
     if actual in images:
@@ -295,7 +264,8 @@ def prepare(back):
             raise RuntimeError("public block does not match previous join unit")
     validate(proposed)
     save_caddy(back, original, proposed)
-    if caddy_images(pending_caddy(back)) != (original, proposed):
+    marker, images = caddy_pair(back, HERE, CADDY)
+    if not marker or marker.name != "caddy-write.json" or images != (original, proposed):
         raise CaddyChanged("Caddy write backup differs from preflight")
     finish_caddy(back)
     copy = back / "devices-before.sqlite3"
@@ -340,13 +310,7 @@ def main(action, host=None, attempt=None):
             if action == "restore-public":
                 install_caddy(before, block, back)
         except (RuntimeError, OSError, subprocess.SubprocessError) as error:
-            folder = caddy_folder(back)
-            command = shlex.join(["/usr/bin/python3", "-B", str(HERE / "open_choices.py"),
-                                  "confirm-checked-file", str(back)])
-            raise CaddyChanged(f"Caddy: {error}. Compare the entire shared file {CADDY} with the saved images "
-                               f"{folder / 'caddy-before'} and {folder / 'caddy-after'}. Repair anything torn "
-                               "by hand, keep newer edits of other sites and validate the whole file with Caddy. "
-                               f"Only after checking it, run {command}") from None
+            raise caddy_stop(back, error, HERE, CADDY) from None
         return
     if action == "close":
         close(saved_unit.read_text(), saved_block)

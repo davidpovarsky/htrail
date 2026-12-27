@@ -237,19 +237,83 @@ def verified_public(folder, block, host):
         yield
 
 
-def caddy_folder(back):
+class CaddyChanged(RuntimeError):
+    pass
+
+
+def caddy_stop(back, cause, release=None, shared=None):
+    # Diagnostics must work even when the selector itself cannot be read.
+    if isinstance(cause, CaddyChanged) and " confirm-checked-file " in str(cause):
+        return cause
+    folders = [back]
+    try:
+        folders.extend(p for p in back.iterdir() if re.fullmatch(r"caddy-pair-[a-z0-9_]+", p.name))
+    except OSError:
+        folders.append(back / "caddy-pair-*")
+    candidates = ", ".join(str(folder / name) for folder in folders for name in ("caddy-before", "caddy-after"))
+    release = release or back.parent.parent.parent / "releases" / back.parent.name
+    command = shlex.join(["/usr/bin/python3", "-B", str(release / "open_choices.py"), "confirm-checked-file", str(back)])
+    reason = str(cause) or type(cause).__name__
+    return CaddyChanged(f"Caddy: {reason}. Selector {back / 'caddy-current'}. Compare the entire shared file "
+                        f"{shared or CADDY} with the candidate saved images {candidates}. Repair anything torn "
+                        "by hand, keep newer edits of other sites and validate the whole file with Caddy. "
+                        f"Only after checking it, run {command}")
+
+
+def caddy_pair(back, release=None, shared=None):
+    """Read the selector once and verify the selected images and their single intent or completion record."""
     pointer = back / "caddy-current"
-    if not pointer.exists():
-        return back
-    name = pointer.read_text()
-    require(re.fullmatch(r"caddy-pair-[a-z0-9_]+", name), "invalid Caddy backup pointer")
-    return back / name
+    try:
+        folder = back
+        require(not pointer.is_symlink(), "invalid Caddy backup pointer")
+        try:
+            name = pointer.read_bytes()
+        except FileNotFoundError:
+            # An older attempt may have only the original pair. Never guess after a refresh.
+            require(not any(p.name.startswith("caddy-pair-") for p in back.iterdir()),
+                    f"missing selector {pointer} after refresh")
+        else:
+            if name != b"original":
+                require(re.fullmatch(rb"caddy-pair-[a-z0-9_]+", name), "invalid Caddy backup pointer")
+                folder = back / name.decode("ascii")
+                require(folder.is_dir() and not folder.is_symlink(), "missing or invalid selected Caddy pair")
+
+        markers = [p for p in folder.iterdir() if p.name == "caddy-hashes.json"
+                   or p.name.startswith(("caddy-write", "caddy-undo"))]
+        paths = folder / "caddy-before", folder / "caddy-after"
+        if (not markers and folder == back and not (back / "complete.json").exists()
+                and not any(p.exists() for p in paths) and not pointer.exists()):
+            return None, ()  # Standalone installation before its first backup.
+        require(markers, f"missing Caddy write intent or hash file in {folder}")
+        require(len(markers) == 1, "ambiguous Caddy write backup")
+        marker = markers[0]
+        require(re.fullmatch(r"caddy-(hashes|(write|undo)(-\d+)*)\.json", marker.name), "invalid Caddy write intent")
+        try:
+            hashes = json.loads(marker.read_text())
+        except ValueError:
+            raise CaddyChanged(f"invalid Caddy write hashes in {marker}") from None
+        require(isinstance(hashes, list) and len(hashes) == 2, f"invalid Caddy write hashes in {marker}")
+        images = tuple(path.read_bytes() for path in paths)
+        for path, data, digest in zip(paths, images, hashes):
+            require(hashlib.sha256(data).hexdigest() == digest, f"damaged Caddy write backup {path}")
+        return marker, images
+    except (OSError, RuntimeError, ValueError) as error:
+        raise caddy_stop(back, error, release, shared) from None
+
+
+def caddy_folder(back):
+    marker, _ = caddy_pair(back)
+    return marker.parent if marker else back
 
 
 def save_caddy(back, before, after):
     # Keep the original layout for the first pair. A refresh must never overwrite the active images.
     # Confirmation must also retire a pair whose first image is missing.
-    refresh = (back / "complete.json").exists() or (back / "caddy-before").exists() or (back / "caddy-current").exists()
+    pointer = back / "caddy-current"
+    refresh = (back / "complete.json").exists() or (back / "caddy-before").exists() or pointer.exists()
+    # Keep the original selectable if the first refresh dies before publishing its new pair.
+    if refresh and not pointer.exists() and not any(p.name.startswith("caddy-pair-") for p in back.iterdir()):
+        install_atomic(b"original", pointer, 0o600)
     folder = Path(tempfile.mkdtemp(dir=back, prefix="caddy-pair-")) if refresh else back
     for name, data in (("caddy-before", before), ("caddy-after", after)):
         install_atomic(data, folder / name, 0o600)
@@ -260,14 +324,12 @@ def save_caddy(back, before, after):
     require(json.loads(marker.read_text()) == hashes, "damaged Caddy write backup")
     if folder != back:
         sync(back)
-        install_atomic(folder.name.encode(), back / "caddy-current", 0o600)
+        install_atomic(folder.name.encode(), pointer, 0o600)
 
 
 def pending_caddy(back):
-    markers = [path for path in caddy_folder(back).iterdir()
-               if path.name.startswith(("caddy-write", "caddy-undo"))]
-    require(len(markers) <= 1, "ambiguous Caddy write backup")
-    return markers[0] if markers else None
+    marker, _ = caddy_pair(back)
+    return marker if marker and marker.name != "caddy-hashes.json" else None
 
 
 def finish_caddy(back):

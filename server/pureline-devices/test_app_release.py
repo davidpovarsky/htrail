@@ -319,31 +319,70 @@ class Opening(unittest.TestCase):
 
     def test_damaged_caddy_pair_needs_explicit_confirmation(self):
         old, new = self.caddy_pair()
+        # The hash file is renamed for a write, an undo and each recorded reversal.
+        files = ("caddy-current", "caddy-before", "caddy-after", "caddy-hashes.json",
+                 "caddy-write.json", "caddy-undo.json", "caddy-write-1200.json", "caddy-undo-1200.json")
+        edit = b"# newer neighbor edit\n"
         for refreshed in (False, True):
-            for name in ("caddy-before", "caddy-after", "caddy-write.json", "caddy-hashes.json"):
-                for damage in (None, b"{"):
+            for name in files:
+                pointer = name == "caddy-current"
+                if pointer and not refreshed:
+                    continue
+                for damage in ("missing", "empty", "truncated", "other"):
                     with self.subTest(refreshed=refreshed, name=name, damage=damage), \
                             self.caddy_attempt(old, new, refreshed) as (root, path, validate, reload):
-                        if name == "caddy-hashes.json":
-                            release_ops.finish_caddy(root)
                         folder = release_ops.caddy_folder(root)
-                        bad = folder / name
-                        if damage is None:
+                        if name.endswith(".json"):
+                            (folder / "caddy-write.json").replace(folder / name)
+                        bad = (root if pointer else folder) / name
+                        if damage == "missing":
                             bad.unlink()
+                        elif damage == "truncated":
+                            bad.write_bytes(bad.read_bytes()[:-1] if pointer else bad.read_bytes()[:1])
                         else:
-                            bad.write_bytes(damage)
-                        path.write_bytes(new)
+                            bad.write_bytes(b"" if damage == "empty" else b"unrelated text")
+                        path.write_bytes(new + edit)
+                        inode = path.stat().st_ino
+
+                        def state():
+                            return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+                        before = state()
+                        with self.assertRaisesRegex(release_ops.CaddyChanged, "Compare.*confirm-checked-file"):
+                            release_ops.finish_caddy(root)
                         with self.assertRaises(open_choices.CaddyChanged) as error:
                             open_choices.main("restore-public", "-", root)
                         message = str(error.exception)
-                        for item in (path, folder / "caddy-before", folder / "caddy-after", "confirm-checked-file"):
+                        for item in (path, root / "caddy-current", folder / "caddy-before", folder / "caddy-after",
+                                     "Compare", "by hand", "keep newer edits", "validate", "confirm-checked-file"):
                             self.assertIn(str(item), message)
-                        self.assertIn("missing" if damage is None and name.endswith(".json") else str(bad), message)
-                        self.assertEqual(path.read_bytes(), new)
-                        self.confirm_file(root, path, validate, reload, new)
+                        self.assertIn("missing" if damage == "missing" and name.endswith(".json") else str(bad), message)
+                        self.assertNotIn("unrelated text", message)
+                        self.assertEqual(state(), before)
+                        self.assertEqual((path.read_bytes(), path.stat().st_ino), (new + edit, inode))
+                        validate.assert_not_called()
+                        self.confirm_file(root, path, validate, reload, new + edit)
                         open_choices.main("restore-public", "-", root)
-                        self.assertEqual(path.read_bytes(), old)
+                        self.assertEqual(path.read_bytes(), old + edit)
                         reload.assert_called_once()
+
+    def test_lost_pointer_after_growth_cannot_drop_the_next_site(self):
+        old, new = map(open_choices.marked, self.caddy_pair())
+        site = b'http://127.0.0.1:18786 {\n\trespond "neighbor"\n}\n'
+        prefix = site.replace(b"18786", b"18785") + b"#" + b"x" * (4094 - len(new) - len(site)) + b"\n"
+        old, new = (prefix + block + site for block in (old, new))
+        with self.caddy_attempt(old, new, True) as (root, path, validate, reload):
+            path.write_bytes(new[:4096])
+            self.assertEqual(path.read_bytes(), new[:-len(site)])
+            (root / "caddy-current").unlink()
+            with self.assertRaisesRegex(open_choices.CaddyChanged, "missing.*caddy-current"):
+                open_choices.main("restore-public", "-", root)
+            self.assertEqual(path.read_bytes(), new[:4096])
+            validate.assert_not_called()
+            path.write_bytes(new)
+            self.confirm_file(root, path, validate, reload, new)
+            open_choices.main("restore-public", "-", root)
+            self.assertEqual(path.read_bytes(), old)
 
     def test_refresh_survives_exit_at_each_publication_step(self):
         old, new = self.caddy_pair()
@@ -1229,6 +1268,10 @@ class Activation(unittest.TestCase):
                     if args[3] == "restore-public":
                         self.assertIn(OLD, running[proxy])
                         self.assertGreater(kwargs["timeout"], 2 * 30)
+                        if fault == "helper-exit":
+                            return subprocess.CompletedProcess(args, 1, "", "unexpected private traceback")
+                        if fault == "helper-timeout":
+                            raise subprocess.TimeoutExpired(args, 75)
                     if args[3] == "open":
                         self.assertLessEqual(kwargs["timeout"], release_ops.FORWARD)
                     if args[3] == "prepare":
@@ -1506,26 +1549,48 @@ class Activation(unittest.TestCase):
                 assert_set(OLD)
                 refuse_replay(back / "rollback.py")
                 return
-            if fault in ("missing-image", "bad-intent"):
+            if fault in ("missing-image", "bad-intent", "lost-selector", "empty-selector", "absent-pair",
+                         "helper-exit", "helper-timeout"):
                 exec(script, {})
                 assert_set(NEW)
-                marker = (back / "caddy-hashes.json").replace(back / "caddy-write.json")
-                if fault == "missing-image":
-                    (back / "caddy-before").unlink()
-                else:
-                    marker.write_bytes(b"{")
+                folder = back
+                if fault in ("missing-image", "bad-intent"):
+                    marker = (back / "caddy-hashes.json").replace(back / "caddy-write.json")
+                    if fault == "missing-image":
+                        (back / "caddy-before").unlink()
+                    else:
+                        marker.write_bytes(b"{")
+                elif not fault.startswith("helper"):
+                    # A return from plain to accounts has overwritten the last site at the END marker.
+                    release_ops.save_caddy(back, b"other\r\n" + plain.encode() + b"last\r\n", original)
+                    folder = release_ops.caddy_folder(back)
+                    caddy.write_bytes(original[:-len(b"last\r\n")])
+                    pointer = back / "caddy-current"
+                    if fault == "lost-selector":
+                        pointer.unlink()
+                    else:
+                        pointer.write_bytes(b"" if fault == "empty-selector" else b"caddy-pair-notfound")
+                stopped = caddy.read_bytes()
                 with self.assertRaisesRegex(SystemExit, "Resume with") as error:
                     rollback()
                 report = json.loads(output.getvalue().splitlines()[-1])["restore public"]
-                self.assertIn("No such file" if fault == "missing-image" else "invalid Caddy write hashes", report)
-                for path in (caddy, back / "caddy-before", back / "caddy-after"):
-                    self.assertIn(str(path), report)
+                cause = {"missing-image": "No such file", "bad-intent": "invalid Caddy write hashes",
+                         "lost-selector": "missing", "empty-selector": "invalid", "absent-pair": "missing",
+                         "helper-exit": "status 1", "helper-timeout": "timed out"}
+                self.assertIn(cause[fault], report)
+                for item in (caddy, back / "caddy-current", folder / "caddy-before", folder / "caddy-after",
+                             "Compare", "by hand", "keep newer edits", "validate"):
+                    self.assertIn(str(item), report)
+                self.assertNotIn("private traceback", report)
                 self.assertNotIn("route unavailable", report)
                 command = f"/usr/bin/python3 -B {release}/open_choices.py confirm-checked-file {back}"
                 self.assertTrue(report.endswith(command))
                 self.assertTrue(str(error.exception).endswith(release_ops.switch_command(back / "rollback.py")))
                 assert_set(OLD, public=False)
-                self.assertEqual(caddy.read_bytes(), activated)
+                self.assertEqual(caddy.read_bytes(), stopped)
+                self.assertEqual(active.read_text(), str(back))
+                fault = None
+                caddy.write_bytes(activated)  # Operator restores the complete site before confirming.
                 open_choices.main(*command.split()[3:])
                 self.assertEqual(caddy.read_bytes(), activated)
                 rollback()
@@ -1939,7 +2004,8 @@ class Activation(unittest.TestCase):
                 self.exercise(fail, fault="pointer-sync")
 
     def test_return_instructions_for_missing_image_and_truncated_intent(self):
-        for fault in ("missing-image", "bad-intent"):
+        for fault in ("missing-image", "bad-intent", "lost-selector", "empty-selector", "absent-pair",
+                      "helper-exit", "helper-timeout"):
             with self.subTest(fault=fault):
                 self.exercise(fault=fault, changed=True)
 
