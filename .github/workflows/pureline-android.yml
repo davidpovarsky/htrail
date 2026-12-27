@@ -1,6 +1,7 @@
 name: Pureline Android
 
 on:
+  workflow_dispatch:
   push:
     paths: ["androidapp/**", "server/pureline-devices/**", "server/pureline-smart-compat/*.json", ".github/workflows/pureline-android.yml"]
 
