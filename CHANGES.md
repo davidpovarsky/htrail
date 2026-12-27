@@ -6,17 +6,21 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
 ## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
 
-Area: `linuxapp/`, `windowsapp/`, `androidapp/`; the service part has its own entry below.
+Area: `linuxapp/`, `windowsapp/`, `androidapp/`, `macapp/`, `iosapp/WireGuardIntegration/App/Join/`; the service part has its own entry below.
 
 - **Was:** apps such as WhatsApp opened without filtering and nobody was told which, or could choose.
 - **Changed:** a row on the main screen opens the list from the server, with "to choose" and "chosen", and a menu of the system's own for each app.
   The apps join with `app_choices`, so on a new device these apps are blocked until somebody chooses. Android can also open an installed app with
   the screen check: the server then keeps blocking it, and the phone sends it around the tunnel only while the check runs.
+  iPhone and iPad can now join with a code, which the list needs. The Mac's join code moved to `App/Join/` and serves all three. An imported connection
+  file keeps working and is replaced only after a question. Leaving on Apple devices now also removes the VPN profile.
 - **Why:** owner request, with one design and each system's own controls.
 - **Must not break:** while locked, the choice is refused by the background service (Windows) and by `Device` (Android), not only hidden. After saving, the
   list is always read again, because saving closes the device's connections and the answer can get lost. Only an app that shows this list may send
   `app_choices`, or its person cannot open anything.
-- **Tests:** `test_app.py` (Linux), `PurelineTests.cs` (Windows), `DeviceTest.kt` and `UnfilteredAppsTest.kt` (Android), against the real service.
+  iOS does not tell which certificates are trusted, so `probeCertificate` opens a real secure page through the filter; a missing answer says nothing.
+  The VPN profile must go when leaving: when it stayed, the Mac showed a dead connection and had no place for a new code.
+- **Tests:** `test_app.py` (Linux), `PurelineTests.cs` (Windows), `DeviceTest.kt` and `UnfilteredAppsTest.kt` (Android), `PurelineMacTests.swift` (Mac), against the real service; `PurelineUnfilteredAppsUITests` (iPad, sample data).
 
 ## 2026-12-27: Shorter and clearer texts in all apps
 
