@@ -68,7 +68,11 @@ def compatibility_coverage():
             "opaque_content_inspection": False,
         }
     snap = tls_compat.snapshot()
+    devices = ctx.master.addons.get("purelinedevices")
+    choices = bool(tls_compat.policy.apps and devices and devices.refresh())
     return {
+        "app_choices": choices,
+        "choices_loaded": choices and devices.levels.has_choices,
         "ipv4": "filtered",
         "ipv6": "unsupported",
         "tls_passthrough_hosts": snap["opaque"],

@@ -259,6 +259,57 @@ class AppChoices(unittest.TestCase):
         self.assertFalse(self.tls.stream_allowed(self.a, "raw"))
         self.assertTrue(self.tls.stream_allowed(self.b, "raw"))
 
+    def test_shared_sign_in_never_inherits_blocks_or_explicit_opens(self):
+        self.a.client.pureline_block_undecided = True
+        self.b.client.pureline_app_choices = {app: "open" for app in self.tls.policy.apps}
+        for host in ("accounts.spotify.com", "login5.spotify.com", "api.amazon.com", "identity.bitwarden.com",
+                     "api.x.com", "api.twitter.com", "graph.facebook.com", "api-m.paypal.com", "app.asana.com",
+                     "api.dropboxapi.com", "api.ebay.com"):
+            self.tls.observe(host, [IP])
+            self.assertEqual(self.tls.decision(self.b, host), "inspect", host)
+            self.assertEqual(self.reject_twice(self.a, host), [False, True], host)
+            self.assertEqual(self.tls.decision(self.a, host), "adaptive_opaque", host)
+        self.tls.observe("api.spotify.com", [IP])
+        self.assertEqual(self.tls.decision(self.b, "api.spotify.com"), "adaptive_opaque")
+
+    def test_shared_mail_address_survives_expiry_and_stops_after_a_gap(self):
+        now = 0
+        self.tls.clock = lambda: now
+        self.a.client.pureline_app_choices = {"gmail": "block", "fastmail": "open"}
+        self.a.server.address = self.b.server.address = (IP, 993)
+        self.tls.observe("imap.gmail.com", [IP])
+        now = 60
+        self.tls.observe("imap.fastmail.com", [IP])
+        self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+        now = tc.OBSERVED_TTL + 1
+        self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+        self.assertTrue(self.tls.stream_allowed(self.b, "mail"))
+        now += tc.OBSERVED_TTL
+        self.assertFalse(self.tls.stream_allowed(self.b, "mail"))  # History cannot grant access.
+        for now in range(8000, 91000, 1800):
+            self.tls.observe("imap.fastmail.com", [IP])
+            self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+        now += tc.OBSERVED_TTL + 1
+        self.tls.observe("imap.fastmail.com", [IP])
+        self.assertTrue(self.tls.stream_allowed(self.a, "mail"))
+
+    def test_resolver_mail_history_and_capacity(self):
+        from unittest.mock import patch
+        now = 0
+        self.tls.clock = lambda: now
+        self.a.client.pureline_app_choices = {"gmail": "block"}
+        self.a.server.address = (IP, 993)
+        self.tls.resolve = lambda h: {IP} if h == "imap.gmail.com" else set()
+        self.tls.refresh()
+        now += tc.DNS_TTL + 1
+        self.tls.resolve = lambda h: {IP} if h == "imap.fastmail.com" else set()
+        self.tls.refresh()
+        self.assertEqual(self.tls.stream_decision(self.a, "mail"), "deny")
+        with patch.object(tc, "MAX_MAIL_HISTORY", 1):
+            self.tls.observe("imap.gmail.com", [OTHER])
+            self.assertEqual(len(self.tls.mail_history), 1)
+            self.assertFalse(self.tls.stream_allowed(self.a, "mail"))
+
     def test_block_overrides_promotions_and_never_trains_the_cache(self):
         host = "i.instagram.com"
         self.tls.observe(host, [IP])

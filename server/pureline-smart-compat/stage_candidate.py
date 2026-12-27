@@ -15,14 +15,14 @@ PREV = B / "releases/20261225-v15-pages"
 REL = B / "releases" / NAME
 WORK = B / "modal-client/v16-updates-20261226"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
-         "production.toml", "transport_diagnostics_v3.py", "modal_addon.py",
+         "production.toml", "transport_diagnostics_v3.py", "modal_addon.py", "pureline_health.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
          "downstream/http_input.py", "downstream/modal_pipe_worker.py"]
 SIGLIP_STAGE = ["downstream/svg_worker.py"]
 RELAY = ["modal_relay.py", "relay_recovery.py"]
 SPEED = ["downstream/scroll_admission.py", "downstream/relay_pool.py"]
 MEMORY = ["downstream/verdict_store.py"]
-DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "check_live.py"]
+DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "check_live.py", "check_app_release.py"]
 VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
         "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]

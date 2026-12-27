@@ -36,6 +36,8 @@ MAX_POLICY_BYTES = 131072
 MAX_CACHE = 512
 MAX_OBSERVED = 1024
 MAX_ADDRESSES = 32
+MAX_MAIL_HISTORY = 8192
+MAIL_HISTORY_TTL = 86400
 MAX_RESOLVE_QUEUE = 64
 FAIL_WINDOW = 120
 # A day, so a pinned app does not have to fail again after every short pause.
@@ -336,6 +338,8 @@ class TLSCompatibility:
         self.cache = OrderedDict()
         self.succeeded = OrderedDict()
         self.observed = OrderedDict()
+        self.mail_history = {}
+        self.mail_overflow = set()
         self.resolve_queue = OrderedDict()
         self.stop_event = threading.Event()
         self.wakeup = threading.Event()
@@ -350,6 +354,30 @@ class TLSCompatibility:
     def patterns(self):
         return self.policy.patterns
 
+    def remember_mail(self, answers, now):
+        """Keep negative evidence only. History must never authorize a connection."""
+        hosts = {h for s in self.policy.streams if s.kind == "mail" for h in s.hosts}
+        if not hosts.intersection(answers):
+            return
+        # Check old bindings before adding the incoming ones. A gap after 24 hours
+        # ends an association, but continuously shared addresses stay protected.
+        live = {ip for source in (self.addresses, self.observed) for until, ips in source.values()
+                if until > now for ip in ips}
+        for ip, names in list(self.mail_history.items()):
+            if ip not in live:
+                for name in list(names):
+                    if names[name] <= now:
+                        del names[name]
+                if not names:
+                    del self.mail_history[ip]
+        for host in hosts.intersection(answers):
+            for ip in answers[host]:
+                if ip not in self.mail_history and len(self.mail_history) >= MAX_MAIL_HISTORY:
+                    # Losing a blocked name could open another provider on the same IP.
+                    self.mail_overflow.add(host)
+                    continue
+                self.mail_history.setdefault(ip, {})[host] = now + MAIL_HISTORY_TTL
+
     def observe(self, host, addresses):
         """Remember a server-side DNS answer for a listed name (memory only)."""
         host = host_name(host)
@@ -358,6 +386,7 @@ class TLSCompatibility:
             if not ips or not self.policy.needs_address(host):
                 return False
             now = self.clock()
+            self.remember_mail({host: ips}, now)
             expires, known = self.observed.pop(host, (0, ()))
             # CDNs rotate answers: keep the recent ones too, newest first.
             merged = dict.fromkeys(ips + (list(known) if expires > now else []))
@@ -411,6 +440,7 @@ class TLSCompatibility:
             if policy is not self.policy:
                 return
             now = self.clock()
+            self.remember_mail({h: ips for h, (_, ips) in fresh.items()}, now)
             # Keep a bounded previous public DNS answer through brief resolver outages.
             prior = {h: v for h, v in self.addresses.items() if h in policy.dns_hosts and v[0] > now}
             prior.update(fresh)
@@ -551,6 +581,11 @@ class TLSCompatibility:
                 for stream in self.policy.streams:
                     if stream.kind != kind or address[1] not in stream.ports:
                         continue
+                    if kind == "mail":
+                        names = self.mail_history.get(ip, {})
+                        for host in stream.hosts:
+                            if (host in names or host in self.mail_overflow) and self.choice(context, "host:" + host) == "block":
+                                return "deny"
                     if any(ip in n for n in stream.networks):
                         if self.choice(context, "stream:" + stream.id) == "block":
                             return "deny"

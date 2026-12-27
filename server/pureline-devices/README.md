@@ -18,7 +18,38 @@ The shared base for the apps on every system, live since release `20261225-v13-d
 
 Until customer login exists, use `python -B manage.py DATABASE app PERSON APP block|open|clear` for a person's
 setting. Clearing it restores individual device settings. Use the same validated catalog for the join service and
-the proxy. The registry creates the two choice tables on first use. The proxy can start before that upgrade.
+the proxy. The first upgrade creates the choice tables, version counters and triggers in one transaction.
+An incomplete marked database requires recovery from an intact backup. Never reset its version or create empty
+replacement tables. The proxy can read the original database before that upgrade.
+
+## Releasing app choices
+
+Keep the previous proxy, enrollment unit and Caddy block. Back up the registry consistently before migration.
+Run the following read-only checks from the **new immutable release** on the host. Stop at the first failure.
+They compare the running proxy's manifest and capabilities with this release, then check the expected 401
+responses without credentials or a choice body.
+
+1. Activate the **proxy first**. As before, `activate_smart_compat.py` leaves both device units alone. Run
+   `python3 -B check_app_release.py proxy`. At this stage the original registry schema is allowed.
+2. Point **pureline-devices-join.service** at this same release's `service.py`, preserving its settings and
+   database. Restart only that enrollment service. Once the proxy reads the upgrade, run
+   `python3 -B check_app_release.py service`. The network unit stays unchanged.
+3. Install the **public HTTPS routes last**. Replace just the marked block with
+   `deploy/pureline-devices-join/Caddyfile.block`. The first-install script skips a block that already exists.
+   Validate and reload Caddy, then run `python3 -B check_app_release.py public --host JOIN_HOSTNAME`.
+   Offer the choice screen and capable enrollment only after this passes.
+
+The enrollment service checks the local proxy on port 18530 for each app route and capable enrollment.
+An absent, stale or mismatched proxy hides the routes with 404 and rejects capable enrollment with 503
+before consuming a code. A regular device read or removal still works.
+
+## Rolling back to v16
+
+**V16 does not enforce app blocks, including manager blocks and blocked defaults.** Stop offering the feature.
+Restore the earlier public block first. Restore and restart the earlier enrollment service too. Confirm both
+public app routes return 404 and the loopback service returns 404 for `GET /v1/apps` before restoring the proxy.
+Do not run a proxy-only rollback while advertising choices. Keep the upgraded database and its saved choices
+for a later forward release. V16 ignores those settings.
 
 Shutdown reporting for the TUN mode is in `deploy/pureline-wireguard-20261128/wireguard_lifecycle.py`.
 

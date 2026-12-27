@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 from registry import CODE_SECONDS, Levels, Refused, Registry
 from service import Devices, handler_for
@@ -101,9 +102,12 @@ class RegistryTest(Case):
     def test_upgrade_while_proxy_running_and_read_failure(self):
         a, b = self.join(), self.join()
         with self.r.write() as db:
-            db.execute("ALTER TABLE devices DROP COLUMN undecided")
             db.execute("DROP TABLE person_app_choices")
             db.execute("DROP TABLE device_app_choices")
+            db.execute("ALTER TABLE devices DROP COLUMN undecided")
+            db.execute("ALTER TABLE devices DROP COLUMN choice_version")
+            db.execute("ALTER TABLE people DROP COLUMN choice_version")
+            db.execute("PRAGMA user_version=0")
         levels = Levels(self.db)
         levels.refresh()
         self.addCleanup(levels.db.close)
@@ -127,8 +131,9 @@ class RegistryTest(Case):
         with self.assertRaises(sqlite3.Error):
             levels.refresh()
         self.assertEqual(levels.choices, {a["address"]: {"telegram": "block"}})
-        Registry(self.db)
-        self.assertEqual(levels.refresh(), {a["address"]})
+        with self.assertRaises(sqlite3.Error):
+            Registry(self.db)
+        self.assertEqual(upgraded.read("SELECT name FROM sqlite_master WHERE name='device_app_choices'"), [])
 
     def test_blocked_start_survives_read_failure_and_restart(self):
         a = self.join(app_choices=True)
@@ -148,9 +153,44 @@ class RegistryTest(Case):
             cold.refresh()
         self.addCleanup(cold.db.close)
         self.assertIsNone(cold.get(a["address"]))
-        Registry(self.db)
-        cold.refresh()
-        self.assertEqual(cold.undecided, starts)
+        with self.assertRaises(sqlite3.Error):
+            Registry(self.db)
+
+    def test_missing_default_on_marked_database_is_not_recreated(self):
+        self.join(app_choices=True)
+        with self.r.write() as db:
+            db.execute("ALTER TABLE devices DROP COLUMN undecided")
+        with self.assertRaises(sqlite3.Error):
+            Registry(self.db)
+
+    def test_unchanged_saves_do_not_write_or_reload(self):
+        a = self.join()
+        levels = Levels(self.db)
+        levels.refresh()
+        self.addCleanup(levels.db.close)
+        for save, key in ((self.r.set_device_choice, a["device"]), (self.r.set_person_choice, self.person)):
+            for choice in ("block", "open", None):
+                save(key, "telegram", choice)
+                levels.refresh()
+                version = levels.version
+                save(key, "telegram", choice)
+                self.assertEqual(levels.refresh(), set())
+                self.assertEqual(levels.version, version)
+
+    def test_reload_only_reads_changed_owners(self):
+        a, b = self.join(), self.join()
+        self.r.set_device_choice(b["device"], "signal", "open")
+        levels = Levels(self.db)
+        levels.refresh()
+        self.addCleanup(levels.db.close)
+        old = levels.choices[b["address"]]
+        self.r.set_device_choice(a["device"], "signal", "block")
+        self.assertEqual(levels.refresh(), {a["address"]})
+        self.assertIs(levels.choices[b["address"]], old)
+        with self.r.write() as db:
+            db.execute("UPDATE device_app_choices SET choice='block' WHERE device=?", (b["device"],))
+        self.assertEqual(levels.refresh(), {b["address"]})
+        self.assertLess(levels.db.execute("PRAGMA busy_timeout").fetchone()[0], 100)
 
     def test_choices_belong_to_their_person_and_device(self):
         a = self.join()
@@ -177,6 +217,7 @@ class ServiceTest(Case):
     def setUp(self):
         super().setUp()
         self.tunnel = FakeTunnel()
+        self.ready = self.enterContext(patch("service.proxy_ready", return_value=True))
         server = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(Devices(self.r, self.tunnel, "host:1", "PEM")))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
@@ -265,6 +306,21 @@ class ServiceTest(Case):
         self.assertEqual(put(None)[0], 200)
         self.assertIsNone(app(a)["choice"])
         self.assertNotIn("apps", self.call("GET", "/v1/device", token=a["token"])[1])
+
+    def test_rollback_hides_choices_and_cannot_spend_capable_enrollment(self):
+        joined = self.call("POST", "/v1/enroll", self.body())[1]
+        token = joined["token"]
+        path = "/v1/apps/telegram"
+        self.assertEqual(self.call("PUT", path, {"choice": "block"}, token)[0], 200)
+        self.ready.return_value = False
+        self.assertEqual(self.call("GET", "/v1/apps", token=token)[0], 404)
+        self.assertEqual(self.call("PUT", path, {"choice": "open"}, token)[0], 404)
+        self.assertEqual(self.call("GET", "/v1/device", token=token)[0], 200)
+        body = {**self.body(), "app_choices": True}
+        self.assertEqual(self.call("POST", "/v1/enroll", body)[0], 503)
+        self.ready.return_value = True
+        self.assertEqual(self.call("POST", "/v1/enroll", body)[0], 200)
+        self.assertEqual(self.r.read("SELECT choice FROM device_app_choices"), [("block",)])
 
     def test_failed_tunnel_leaves_no_device(self):
         self.tunnel.broken = True

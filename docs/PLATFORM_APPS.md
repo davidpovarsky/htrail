@@ -40,20 +40,27 @@ cannot identify the program that made a connection.
 - `PUT /v1/apps/{id}` takes exactly `{"choice":"block"}`, `{"choice":"open"}` or `{"choice":null}` and returns the saved
   choice. Null restores this device's default. A person's setting wins on every device and leaves device settings
   intact. Refresh after 409 `managed` or 404 `unknown_app`. A bad choice returns 400. Handle 401 as for `/v1/device`.
+- If the list itself returns 404, the server does not offer app choices. Stop showing cached settings as enforced.
+  A proxy rollback to v16 removes all app blocking. A 503 during capable enrollment is temporary. Retry with the
+  same capability rather than silently enrolling with the old default.
 - At level `high`, an explicit or default block refuses unreadable connections and keeps adaptive
   destinations under inspection even after certificate failures. A browser that accepts the certificate still works.
   Open allows an adaptive destination through without waiting for failures. It still needs the reviewed name,
   port and current address binding. Other web pages stay filtered. Denied destinations stay denied.
 - Raw chat and mail have no reliable app name. Their rules apply only to the listed addresses and ports. If two
-  providers share one such address and port, blocking either stops that stream for both until the addresses separate.
+  providers share one such address and port, blocking either stops that stream for both. A mail address stays
+  associated for blocking for 24 hours after its last sighting and longer while a binding remains live. Only
+  current bindings allow traffic.
   Gmail, Outlook and the other mail entries control mail protocols, not webmail. Telegram includes its listed networks.
 - An effective change ends that device's existing connections. Level `none` still passes traffic without inspection
   and `blocked` still refuses it. App choices do not change the level or the health check.
 
 **Always on** means the existing system policy still applies. Apple activation, push and system services, Windows
 Update, shared sign-in (including Google, Microsoft, OpenAI and government login), shared Google backends,
-Stripe, Sentry and other shared infrastructure have no switch. This does not open denied services such as Private
-Relay. Gemini covers its own site only. The Facebook API is also used by other Meta clients, the ChatGPT switch
+Stripe, Sentry and other shared infrastructure have no switch. This includes Spotify accounts, Login with Amazon,
+Facebook Login and shared token endpoints. Amazon, Asana, eBay, PayPal and X have no separate reviewed entries
+left to control. This does not open denied services such as Private Relay. Gemini covers its own site only.
+The Facebook API is also used by other Meta clients, the ChatGPT switch
 includes the OpenAI API, and switching a bank domain affects all clients of that domain.
 
 ## The sentence on screen

@@ -6,7 +6,7 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
 ## 2026-12-27: Per-device and family choices for apps that cannot be filtered (NOT live)
 
-Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
+Area: `server/pureline-devices/`, `server/pureline-smart-compat/` and `deploy/pureline-devices-join/`.
 
 - **Was:** the same compatibility rules opened unreadable traffic for everyone, either immediately or after
   certificate failures.
@@ -14,12 +14,18 @@ Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
   that device's choice. Only enrollment with `"app_choices": true` starts unanswered apps blocked. Clearing a choice
   restores the stored device default. A person's choice through `manage.py` takes priority. The proxy ends affected connections
   and keeps the last complete settings if the registry cannot be read.
+- **Review fixes:** Caddy forwards only the two app operations with the existing body limit. The enrollment
+  service checks proxy capability and release identity. A read-only check covers proxy, service and public routes.
+  Marked databases refuse missing choice data. Unchanged choices skip writes and only changed owners' choices
+  are reread. Shared sign-in hosts stay outside app control. Mail blocks survive DNS rotation and shared bindings.
 - **Why:** households can refuse unfiltered traffic while older clients without a choice screen remain usable.
 - **Must not break:** existing devices and imported WireGuard routing, level precedence, DNS binding, system services and
   explicit denials. A block must override cached exceptions while keeping adaptive websites filtered.
+  V16 cannot enforce blocks. Restore the public routes and enrollment service before rolling the proxy back.
 - **Tests:** `test_devices` covers migration, enrollment flags, read failures, isolation and HTTP status codes.
   `test_tls_catalog` covers reviewed rules, system services, binding, cache and streams. `test_app_connections`
   checks two defaults in one family, manager precedence, resets, disconnects, mail and levels.
+  `test_app_release` checks the public block, mismatched components and credential-free release probes.
 
 ## 2026-12-26: Devices divided between several proxy processes (NOT live)
 
