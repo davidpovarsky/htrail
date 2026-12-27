@@ -4,7 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: The Mac app fits TestFlight, and works on a 10.0.0.x home network (NOT released)
+## 2026-12-27: The Mac tests can run on a Mac without a signed-in screen
+
+Area: `macapp/Tests/run_direct.sh`, `DirectRunner.swift.txt`.
+
+- **Was:** the tests ran only on GitHub's Macs, which dropped the run without a free machine. On the build Macs Xcode's test service is missing.
+- **Changed:** a small program inside a copy of the built app loads the test bundle and runs all of it against the real join service.
+- **Must not break:** the run fails without the summary line, because a run that finds no tests also ends with 0. `.txt` keeps the program out of
+  the test target, where its top-level code would not compile.
+
+## 2026-12-27: The Mac app fits TestFlight, and works on a 10.0.0.x home network (in TestFlight since 2026-12-27, Mac build 1)
 
 Area: `macapp/project.yml`, `macapp/Resources/Assets.xcassets`, `MacHomeView.swift`, `App/Join/PurelineJoinService.swift`, `App/Join/PurelineDevice.swift`.
 
