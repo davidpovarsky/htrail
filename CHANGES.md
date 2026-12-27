@@ -15,7 +15,7 @@ Area: `server/pureline-devices/` and `deploy/pureline-devices-join/Caddyfile.acc
 - **Must not break:** existing people stay `free` on upgrade. New people start with `approval`. A connection
   session cannot see or change the rule. Keep both databases usable by `e56239b`.
 - **Tests:** `test_accounts` covers the API, connected devices in the local trial, family boundaries, routes
-  and rollback. `test_devices` and `test_app_release` cover removal and release checks.
+  and rollback. `check_site.cjs` walks the switch: cancelling and a refusal move nothing. `test_devices` and `test_app_release` cover removal and release checks.
 
 ## 2026-12-27: The owner approves new accounts on the website (NOT live)
 

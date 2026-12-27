@@ -36,6 +36,12 @@ button:disabled{opacity:.55;cursor:default}
 .device{flex:1;min-width:0;padding:8px 0}
 .device small{display:block;color:var(--quiet);font-size:15px}
 .add .plain{padding-inline:0}
+.choice{font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);width:100%;min-height:56px;padding:8px 0;cursor:pointer;text-align:start;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch{flex:none;width:51px;height:31px;border-radius:99px;background:var(--quiet);padding:2px;display:flex;transition:background .15s}
+.switch::after{content:"";width:27px;height:27px;border-radius:50%;background:#FFF}
+[aria-checked=true] .switch{background:var(--accent);justify-content:flex-end}
+@media (forced-colors:active){.switch{border:1px solid ButtonText}.switch::after{background:ButtonText}}
+@media (prefers-reduced-motion:reduce){.switch{transition:none}}
 dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100svh - 24px);border:0;border-radius:24px;padding:24px;background:var(--card);color:var(--text)}
 dialog::backdrop{background:rgb(0 0 0/.45)}
 dialog form,dialog[open],#device-ready,.stack{display:flex;flex-direction:column;gap:14px}

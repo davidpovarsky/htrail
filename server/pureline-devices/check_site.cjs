@@ -445,6 +445,44 @@ const walks = {
       assert.equal(await other.locator(".person:visible").count(), 0, "the stranger sees a family or requests");
     } finally { await stranger.close(); }
   },
+  "leaving without approval is turned on only after a question": async ({page, call, add, connect, fits, focus}) => {
+    await add("דנה"); await add(LONG[1]);
+    const choice = n => page.locator("[role=switch]").nth(n), state = n => choice(n).getAttribute("aria-checked");
+    const rules = async () => (await call(page, "GET", "/v1/account")).value.people.map(p => p.leave);
+    assert.deepEqual([await state(0), await state(1)], ["false", "false"], "a new person starts free");
+    await fits(page, "the switch");
+    // Cancelling, also with the keyboard's first choice, changes nothing.
+    await choice(1).press("Enter");
+    await fits(page, "the question about leaving");
+    if (pictures) await page.screenshot({path: pictures + "/leave.png"});
+    assert.equal(await focus(page), "ביטול");
+    await page.keyboard.press("Enter");
+    assert.deepEqual([await state(1), ...await rules()], ["false", "approval", "approval"]);
+    // A refusal stays in the window, and the switch does not move.
+    await page.route("**/v1/account/people/*", route => route.fulfill({status: 503, json: {error: "unavailable"}}), {times: 1});
+    await choice(0).click();
+    assert.match(await page.locator("#leave-title").innerText(), /דנה/);
+    await page.click("#leave-yes");
+    await page.locator("#leave-error").waitFor();
+    assert.equal(await state(0), "false");
+    await page.click("#leave-yes");
+    await page.locator("#leave-dialog").waitFor({state: "hidden"});
+    await page.waitForFunction(() => document.querySelector("[role=switch]").getAttribute("aria-checked") === "true");
+    assert.deepEqual(await rules(), ["free", "approval"], "another person changed");
+    if (pictures) {
+      await page.screenshot({path: pictures + "/leave-on.png", fullPage: true});
+      await page.emulateMedia({colorScheme: "dark"});
+      await page.screenshot({path: pictures + "/leave-on-dark.png", fullPage: true});
+      await page.emulateMedia({colorScheme: "light"});
+    }
+    // Turning it off asks nothing, and the keyboard stays there.
+    await page.waitForFunction(() => (document.activeElement.dataset.key || "").startsWith("leave-"));
+    await page.keyboard.press("Space");
+    await page.waitForFunction(() => document.querySelector("[role=switch]").getAttribute("aria-checked") === "false");
+    assert.deepEqual(await rules(), ["approval", "approval"]);
+    await page.waitForFunction(() => (document.activeElement.dataset.key || "").startsWith("leave-"));
+    assert(await connect(0).isVisible());
+  },
   "removing a device and signing out": async ({home, page, call, add, connect, code, enroll}) => {
     await add("דנה");
     await connect(0).click();

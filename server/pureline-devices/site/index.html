@@ -86,6 +86,16 @@
   </div>
 </dialog>
 
+<dialog id="leave-dialog" aria-labelledby="leave-title">
+  <h2 id="leave-title"></h2>
+  <p>אפשר יהיה להסיר את Pureline מהמכשירים של <bdi id="leave-name"></bdi> בלי אישור שלכם. מתאים למבוגרים.</p>
+  <p id="leave-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="leave-yes" class="button">לאפשר</button>
+    <button type="button" class="button soft" data-close autofocus>ביטול</button>
+  </div>
+</dialog>
+
 <dialog id="remove-dialog" aria-labelledby="remove-title">
   <h2 id="remove-title"></h2>
   <p>הסינון במכשיר הזה ייפסק. כדי להחזיר אותו צריך לחבר את המכשיר מחדש.</p>

@@ -123,10 +123,39 @@ function draw() {
     connect.setAttribute("aria-label", `חיבור מכשיר של ${person.name}`);
     connect.dataset.key = "connect-" + person.id;
     add.append(connect);
-    card.append(top, list, add);
+    card.append(top, list, ...("leave" in person ? [leaving(person)] : []), add);
     return card;
   }));
   refocus(focused);
+}
+
+/* Whether this person may remove Pureline without the family's manager. It shows what the server said, never the press itself. */
+function leaving(person) {
+  const free = person.leave === "free", key = "leave-" + person.id;
+  const row = button("choice", "הסרת מכשירים בלי אישור", event => free ? busy(event.currentTarget, "family-error", async () => {
+    await ask("PUT", "/people/" + person.id, {leave: "approval"});
+    await load();
+    if (!shown) refocus(key);
+  }) : askLeaving(person));
+  row.setAttribute("role", "switch");
+  row.setAttribute("aria-checked", free);
+  row.setAttribute("aria-label", `הסרת מכשירים בלי אישור, ${person.name}`);
+  row.dataset.key = key;
+  row.append(make("span", "switch"));
+  return row;
+}
+
+function askLeaving(person) {
+  complain("leave-error");
+  $("leave-title").textContent = `לאפשר ל${apart(person.name)} להסיר מכשירים לבד?`;
+  $("leave-name").textContent = person.name;
+  $("leave-yes").onclick = event => busy(event.currentTarget, "leave-error", async () => {
+    const mine = shown;
+    await ask("PUT", "/people/" + person.id, {leave: "free"});
+    if (mine === shown) $("leave-dialog").close();
+    await load();
+  });
+  open("leave-dialog");
 }
 
 async function refresh() {
