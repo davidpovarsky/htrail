@@ -15,6 +15,7 @@ import tempfile
 import threading
 import time
 import types
+import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from PIL import Image
 
@@ -32,6 +33,10 @@ import tls_compatibility as tc
 
 def run_unit_tests():
     results = {}
+
+    crl = unittest.defaultTestLoader.loadTestsFromName("test_crl_renewal")
+    renewal = unittest.TextTestRunner().run(crl)
+    results["crl_renewal"] = renewal.testsRun > 0 and renewal.wasSuccessful()
 
     # 0. Image files fetched by scripts wait for a place; pages, scripts and data never do.
     from downstream.pureline_addon_candidate import critical_resource

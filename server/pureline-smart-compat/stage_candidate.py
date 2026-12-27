@@ -52,8 +52,9 @@ for d in (B / "cache" / NAME, B / "diagnostics" / NAME, WORK):
     d.mkdir(parents=True, exist_ok=True)
     os.chown(d, uid, gid)
     os.chmod(d, 0o750)
-shutil.copyfile(src / "pureline-smart-compat/smart_compat_test_suite.py", WORK / "smart_compat_test_suite.py")
-os.chmod(WORK / "smart_compat_test_suite.py", 0o644)
+for name in ("smart_compat_test_suite.py", "test_crl_renewal.py"):
+    shutil.copyfile(src / "pureline-smart-compat" / name, WORK / name)
+    os.chmod(WORK / name, 0o644)
 
 if not (GATE_ENV / "ready").exists():
     shutil.rmtree(GATE_ENV, ignore_errors=True)

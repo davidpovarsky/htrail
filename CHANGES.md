@@ -4,6 +4,19 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Renew the proxy's revocation list while it runs (NOT live)
+
+Area: `server/pureline-smart-compat/pureline_health.py`.
+
+- **Was:** mitmdump kept serving its startup CRL after it expired five days later.
+- **Changed:** on a matching request each process renews its own list with half its lifetime left, before
+  mitmproxy answers. Signing runs off the event loop. On failure the old list stays in use until a later retry.
+- **Why:** Windows clients that require a current list can refuse every page once it expires.
+- **Must not break:** keep the same CA, serial, URL and DER signature format. Windows must see a later
+  `thisUpdate` even though mitmproxy keeps CRL number 1000.
+- **Tests:** the staged `smart_compat_test_suite.py` runs `test_crl_renewal.py`, which moves the clock,
+  checks failure and retry, and fetches the renewed list twice from one loopback mitmdump with a temporary CA.
+
 ## 2026-12-27: One script opens the app choices and closes them again (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`, `server/pureline-image-speed/`.

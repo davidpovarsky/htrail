@@ -1,9 +1,11 @@
-"""Fixed synthetic readiness endpoint on the existing authenticated tunnel.
+"""Proxy CRL renewal and fixed readiness endpoint on the authenticated tunnel.
 
 This is a liveness/readiness observation, not proof of universal filtering.
 No user data is read. No request to the reserved endpoint is sent upstream.
 """
 import asyncio
+from datetime import datetime, UTC
+import logging
 import urllib.request
 from pathlib import Path
 import ipaddress
@@ -11,7 +13,8 @@ import json
 import os
 import re
 import time
-from mitmproxy import ctx, http
+from cryptography import x509
+from mitmproxy import certs, ctx, http
 from mitmproxy.proxy.mode_specs import WireGuardMode, RegularMode
 
 HOST = "192.0.2.2"
@@ -88,6 +91,38 @@ def compatibility_coverage(*, choices_only=False):
     }
 
 
+class CRLRenewal:
+    def __init__(self):
+        self.lock = asyncio.Lock()
+        self.retry_at = 0
+
+    async def requestheaders(self, flow):
+        # TlsConfig.request reads default_crl after all requestheaders hooks.
+        if flow.request.path.endswith(".crl"):
+            tls = ctx.master.addons.get("tlsconfig")
+            if flow.request.path.endswith(tls.crl_path()):
+                await self.refresh(tls.certstore, datetime.now(UTC))
+
+    async def refresh(self, store, now):
+        async with self.lock:
+            if time.monotonic() < self.retry_at:
+                return
+            try:
+                old = x509.load_der_x509_crl(store.default_crl)
+                if old.next_update_utc - now > (old.next_update_utc - old.last_update_utc) / 2:
+                    return
+                ca = store.default_ca.to_cryptography()
+                der = await asyncio.to_thread(certs.dummy_crl, store.default_privatekey, ca)
+                new = x509.load_der_x509_crl(der)
+                if (new.last_update_utc <= old.last_update_utc or new.issuer != old.issuer
+                        or not new.is_signature_valid(ca.public_key())):
+                    raise ValueError
+                store.default_crl = der
+            except Exception:
+                self.retry_at = time.monotonic() + 300
+                logging.error("CRL renewal failed, keeping previous list")
+
+
 class PurelineHealth:
     async def requestheaders(self, flow):
         request = flow.request
@@ -135,4 +170,4 @@ class PurelineHealth:
             "Pragma": "no-cache", "X-Content-Type-Options": "nosniff"})
 
 
-addons = [PurelineHealth()]
+addons = [PurelineHealth(), CRLRenewal()]
