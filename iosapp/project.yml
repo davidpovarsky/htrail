@@ -4,6 +4,9 @@ options:
   deploymentTarget:
     iOS: "26.5"
   createIntermediateGroups: true
+settings:
+  base:
+    PURELINE_JOIN_URL: "https://pureline-130-110-238-163.nip.io"
 packages:
   HTTrail:
     path: ".."
@@ -188,7 +191,7 @@ targets:
         CFBundleDisplayName: Pureline
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        PurelineJoinURL: "https://pureline-130-110-238-163.nip.io"
+        PurelineJoinURL: "$(PURELINE_JOIN_URL)"
         CFBundleLocalizations:
           - en
           - he
@@ -298,6 +301,7 @@ targets:
       path: PacketTunnel/Info.plist
       properties:
         CFBundleDisplayName: HTTrail Capture
+        PurelineJoinURL: "$(PURELINE_JOIN_URL)"
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSExtension:

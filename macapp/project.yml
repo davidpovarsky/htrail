@@ -107,6 +107,7 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         PurelineKeychainGroup: "$(AppIdentifierPrefix)com.davidpovarsky.pureline"
+        PurelineJoinURL: "$(PURELINE_JOIN_URL)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
           NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).PacketTunnelProvider"

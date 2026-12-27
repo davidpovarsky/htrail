@@ -4,6 +4,17 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: A Mac, iPad or iPhone removed from the account gets its internet back
+
+Area: `iosapp/WireGuardIntegration/`, `macapp/`.
+
+- **Was:** the server stops carrying a removed device, and the 401 never arrived through the dead tunnel. The app said "not confirmed" and the
+  device had no internet until somebody turned filtering off. Reading the answer also hid a 401 that did arrive, because `try?` swallowed it.
+- **Changed:** when the service does not answer, the app asks the tunnel's own process, whose requests go around the tunnel. After a 401 for this
+  device the app says it was removed and disconnects. The certificate stays until the person removes the device there.
+- **Must not break:** only a 401 from the configured HTTPS address counts. No answer, a redirect, a login page or an error never disconnects.
+- **Tests:** `macapp/Tests/PurelineMacTests.swift` (`onlyAConfirmedRemovalGivesTheInternetBack`, `noAnswerIsNoRemoval`, `theServiceSaysThatADeviceWasRemoved`).
+
 ## 2026-12-27: A screen for apps that cannot be filtered: block or open (NOT released)
 
 Area: `linuxapp/`, `windowsapp/`, `androidapp/`, `macapp/`, `iosapp/WireGuardIntegration/App/Join/`; the service part has its own entry below.

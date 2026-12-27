@@ -107,6 +107,10 @@ final class PurelineVPNCoordinator: ObservableObject {
     var remoteProfile: PurelineVPNProfileState? { system.selected(.remote) }
     var isStatisticsFresh: Bool { statisticsAt.map { Date().timeIntervalSince($0) <= 10 } ?? false }
 
+    func checkRemoval(token: String, confirmed: @escaping @MainActor () -> Void) {
+        backend.checkRemoval(token: token) { Task { @MainActor in confirmed() } }
+    }
+
     func select(_ mode: PurelineVPNMode) {
         guard mode != selectedMode else { return }
         let shouldSwitch = intent?.target != nil || anyActive
