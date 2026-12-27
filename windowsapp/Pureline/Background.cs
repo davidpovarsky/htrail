@@ -115,14 +115,8 @@ public sealed class BackgroundService : ServiceBase
                 var request = JsonSerializer.Deserialize<Request>(await Pipe.Read(pipe, limit.Token));
                 if (request?.Action == "install")
                 {
-                    var admin = false;
-                    pipe.RunAsClient(() =>
-                    {
-                        using var client = WindowsIdentity.GetCurrent(ifImpersonating: true);
-                        admin = client != null && new WindowsPrincipal(client).IsInRole(WindowsBuiltInRole.Administrator);
-                    });
-                    var accepted = admin && await Update.FromInstaller(request.Code, stop);
-                    await Pipe.Write(pipe, accepted ? "accepted" : "refused", stop);
+                    var result = await Update.FromInstaller(request.Code, request.App, stop);
+                    await Pipe.Write(pipe, result, stop);
                     return;
                 }
                 if (request?.Action is "apps" or "choose")

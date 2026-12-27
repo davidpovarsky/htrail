@@ -16,7 +16,7 @@ public static class Program
                 ServiceBase.Run(new BackgroundService());
                 return 0;
             case ["--install"]:
-                return Try(() => { Setup.Install(); return Task.CompletedTask; });
+                return Try(() => { Setup.Install(); return Task.CompletedTask; }, installing: true);
             case ["--uninstall", .. var how]:
                 // Windows' list of apps starts this without full rights.
                 return Try(async () =>
@@ -42,9 +42,22 @@ public static class Program
         }
     }
 
-    static int Try(Func<Task> action)
+    static int Try(Func<Task> action, bool installing = false)
     {
         try { action().GetAwaiter().GetResult(); return 0; }
-        catch (Exception error) { Log.Write(error); return 1; }
+        catch (Exception error)
+        {
+            Log.Write(error);
+#if DEBUG
+            if (installing && Environment.IsPrivilegedProcess)
+                try
+                {
+                    var reason = error is System.IO.InvalidDataException ? error.Message : error.GetType().Name;
+                    System.IO.File.WriteAllText(System.IO.Path.Combine(Store.Folder, "installer-error"), $"{reason} {error.HResult:x8}\n{error.StackTrace}");
+                }
+                catch (Exception) { }
+#endif
+            return 1;
+        }
     }
 }

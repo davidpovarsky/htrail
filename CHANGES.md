@@ -11,8 +11,13 @@ Area: `windowsapp/`.
 - **Was:** an administrator could stop, disable or delete the services. Account removal opened the lock only until restart.
 - **Changed:** while locked, Windows restricts both services and retries crashes after two seconds. The installed service
   checks signed manual upgrades as well as downloads. The code or confirmed account removal restores permissions and clears the saved lock.
+- **Follow-up:** a damaged permissions file falls back to standard service access. New locks keep an encrypted membership
+  copy, and an older lock without membership still offers unlock. Changing the clock cannot skip or prolong a running wait.
+  A failed tunnel start no longer prevents the account check. Manual upgrades use a private staging folder per installer.
+  Cleanup keeps versions still registered with Windows, and a download counts as tried only after its installer starts.
 - **Must not break:** shutdown, a running tunnel during upgrades and rollback, and administrator repair or removal if the service cannot start.
-- **Tests:** `Tests/PurelineTests.cs` covers decisions in memory. `Tests/check_local.ps1` exercises Windows on a throwaway GitHub runner.
+- **Tests:** `Tests/PurelineTests.cs` covers the decisions and damaged data. `Tests/check_local.ps1` compares service access rules
+  and reports both descriptors and installer failures on a throwaway GitHub runner.
 
 ## 2026-12-27: One filtering lock for everyone on a Linux computer
 

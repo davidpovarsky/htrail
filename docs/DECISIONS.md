@@ -413,3 +413,15 @@ Append-only. Major product and architecture choices, with the alternatives that 
   before starting the installer. Trusting a version number or a key supplied by the installer would let another build replace it.
 - A stopped service gets a start attempt before administrator recovery. A silent pipe or an update in progress cannot
   open the lock. Administrators retain control of permissions, Safe Mode and the disk. The parent keeps the administrator account.
+
+## 2026-12-27: Windows lock recovery and interrupted upgrades
+
+- Clear a verified lock before restoring service permissions. If the saved rules cannot be read, use the
+  [standard service rights](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights).
+  Losing a backup must never lock the parent out. The check compares access rules, since descriptor text also includes unrelated flags and auditing.
+- A new lock keeps membership inside the same encrypted record so account removal and certificate cleanup still work
+  after damage to the membership file. Older locks can still be opened locally. Uptime measures the wait between guesses
+  because the calendar can move either way. After reboot a reset uptime can cost at most the current penalty, up to one hour.
+- An elevated installer stages its signed package in a fresh directory under the protected store. The service accepts
+  only a directory identifier and verifies the release with its own key. This avoids impersonating an identification-only pipe client.
+  Record an attempt only after launch and preserve every folder still named by the shortcut, sign-in or uninstall entry.

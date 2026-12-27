@@ -10,6 +10,24 @@ internal sealed class ServicePermissions(string name) : ObjectSecurity<int>(fals
     const int ChangeConfig = 2, Stop = 0x20, Delete = 0x10000;
     static readonly SecurityIdentifier Administrators = new(WellKnownSidType.BuiltinAdministratorsSid, null);
     static readonly SecurityIdentifier SystemAccount = new(WellKnownSidType.LocalSystemSid, null);
+    // The SCM defaults for LocalSystem, Administrators, interactive users and service logons.
+    internal const string DefaultAccess = "D:(A;;0x201fd;;;SY)(A;;0xf01ff;;;BA)(A;;0x2018d;;;IU)(A;;0x2018d;;;SU)";
+
+    internal static void Restore(ObjectSecurity<int> permissions, Func<byte[]> read)
+    {
+        try
+        {
+            var bytes = read();
+            var saved = new RawSecurityDescriptor(bytes, 0);
+            if (saved.DiscretionaryAcl is not { Count: > 0 }) throw new InvalidDataException();
+            permissions.SetSecurityDescriptorBinaryForm(bytes, AccessControlSections.Access);
+        }
+        catch (Exception error) when (error is ArgumentException or InvalidDataException or IOException or
+            UnauthorizedAccessException or IndexOutOfRangeException or OverflowException or InvalidOperationException)
+        {
+            permissions.SetSecurityDescriptorSddlForm(DefaultAccess, AccessControlSections.Access);
+        }
+    }
 
     internal static void Restrict(ObjectSecurity<int> permissions)
     {
@@ -33,7 +51,7 @@ internal sealed class ServicePermissions(string name) : ObjectSecurity<int>(fals
                 if (!File.Exists(saved)) Store.Write(saved, permissions.GetSecurityDescriptorBinaryForm());
                 Restrict(permissions);
             }
-            else permissions.SetSecurityDescriptorBinaryForm(File.ReadAllBytes(saved), AccessControlSections.Access);
+            else Restore(permissions, () => File.ReadAllBytes(saved));
             permissions.Persist(name);
             Recovery(name, locked);
             if (!locked) File.Delete(saved);

@@ -101,16 +101,17 @@ public static class Setup
     static void AskForUpdate()
     {
         var version = Update.Current.ToString(3);
-        var source = Path.Combine(AppContext.BaseDirectory, "..");
-        Directory.CreateDirectory(Update.Inbox);
+        var source = Directory.GetParent(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory))!.FullName;
+        var ticket = Guid.NewGuid().ToString("N");
+        var inbox = Directory.CreateDirectory(Path.Combine(Update.Inbox, ticket)).FullName;
         try
         {
             foreach (var file in new[] { "latest.json", "package.zip" })
-                File.Copy(Path.Combine(source, file), Path.Combine(Update.Inbox, file), true);
-            if (Pipe.Ask<string>(new("install", version)).GetAwaiter().GetResult() != "accepted")
-                throw new InvalidDataException("not a newer signed installer");
+                File.Copy(Path.Combine(source, file), Path.Combine(inbox, file));
+            var reply = Pipe.Ask<string>(new("install", version, ticket)).GetAwaiter().GetResult();
+            if (reply != "accepted") throw new InvalidDataException(reply ?? "no installer reply");
         }
-        finally { Directory.Delete(Update.Inbox, true); }
+        finally { Directory.Delete(inbox, true); }
         for (var i = 0; i < 120; i++)
         {
             using var key = Registry.LocalMachine.OpenSubKey(Entry);
@@ -141,15 +142,24 @@ public static class Setup
         if (!string.Equals(Path.GetDirectoryName(own), Folder, StringComparison.OrdinalIgnoreCase)) return;
         // An update is still checking this service, and may go back to the version before it.
         Thread.Sleep(TimeSpan.FromMinutes(2));
-        var tunnel = ServiceProgram(WireGuardTunnel.ServiceName);
+        using var installing = InstallGuard();
+        using var entry = Registry.LocalMachine.OpenSubKey(Entry);
+        using var run = Registry.LocalMachine.OpenSubKey(AtSignIn);
+        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")!)!;
+        string? shortcut = File.Exists(Shortcut) ? shell.CreateShortcut(Shortcut).TargetPath : null;
+        string?[] programs = [ServiceProgram(WireGuardTunnel.ServiceName), shortcut, entry?.GetValue("DisplayIcon") as string,
+            entry?.GetValue("UninstallString") as string, run?.GetValue("Pureline") as string];
         foreach (var folder in Directory.GetDirectories(Folder))
             try
             {
-                if (folder.Equals(own, StringComparison.OrdinalIgnoreCase) || tunnel?.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) == true || InUse(folder)) continue;
+                if (folder.Equals(own, StringComparison.OrdinalIgnoreCase) || Referenced(folder, programs) || InUse(folder)) continue;
                 Directory.Delete(folder, true);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { Log.Write(error); }
     }
+
+    internal static bool Referenced(string folder, params string?[] programs) =>
+        programs.Any(p => p?.TrimStart('"').StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) == true);
 
     /// <summary>The program of the installed version; another one than ours after an update.</summary>
     public static string? InstalledProgram => ServiceProgram(BackgroundService.Id) is { } program && File.Exists(program) ? program : null;

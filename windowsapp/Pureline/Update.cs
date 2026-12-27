@@ -62,18 +62,26 @@ public static class Update
         await Apply(release, package, stop);
     }
 
-    // The installer can supply a package, never a command or the key that vouches for it.
-    internal static async Task<bool> FromInstaller(string? version, CancellationToken stop)
+    // Only an elevated installer can stage files here. The pipe identifies its directory, never an executable or a key.
+    internal static Release? Staged(string root, string? version, string? ticket, byte[] key, Version current)
     {
-        if (Build.Value("UpdateKey") is not { Length: > 0 } key || !await installing.WaitAsync(TimeSpan.FromSeconds(5), stop)) return false;
+        if (!Guid.TryParseExact(ticket, "N", out var id) || id.ToString("N") != ticket) return null;
+        var feed = File.ReadAllBytes(Path.Combine(root, ticket, "latest.json"));
+        var release = Newer(feed, key, current);
+        return release?.Version == version ? release : null;
+    }
+
+    internal static async Task<string> FromInstaller(string? version, string? ticket, CancellationToken stop)
+    {
+        if (Build.Value("UpdateKey") is not { Length: > 0 } key) return "no update key";
+        if (!await installing.WaitAsync(TimeSpan.FromSeconds(5), stop)) return "another update is running";
         try
         {
-            var feed = File.ReadAllBytes(Path.Combine(Inbox, "latest.json"));
-            if (Newer(feed, Convert.FromBase64String(key), Current) is not { } release || release.Version != version) return false;
-            await Apply(release, Path.Combine(Inbox, "package.zip"), stop);
-            return true;
+            if (Staged(Inbox, version, ticket, Convert.FromBase64String(key), Current) is not { } release) return "wrong version or ticket";
+            await Apply(release, Path.Combine(Inbox, ticket!, "package.zip"), stop);
+            return "accepted";
         }
-        catch (Exception error) { Log.Write(error); return false; }
+        catch (Exception error) { Log.Write(error); return $"installer failed: {error.GetType().Name} {error.HResult:x8}"; }
         finally { installing.Release(); }
     }
 
@@ -94,9 +102,15 @@ public static class Update
         ZipFile.ExtractToDirectory(file, files);
         if (AssemblyName.GetAssemblyName(Path.Combine(files, "Pureline.dll")).Version!.ToString(3) != release.Version)
             throw new InvalidDataException("package version");
-        File.WriteAllText(Path.Combine(Store.Folder, "update-tried"), release.Version);
         // It stops this service, puts itself in its place, and goes back to this version if it does not work.
-        Process.Start(new ProcessStartInfo(Path.Combine(files, "Pureline.exe"), "--install") { UseShellExecute = false, CreateNoWindow = true })!.Dispose();
+        var start = new ProcessStartInfo(Path.Combine(files, "Pureline.exe"), "--install") { UseShellExecute = false, CreateNoWindow = true };
+        Launch(Path.Combine(Store.Folder, "update-tried"), release.Version, () => Process.Start(start)!.Dispose());
+    }
+
+    internal static void Launch(string tried, string version, Action start)
+    {
+        start();
+        Store.Write(tried, System.Text.Encoding.UTF8.GetBytes(version));
     }
 
     /// <summary>Null unless the signature is ours and the version is higher: an old signed release must not come back.</summary>

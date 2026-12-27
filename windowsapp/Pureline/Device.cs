@@ -30,12 +30,28 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
     Func<Report?>? outside = null, Action<bool>? serviceLock = null)
 {
     readonly SemaphoreSlim gate = new(1, 1);
-    Membership? member = vault.Load();
-    CodeLock? held = vault.LoadLock();
+    Membership? member = LoadMembership(vault);
+    CodeLock? held = LoadLock(vault);
     bool removed, busy, answered;
     int silent;
     string? error;
     DateTime levelRead = DateTime.MinValue;
+
+    static Membership? LoadMembership(IVault vault)
+    {
+        if (vault.Load() is { } current) return current;
+        if (vault.LoadLock()?.Backup is not { } backup) return null;
+        vault.Save(backup);
+        return backup;
+    }
+
+    static CodeLock? LoadLock(IVault vault)
+    {
+        var saved = vault.LoadLock();
+        var resumed = saved?.Resume(DateTime.UtcNow, Environment.TickCount64);
+        if (resumed != saved) vault.SaveLock(resumed);
+        return resumed;
+    }
 
     public State State
     {
@@ -49,7 +65,7 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
                 TunnelState.Running => answered ? Phase.On : silent < 3 ? Phase.Checking : Phase.Unconfirmed,
                 _ => Phase.Off,
             };
-            return new(current != null, phase, current != null && certificates.Trusted(current.Certificate), removed,
+            return new(current != null || Locked, current == null && Locked ? Phase.Failed : phase, current != null && certificates.Trusted(current.Certificate), removed,
                 current?.Person ?? "", current?.Level ?? "", busy, error, Locked, Update.Current.ToString(3));
         }
     }
@@ -63,7 +79,7 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         NeedsUnlocked();
         // Locking a PC that does not filter yet would keep it that way.
         if (removed || member == null || tunnel.State != TunnelState.Running || !certificates.Trusted(member.Certificate)) throw new PurelineException("lock.notReady");
-        var made = CodeLock.Create(code);
+        var made = CodeLock.Create(code) with { Backup = member };
         vault.SaveLock(made);
         held = made;
         try { serviceLock?.Invoke(true); }
@@ -74,15 +90,16 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
     void OpenLock()
     {
         if (!Locked) return;
-        serviceLock?.Invoke(false);
         vault.SaveLock(null);
         held = null;
+        serviceLock?.Invoke(false);
+        if (member == null) { tunnel.Remove(); vault.Save(null); }
     }
 
     public Task Unlock(string code) => Work(() =>
     {
         if (held is not { } current) return Task.CompletedTask;
-        if (current.Until > DateTime.UtcNow) throw new PurelineException("lock.wait");
+        if (current.Waiting(Environment.TickCount64)) throw new PurelineException("lock.wait");
         if (current.Opens(code)) { OpenLock(); return Task.CompletedTask; }
         var next = current.AfterWrong(DateTime.UtcNow);
         vault.SaveLock(next);
@@ -92,6 +109,7 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
 
     public Task Join(string code, string name) => Work(async () =>
     {
+        NeedsUnlocked();
         if (member != null) return;
         var join = service();
         var keys = tunnel.NewKeys();
@@ -131,8 +149,8 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
     /// </summary>
     public Task Leave() => Work(async () =>
     {
-        if (member == null) return;
         NeedsUnlocked();
+        if (member == null) { tunnel.Remove(); vault.Save(null); return; }
         var connected = tunnel.State is TunnelState.Running or TunnelState.Starting;
         if (connected) tunnel.Stop();
         try { await LeaveOutside(member.Token); }
@@ -170,7 +188,9 @@ public sealed class Device(ITunnel tunnel, ICertificates certificates, IVault va
         var report = outside?.Invoke();
         if (!removed && member is { } known && report is { Removed: true } && report.Fresh(known.Token))
             await Removed(known);
-        if (Locked) await KeepOn();
+        if (Locked)
+            try { await KeepOn(); }
+            catch (Exception error) { Log.Write(error); }  // The account can still release a PC whose tunnel cannot start.
         if (tunnel.State == TunnelState.Running)
         {
             var ready = await health();

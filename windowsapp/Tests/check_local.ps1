@@ -16,9 +16,36 @@ function Refused([string[]] $What) {
 }
 function MainService { Get-CimInstance Win32_Service -Filter "Name='PurelineService'" }
 function Permissions([string] $Name) {
-    $acl = sc.exe sdshow $Name | Where-Object { $_ -match '^D:' }
+    $acl = sc.exe sdshow $Name | Where-Object { $_ -match '^[OGDS]:' }
     if (-not $acl) { throw "Cannot read permissions for $Name" }
-    return ($acl -split 'S:')[0]
+    return $acl.Trim()
+}
+function AccessRules([string] $Text) {
+    $acl = [Security.AccessControl.RawSecurityDescriptor]::new($Text).DiscretionaryAcl
+    if (-not $acl -or $acl.Count -eq 0) { throw 'Missing service access rules' }
+    # A service has no children. Combine grants to the same SID, ignoring order and inheritance metadata.
+    if (-not ($acl | Where-Object AceType -ne 'AccessAllowed')) {
+        $rights = @{}
+        foreach ($ace in $acl) {
+            if ($ace.AceFlags -band [Security.AccessControl.AceFlags]::InheritOnly) { continue }
+            $sid = $ace.SecurityIdentifier.Value
+            $rights[$sid] = [int]$rights[$sid] -bor $ace.AccessMask
+        }
+        return ($rights.Keys | Sort-Object | ForEach-Object { "$_=$($rights[$_])" }) -join ','
+    }
+    # For denies and special rules, order matters.
+    $rules = foreach ($ace in $acl) {
+        $bytes = [byte[]]::new($ace.BinaryLength)
+        $ace.GetBinaryForm($bytes, 0)
+        [Convert]::ToHexString($bytes)
+    }
+    return $rules -join ','
+}
+function Restored([string] $Name) {
+    $before = $original[$Name]
+    $after = Permissions $Name
+    if ($before -cne $after) { Write-Host "$Name before $before"; Write-Host "$Name after  $after" }
+    return (AccessRules $before) -ceq (AccessRules $after)
 }
 function AllGone {
     -not (Get-Service $services -ErrorAction SilentlyContinue) -and -not (Test-Path $data) -and
@@ -83,7 +110,7 @@ try {
     Note still_blocks_after_that (Until { (Beside '1.1.1.1' 443) -eq 'blocked' } 15)
     Note wrong_code ((Ask 'unlock', '1111').state.Error -eq 'lock.wrong')
     Note code_opens_lock ((Ask 'unlock', '2468').state.Locked -eq $false)
-    foreach ($name in $services) { Note "code_restores_$name" ((Permissions $name) -eq $original[$name]) }
+    foreach ($name in $services) { Note "code_restores_$name" (Restored $name) }
     Note locked_again ((Ask 'lock', '2468').state.Locked)
 
     $before = TunnelProcess
@@ -105,14 +132,20 @@ try {
     $foreign | ConvertTo-Json -Compress | Set-Content "$root/out/manual/latest.json" -NoNewline
     Copy-Item "$root/out/manual/Pureline-1.0.3.zip" "$root/out/manual/package.zip"
     Note foreign_refused (-not (Run "$root/out/manual/app/Pureline.exe" '--install') -and (Ask 'state').state.Version -eq '1.0.1')
-    Note manual_update (Run "$root\out\manual\Pureline-Setup.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
+    $log = "$env:RUNNER_TEMP\manual-install.log"
+    Remove-Item -LiteralPath "$data\installer-error" -ErrorAction SilentlyContinue
+    Note manual_update (Run "$root\out\manual\Pureline-Setup.exe" '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/LOG=$log")
+    if (-not $results.manual_update) {
+        Select-String -Path $log -Pattern 'package.zip|latest.json|exit code|error' -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.Line }
+        Get-Content "$data\installer-error" -ErrorAction SilentlyContinue | Out-Host
+    }
     $after = (Ask 'state').state
     Note manual_kept_lock ($after.Version -eq '1.0.3' -and $after.Locked -and $before -eq (TunnelProcess) -and (Refused 'stop', 'PurelineService'))
 
     $null = Invoke-RestMethod 'http://127.0.0.1:8097/remove-all'
     Note learns_it_was_removed (Until { (Ask 'state').state.Removed } 60)
     Note removal_opens_the_lock ((Ask 'state').state.Locked -eq $false -and -not (Test-Path "$data\lock.bin"))
-    foreach ($name in $services) { Note "removal_restores_$name" ((Permissions $name) -eq $original[$name]) }
+    foreach ($name in $services) { Note "removal_restores_$name" (Restored $name) }
     Restart-Service PurelineService
     Note still_open (Until { (Ask 'state').state.Locked -eq $false } 15)
     Note left ((Ask 'leave').state.Joined -eq $false)
@@ -129,7 +162,10 @@ finally {
         if (-not $results.uninstalled) {
             # Only this runner's two services and the permissions saved before this test locked them.
             foreach ($name in $services) {
-                if ($original[$name]) { sc.exe sdset $name $original[$name] | Out-Host }
+                if ($original[$name]) {
+                    $access = [Security.AccessControl.RawSecurityDescriptor]::new($original[$name]).GetSddlForm('Access')
+                    sc.exe sdset $name $access | Out-Host
+                }
                 sc.exe stop $name | Out-Host
             }
             Remove-Item -LiteralPath "$data\lock.bin" -Force -ErrorAction SilentlyContinue
