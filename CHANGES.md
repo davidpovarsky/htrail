@@ -4,7 +4,7 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
-## 2026-12-27: Renew the proxy's revocation list while it runs (NOT live)
+## 2026-12-27: Renew the proxy's revocation list while it runs (live since 2026-12-27, v19)
 
 Area: `server/pureline-smart-compat/pureline_health.py`, `downstream/pureline_addon_candidate.py`.
 
