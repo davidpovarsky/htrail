@@ -4,6 +4,102 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep encrypted client names on the inspection path (NOT live)
+
+- **Was** an ECH outer name could reuse an opening for that name.
+- **Changed** send ECH ClientHello messages through normal TLS inspection even for a known outer name.
+- **Why** the visible name cannot establish which inner host the connection requests.
+- **Must not break** keep deny rules, per-device learning, DNS binding and UDP 443 rejection.
+- **Tests** real TLS and QUIC inputs, synthetic ECH extension, missing and mismatched SNI, case, final dot and HTTP/2.
+
+## 2026-12-27 — Prepare a complete rollback point for each v21 attempt (NOT live)
+
+- **Was** retries reused the first join backup and recovery allocated files after stopping services.
+- **Changed** save a fresh checked database copy, Caddy block and units, stage restores beside their targets and sync the completion marker last.
+- **Why** an interrupted preparation or intervening configuration edit could leave an unusable rollback.
+- **Must not break** keep the last complete attempt, the Caddy bind mount, other sites and current enrollment data.
+- **Tests** failed staging, missing marker, short Caddy write, intervening edit and repeated activation.
+
+## 2026-12-27 — Recover v20 services independently (NOT live)
+
+- **Was** one failed restart or public check could skip other local work and leave v21 scheduling active.
+- **Changed** pause enrollment and refresh first, restore unit files and flags, reload systemd and verify running releases. Record each result and print a resume command on incomplete recovery.
+- **Why** local recovery must continue through independent failures.
+- **Must not break** only start v20 enrollment beside the matching v20 proxy, including when the original join unit was stale.
+- **Tests** fake loaded and running services, disabled and absent gates, individual failures, manifest mismatch and resumed rollback.
+
+## 2026-12-27 — Check enrollment on both sides of the switch (NOT live)
+
+- **Was** app routes could pass with the public enrollment route missing.
+- **Changed** check the shipped Caddy expression and require the service's 400 bad_public_key response locally and publicly after both switches.
+- **Why** the app route alone cannot prove a new device can reach the join handler.
+- **Must not break** the probe cannot consume a code or change peers.
+- **Tests** missing routes, wrong error bodies, loopback service and fake activation and rollback.
+
+## 2026-12-27 — Verify every picture engine answer (NOT live)
+
+- **Was** an uncached video frame could observe a changed engine while the pool kept an old allow.
+- **Changed** check the release app and staged fingerprint, observe each reply in its own slot, invalidate remembered decisions and reject stale work.
+- **Why** the first picture after a change must use the current engine.
+- **Must not break** frames stay uncached and independent of image slots. Preserve the strict relay health response.
+- **Tests** frame between picture requests, late reply, app and fingerprint mismatches, relay identity and activation.
+
+## 2026-12-27 — Keep only unresolved refusals for fourteen days (NOT live)
+
+- **Was** the private queue kept names and successful-use flags for thirty days. Failed writes lost pending changes.
+- **Changed** remove successful hosts and legacy flags, suppress all devices for a day in memory, retry bounded batches and expire idle rows. Remove explicit probe names from receipts.
+- **Why** the owner needs candidates for app review without a record of successful visits.
+- **Must not break** no device identifiers on disk and no automatic approvals.
+- **Tests** cross-device success, legacy cleanup, idle expiry, failed replacement and retry.
+
+## 2026-12-27 — Bound saved openings across clock changes and concurrent writes (NOT live)
+
+- **Was** absolute expiry could extend a short opening and a stale process could overwrite a newer snapshot.
+- **Changed** authenticate the save time and remaining seconds, reject reversed clocks and excess lifetimes, and compare snapshots under the directory lock.
+- **Why** an opening must never gain time on reload or erase newer learning.
+- **Must not break** preserve per-device identity, authenticated policy binding and safe handling of unknown formats.
+- **Tests** independent wall changes, both lifetime ceilings, same-format writers and tampered files.
+
+## 2026-12-27 — Reject incomplete reviewed catalogue answers (NOT live)
+
+- **Was** one application could disappear behind an apparently healthy aggregate count.
+- **Changed** validate DNS syntax before exclusions and reject loss of any previously represented application.
+- **Why** malformed answers must leave the last good file intact.
+- **Must not break** keep the reviewed-only feed, intentional exclusions and global change limits.
+- **Tests** whitespace and excluded-only replacements, byte-for-byte fallback and owner status.
+
+## 2026-12-27 — Repair obsolete approvals from the owner tool (NOT live)
+
+- **Was** a policy conflict disabled list and withdraw, and equivalent DNS spellings failed.
+- **Changed** validate file structure independently for repair, show conflicts and normalize ASCII case and one root dot.
+- **Why** owners need to remove obsolete entries after upgrades.
+- **Must not break** the proxy rejects the entire conflicting file. Use ASCII IDN labels and reject malformed input.
+- **Tests** mixed approvals, conflicting rules, withdrawal, case, dots and IDN input.
+
+## 2026-12-27 — Narrow reviewed company families (NOT live)
+
+- **Was** sixteen broad company rules could include public pages, shared material or shops, or lacked sufficient confidence.
+- **Changed** keep family expansion only for Apple, Anthropic, Tailscale, Capital One, myQ and Kolide. Exclude the removed domains from blanket approval.
+- **Why** reviewed service endpoints do not justify trusting every new subdomain.
+- **Must not break** preserve individual reviewed rules, app blocks and media exclusions.
+- **Tests** check each removed family and per-device isolation for the retained families.
+
+## 2026-12-27 — Reuse unchanged enrollment identities (NOT live)
+
+- **Was** every registry change recomputed identities for all devices.
+- **Changed** reuse the identity for an unchanged row and token digest in both registry layouts.
+- **Why** reduce work during synchronous refreshes.
+- **Must not break** an address or row reused by another device cannot inherit an opening.
+- **Tests** count identity calculations across choice changes and test address reuse.
+
+## 2026-12-27 — Reserve free space while reading cached verdicts (NOT live)
+
+- **Was** row totals omitted SQLite allocation and optional writes continued under disk pressure.
+- **Changed** count allocated database, WAL and shared memory bytes, set a journal size limit and sample free space on the worker at most once per minute.
+- **Why** below 700 MiB free, keep reads available and skip optional writes.
+- **Must not break** avoid blocking proxy requests or reviving expired verdicts.
+- **Tests** measured files, low-space startup, suppressed inserts and touches, continued reads and recovery.
+
 ## 2026-12-27: Keep TLS learning and owner review across releases (NOT live)
 
 Area: `server/pureline-smart-compat/` and `server/pureline-devices/`.

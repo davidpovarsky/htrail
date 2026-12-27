@@ -189,6 +189,9 @@ class PurelineNetworkPolicy:
                 host = host_name(hello.sni if hello is not None else None)
                 if host:
                     verdict = self.tls_compat.decision(context, host)
+                    # ECH hides the inner name. The visible cover name cannot authorize passthrough.
+                    if verdict in ("opaque", "adaptive_opaque") and any(t == 0xfe0d for t, _ in hello.extensions):
+                        verdict = "inspect"
                     if verdict == "opaque":
                         nextlayer.layer = TCPLayer(context, ignore=True)
                         self._mark_policy("approved_tls_passthrough")

@@ -238,11 +238,11 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             task.cancel()
         await asyncio.gather(*images, return_exceptions=True)
 
-    def answer_with(self, content, engine):
+    def answer_with(self, content, engine, action="blur"):
         digest = relay_pool.hashlib.sha256(content).hexdigest()
         data = relay_pool.json.dumps({"ok": True, "backend": relay_pool.BACKEND, "engine": engine, "outcome": {
             "content_hash": digest, "cache_hit": False,
-            "decision": {"action": "blur", "modelEvidenceComplete": True}}}).encode()
+            "decision": {"action": action, "modelEvidenceComplete": True}}}).encode()
         self.reply = b"HTTP/1.1 200 OK\r\nContent-Length: %d\r\n\r\n" % len(data) + data
 
     async def test_stored_answers_skip_the_gpu_until_the_engine_changes(self):
@@ -279,6 +279,28 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((out["decision"]["action"], len(self.seen)), ("blur", 1))
             self.pool.close_now()
 
+    async def test_uncached_frame_invalidates_picture_before_next_hit(self):
+        self.pool.engine = "one"
+        self.answer_with(b"picture", "one", "allow")
+        self.assertEqual((await self.pool.inspect(b"picture", "image/png"))["decision"]["action"], "allow")
+        self.assertTrue(self.pool.cache)
+        generation = self.pool.cache_generation
+        self.answer_with(b"frame", "two")
+        await self.pool.inspect_frame(b"frame", "image/jpeg", 1)
+        self.assertIsNot(generation, self.pool.cache_generation)
+        self.assertFalse(self.pool.cache)
+        self.answer_with(b"picture", "two")
+        self.assertEqual((await self.pool.inspect(b"picture", "image/png"))["decision"]["action"], "blur")
+        self.assertEqual(len(self.seen), 3)
+        self.pool.expected_app = "release"
+        self.answer_with(b"frame", "two")
+        with self.assertRaises(relay_pool.InspectionRejected):
+            await self.pool.inspect_frame(b"frame", "image/jpeg", 2)
+        self.assertFalse(self.pool.cache)
+        self.pool.expected_engine = "two"
+        with self.assertRaises(relay_pool.InspectionRejected):
+            self.pool.observe("release", "other", self.pool.cache_generation)
+
     async def test_engine_change_separates_memory_and_pending_answers(self):
         self.pool.engine = "one"
         self.answer_with(b"picture", "one")
@@ -306,7 +328,8 @@ class Pool(unittest.IsolatedAsyncioTestCase):
         fresh = asyncio.create_task(self.pool.inspect(b"pending", "image/png"))
         await asyncio.sleep(0)
         finish.set()
-        await slow
+        with self.assertRaises(relay_pool.InspectionRejected):
+            await slow
         self.assertEqual((await fresh)["decision"]["action"], "blur")
         self.assertEqual(self.pool.engine, "three")
 

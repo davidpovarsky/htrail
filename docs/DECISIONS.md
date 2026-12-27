@@ -544,3 +544,66 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - Reject replacing the old engine app or editing the v21 relay to point backward. Validate the
   previous relay command before saving it. Restoring the v20 gateway command runs its own relay,
   which selects `pureline-siglip2-private-t4-updates-20261226`.
+
+## 2026-12-27 — v21 release review and recovery (NOT live)
+
+- Each activation prepares an independent private backup. Check the SQLite copy and prepare
+  replacement files on the target filesystems before stopping anything. Sync the completion
+  marker last. Reusing a release directory lost intervening edits. Creating temporary files
+  during rollback could fail after enrollment stopped. Caddy needs its original bind-mounted
+  inode, so check space first, write in place and restore the original bytes on a short write.
+- Use the same attempt's recovery helper for automatic rollback and manual retry. Stop the
+  refresh timer, job and join service before switching. Restore files independently, reload
+  systemd, check new process IDs and release paths and restore prior scheduling and gate
+  activity. Check the old release's own proxy manifest and app snapshot before joining.
+  Waiting for public HTTPS or unrelated image health first could strand local enrollment.
+  A failed step leaves an incomplete result and a command to retry that attempt.
+- A credential-free app check can pass with enrollment missing. Also send a deliberately
+  invalid key to POST `/v1/enroll` on loopback and public HTTPS in both directions. Require
+  the exact service error. Reject spending a real enrollment code as an activation probe.
+- The parent's enrollment directory and its protected recovery copy may contain device names.
+  Removing names would make the parent's list ambiguous. This exception does not extend to
+  diagnostics or learning files. Keep live registry changes on rollback. Reuse unchanged
+  enrollment identities. Defer moving registry reads to a worker until identity freshness
+  and disconnect ordering can be tested together.
+
+## 2026-12-27 — Routing and private state after review (NOT live)
+
+- An ECH cover name is insufficient evidence of the inner destination. Inspect even when
+  the outer name has an opening. Treat dummy ECH extensions the same way since the proxy
+  cannot distinguish them reliably. Keep the approved silent-close hour, ChatGPT file scope
+  and Apple private-root network exception. None authorizes another device's adaptive opening.
+- Keep the private refusal queue for owner review. Reject both removing the queue and keeping
+  successful-use history. Any successful client handshake removes that host on the next
+  worker flush and suppresses it across devices for a day. Suppression lives in RAM and
+  ends on restart. Persisting suppression would itself record successful visits. Discard
+  legacy successful rows, strip old flags, expire after 14 days even while idle and retry a
+  bounded unpublished batch after I/O failure.
+- Authenticate the wall-clock save time and remaining lifetime together. Discard backward
+  clock movement and durations above one hour or one day as applicable. Older absolute
+  expiries cannot prove either bound. A directory lock alone cannot prevent stale shutdown
+  writes. Compare the loaded snapshot and key while holding that lock and skip a stale save.
+- Retain family expansion for Apple, Anthropic, Tailscale, Capital One, myQ and Kolide.
+  Exclude Monday, SurveyMonkey, Trello, Square, Evernote and Stripe from company-wide
+  approval given the risk of public user material or commerce. Also drop DeepSeek, Mistral,
+  1Password, Bitwarden, Todoist, Moovit, Southwest, Tesla, Uber and PayPal where sharing,
+  browsing or commerce could not be ruled out offline. This narrows wildcard coverage.
+  Existing reviewed endpoints remain separate. A retained company can still serve a picture
+  on another address where that same device refused.
+- A malformed name or a vanished application invalidates the whole refresh. Aggregate
+  thresholds alone hid small losses. Keep runtime approval validation strict. Let the
+  owner list and withdraw structurally valid conflicts independently of policy. Normalize
+  ASCII case and one final dot, requiring ASCII A-labels for international names to avoid
+  inconsistent Unicode conversion.
+
+## 2026-12-27 — Engine identity and disk pressure (NOT live)
+
+- Pin the app in the release manifest and the production fingerprint to the verified staging
+  run. Observe every answer, including uncached video frames. Reject obsolete replies and
+  change the generation used by both memory layers. Disk lookups remain fingerprint-specific.
+  Waiting for the next picture miss could reuse an obsolete allow. Caching video frames
+  would displace useful picture decisions.
+- Keep logical row pruning and measure allocated SQLite, WAL and shared-memory bytes separately.
+  A journal size limit controls retained space after resets. It cannot cap a live WAL.
+  Below 700 MiB free, skip optional cache writes and continue reads. Sample on the worker at
+  most once per minute. Reject synchronous disk checks per request or a disruptive full vacuum.

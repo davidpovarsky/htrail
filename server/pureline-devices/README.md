@@ -24,17 +24,19 @@ replacement tables. The proxy can read the original database before that upgrade
 
 ## Releasing app choices
 
-For `20261227-v21-refused`, `activate_smart_compat.py` validates the proxy first, then runs that
-release's `open_choices.py open` with the hostname from its Caddy block. The helper saves the registry,
-join unit and marked Caddy block. It checks proxy readiness, switches enrollment, checks the service,
-then installs and checks the public routes. The network unit stays unchanged. Activation requires
-a credential-free 401 from `GET /v1/apps` on loopback and public HTTPS, plus the existing device check.
-For a read-only recheck, run `python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
+For `20261227-v21-refused`, activation first saves the units, scheduling state, marked Caddy
+block and a checked registry backup under `/srv/pureline-poc/rollback/20261227-v21-refused/attempt-*`.
+Only a directory with `complete.json` is ready. Activation pauses refresh and enrollment, validates
+the proxy against the staged engine, then runs the release's `open_choices.py`. The network unit stays up.
+Loopback and public HTTPS must return 401 for unauthenticated app requests and the service's
+400 `bad_public_key` for an invalid enrollment. Recheck with
+`python3 -B check_app_release.py public --host JOIN_HOSTNAME` from the release.
 
-The previous proxy must run from `20261227-v20-gateway`. Enrollment normally uses the same release.
-Activation also accepts a stale `20261227-v19-renewal` join unit and records its original location.
-Automatic rollback and the saved `rollback.py` close choices and pause enrollment before restoring
-the v20 gateway proxy and its own relay. They restart enrollment from v20 and check both routes again.
+The previous proxy must run from `20261227-v20-gateway`. A stale `20261227-v19-renewal` join unit
+is saved for diagnosis. Automatic and manual recovery both restore v20 enrollment only after
+checking the running v20 proxy and its choice snapshot. Public routing is recovered separately.
+Use the exact `python3 -B …/rollback.py` command printed for an incomplete attempt. Its
+`recovery.json` lists the results. Never copy the registry backup over new enrollments.
 
 Activation creates `/srv/pureline-poc/tls-state/` for the proxy user with mode 0700. The private
 `openings.json`, `openings.json.key` and `refused.json` files remain there across release changes.

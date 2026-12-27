@@ -145,7 +145,7 @@ def candidate(policy, source, unknown):
         if not isinstance(values, list) or not values:
             raise ValueError("invalid hostnames")
         for value in values:
-            if not isinstance(value, str):
+            if not host_name(value):
                 raise ValueError("invalid hostname")
             host = usable(app, value)
             # The published snapshot already collapsed children of reviewed suffixes.
@@ -164,6 +164,8 @@ def refresh(policy, path=RUNTIME):
         current = baseline(policy)
     try:
         hosts = candidate(policy, fetch(), status["unreviewed"])
+        if {app for app, _ in current} - {app for app, _ in hosts}:
+            raise ValueError("missing reviewed application")
         before, after = ({h for _, h in rows} for rows in (current, hosts))
         if len(before - after) * 3 > len(before):
             status["result"] = "more than one third removed"

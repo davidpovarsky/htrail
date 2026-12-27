@@ -15,10 +15,13 @@ HERE = Path(__file__).resolve().parent
 
 
 def manage(action, host, policy, refused, approved):
+    if action != "list":
+        if not host or not host.isascii() or not (host := host_name(host)):
+            raise ValueError("exact ASCII DNS name required")
     active = runtime_policy(policy) if action in ("list", "approve") else policy
     if action in ("approve", "withdraw"):
         with directory(approved) as folder:
-            entries = read_approved(approved, policy)
+            entries = read_approved(approved, policy if action == "approve" else None)
             if action == "approve":
                 problem = approval_problem(with_approvals(active, entries), host)
                 if problem:
@@ -46,8 +49,9 @@ def manage(action, host, policy, refused, approved):
     if action == "dismiss":
         print("dismissed", host)
         return
-    entries = read_approved(approved, policy)
-    policy = with_approvals(active, entries)
+    entries = read_approved(approved, None)
+    conflicts = {h: approval_problem(policy, h) for h in entries if approval_problem(policy, h)}
+    policy = active if conflicts else with_approvals(active, entries)
     print("Host  First  Last  Refusals  Devices  Kind  Status")
     for name in sorted(rows.keys() | entries.keys()):
         row = rows.get(name)
@@ -56,8 +60,8 @@ def manage(action, host, policy, refused, approved):
         status = "approved" if name in entries else approval_problem(policy, name) or available
         if name in entries and entries[name].startswith("family-"):
             status = "approved family"
-        if row and row["opened"]:
-            status += " (also opened successfully, likely a website)"
+        if conflicts and name in entries:
+            status = "inactive - " + conflicts.get(name, "conflicting approval elsewhere")
         print(name, *values, status, sep="  ")
 
 

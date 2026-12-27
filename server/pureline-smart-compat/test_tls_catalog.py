@@ -495,6 +495,36 @@ class LearnedOpenings(unittest.TestCase):
         self.tls.stop()
         self.assertEqual(json.loads(self.path.read_bytes()), record)
 
+    def test_wall_correction_and_same_version_writer(self):
+        self.restart()
+        other = self.new().store
+        other.load(self.now, self.tls.policy_id)
+        self.decision()
+        self.assertTrue(self.drop(1))
+        self.tls.stop()
+        original = self.path.read_bytes()
+        other.save((self.now, self.tls.policy_id, {}, [], []))
+        self.assertEqual(self.path.read_bytes(), original)
+        for elapsed, kept in ((-60, False), (3601, False), (1800, True)):
+            with patch("opening_store.time.time", return_value=1800000000 + self.now + elapsed):
+                other.load(self.now, self.tls.policy_id)
+                self.assertEqual(bool(other.restored), kept)
+                if kept:
+                    self.assertEqual(next(iter(other.restored.values())), (self.now + 1800, True))
+
+    def test_authenticated_lifetimes_must_fit_their_own_ceiling(self):
+        self.restart()
+        store = self.new().store
+        store.load(self.now, self.tls.policy_id)
+        for lifetime, short in ((3601, True), (86401, False)):
+            saved = 1800000000 + self.now
+            rows = [["0" * 64, lifetime, short]]
+            digest = store.mac(["file", self.tls.policy_id, saved, rows])
+            self.path.write_text(json.dumps({"version": 1, "data": [saved, rows, digest]}))
+            self.path.chmod(0o600)
+            store.load(self.now, self.tls.policy_id)
+            self.assertFalse(store.restored)
+
     def test_success_overflow_cannot_allow_a_single_drop(self):
         with patch.object(tc, "MAX_CACHE", 2):
             self.tls.successful_inspection(self.data)
@@ -511,11 +541,11 @@ class LearnedOpenings(unittest.TestCase):
                 c = context(client=f"10.0.0.{i+1}", sni=self.host)
                 self.assertTrue(self.tls.failure(types.SimpleNamespace(conn=c.client, context=c), "unknown_ca"))
             self.tls.stop()
-            rows, digest = json.loads(self.path.read_text())["data"]
+            saved, rows, digest = json.loads(self.path.read_text())["data"]
             self.assertEqual(len(rows), 2)
             self.assertEqual(len(rows[0][0]), 64)
             rows[0][1] -= 1
-            self.path.write_text(json.dumps({"version": 1, "data": [rows, digest]}))
+            self.path.write_text(json.dumps({"version": 1, "data": [saved, rows, digest]}))
             self.restart()
             self.assertFalse(self.tls.store.restored)
 
@@ -1121,6 +1151,26 @@ class RefusedAddresses(unittest.TestCase):
                         self.manage("approve", host)
         self.assertFalse(self.approved.exists())
 
+    def test_public_and_uncertain_families_removed(self):
+        for domain in "deepseek.com mistral.ai 1password.com bitwarden.com todoist.com trello.com evernote.com monday.com surveymonkey.com moovitapp.com southwest.com teslamotors.com uber.com paypal.com squareup.com stripe.com".split():
+            self.assertNotIn(domain, self.base.families)
+            self.assertTrue(tc.family_problem(domain))
+            self.assertEqual(self.base.mode("new." + domain), "inspect", domain)
+
+    def test_canonical_commands_can_repair_policy_conflicts(self):
+        self.trusted_folder()
+        self.manage("approve", self.host.upper() + ".")
+        self.manage("approve", "xn--bcher-kva.example")
+        for bad in ("bücher.example", "site.test..", "bad\n.example"):
+            with self.assertRaises(ValueError):
+                self.manage("approve", bad)
+        self.base = tc.replace(self.base, rules={**self.base.rules, self.host: "deny"})
+        with self.assertRaises(ValueError):
+            tc.read_approved(self.approved, self.base)
+        self.assertIn("inactive - existing policy rule", self.manage("list"))
+        self.manage("withdraw", self.host.upper() + ".")
+        self.assertEqual(list(tc.read_approved(self.approved, self.base)), ["xn--bcher-kva.example"])
+
     def test_owner_approves_and_withdraws_a_company_once(self):
         self.trusted_folder()
         domain = "independent.example"
@@ -1242,7 +1292,9 @@ class RefusedAddresses(unittest.TestCase):
         path = self.tls.runtime_path
         original = path.read_bytes()
         too_many = [f"host{i}.fresh.example" for i in range(101)]
-        for bad in ({}, {**rows, 649: {**rows[649], "hostnames": too_many}},
+        for bad in ({}, {**rows, 648: {**rows[648], "hostnames": [" "]}},
+                    {**rows, 648: {**rows[648], "hostnames": ["www.example.com"]}},
+                    {**rows, 649: {**rows[649], "hostnames": too_many}},
                     {**rows, 657: {**rows[657], "hostnames": ["one.apple.com"]}},
                     {**rows, 649: {**rows[649], "hostnames": []}}):
             self.assertFalse(self.refresh(bad))
@@ -1284,10 +1336,11 @@ class RefusedAddresses(unittest.TestCase):
         self.assertFalse(self.path.exists())
         for i in range(5):
             self.event(str(i), tc.DISCONNECT, source="10.0.0.3")
-        row = self.flush()[self.host]
-        self.assertEqual((row["count"], row["devices"], row["opened"]), (5, 1, True))
-        self.trusted_folder()
-        self.assertIn("also opened", self.manage("list"))
+        self.assertFalse(self.flush())
+        self.now += tc.SUCCESS_TTL
+        for i in range(5):
+            self.event(str(i), tc.DISCONNECT, source="10.0.0.3")
+        self.assertEqual(self.flush()[self.host]["count"], 5)
 
     def test_eviction_cannot_turn_a_browser_into_a_silent_refusal(self):
         with patch.object(refusal_store, "MAX_KEYS", 2):
@@ -1321,13 +1374,41 @@ class RefusedAddresses(unittest.TestCase):
                 self.event("private-other", "certificate_rejected", source)
             row = self.flush(first + timedelta(days=n))[self.host]
             self.assertEqual(row, dict(first=str(first), last=str(first + timedelta(days=n)), count=2*n + 2,
-                                       devices=expected, kind="certificate_rejected", opened=False))
+                                       devices=expected, kind="certificate_rejected"))
             self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         self.assertNotIn("10.0.0.", self.path.read_text())
         self.assertNotIn("private", self.path.read_text())
-        self.event("ok", None)
-        self.assertTrue(self.flush(first + timedelta(days=32))[self.host]["opened"])
-        self.assertEqual(self.flush(first + timedelta(days=33)), {})
+        self.assertIn(self.host, self.flush(first + timedelta(days=16)))
+        with patch.object(refusal_store, "utc_day", return_value=first + timedelta(days=17)):
+            self.tls.stop_event.set()
+            self.tls.file_loop()
+        self.assertEqual(json.loads(self.path.read_text())["data"], {})
+
+    def test_any_success_erases_and_suppresses_all_refusals_for_one_day(self):
+        for i in range(3):
+            self.event(str(i))
+        self.assertIn(self.host, self.flush())
+        self.event("extra")
+        self.event("ok", None, source="10.0.0.3", blocked=True)
+        self.assertFalse(self.flush())
+        self.now += 86399
+        for cid in ("a", "b"):
+            self.event(cid)
+        self.assertFalse(self.flush())
+        self.now += 1
+        for cid in ("c", "d"):
+            self.event(cid)
+        self.assertNotIn("opened", self.flush()[self.host])
+
+    def test_legacy_success_rows_and_flags_are_removed_on_idle_flush(self):
+        self.event("a")
+        self.event("b")
+        row = self.flush()[self.host]
+        self.path.write_text(json.dumps({"version": 1, "data": {
+            self.host: dict(row, opened=False), "visited.example": dict(row, opened=True)}}))
+        self.assertEqual(self.flush(), {self.host: row})
+        self.assertNotIn("visited", self.path.read_text())
+        self.assertNotIn("opened", self.path.read_text())
 
     def test_unknown_summary_format_survives_proxy_and_owner_writes(self):
         self.event("a")
@@ -1384,6 +1465,7 @@ class RefusedAddresses(unittest.TestCase):
             self.flush()
         self.assertEqual(self.path.read_bytes(), before)
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+        self.assertEqual(self.flush()[self.host]["count"], 2)
         self.now += tc.FAIL_WINDOW
         for n in range(refusal_store.MAX_COUNT + 10):
             self.event(str(n))

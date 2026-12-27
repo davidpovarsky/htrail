@@ -33,6 +33,16 @@ class ColdStart(unittest.TestCase):
     def batcher(self, ready):
         return relay.Batcher(self.remote, ready=ready)
 
+    def test_identity_on_readiness_and_each_answer(self):
+        with mock.patch.object(relay, "ENGINE", "first"):
+            handler = mock.Mock(path="/engine")
+            relay.Handler.do_GET(handler)
+            handler.send_obj.assert_called_once_with(200, {"app": relay.NAME, "engine": "first"})
+            def remote(items):
+                return {"backend": relay.BACKEND, "rows": [{"model_ms": 1, "engine": "second"}]}
+            result = relay.Batcher(remote).submit(IMAGE, "image/png")
+            self.assertEqual((result["app"], result["engine"]), (relay.NAME, "second"))
+
     def test_cold_images_wait_and_all_succeed(self):
         def ready():
             self.calls.append("ready")

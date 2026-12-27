@@ -17,6 +17,7 @@ import hmac
 import json
 import os
 import sqlite3
+import shutil
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +33,8 @@ IDLE_DAYS = 90
 PRUNE_EVERY = 500
 MAX_PENDING_WRITES = 64
 ROW_OVERHEAD = 120
+MIN_FREE = 700 * 1024 * 1024
+JOURNAL_LIMIT = 4 * 1024 * 1024
 
 
 def cacheable(result):
@@ -53,6 +56,9 @@ class VerdictStore:
         self.pending = 0
         self.writes = 0
         self.total = 0
+        self.read_only = False
+        self.next_space_check = 0
+        self.writable = False
         self.db = None
         # One thread owns the connection, so the proxy's event loop never waits for the disk.
         self.thread = ThreadPoolExecutor(1, "pureline-verdicts")
@@ -66,6 +72,13 @@ class VerdictStore:
             return None
 
     def _open(self):
+        self.read_only = not self._can_write()
+        if self.read_only:
+            if self.path.is_file():
+                self.secret = self.path.with_name("verdicts.key").read_bytes()
+                self.db = sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True, timeout=1)
+                self._measure()
+            return
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.secret = self._load_secret()
         try:
@@ -84,6 +97,7 @@ class VerdictStore:
         try:
             os.chmod(self.path, 0o600)
             db.execute("PRAGMA journal_mode=WAL")
+            db.execute(f"PRAGMA journal_size_limit={JOURNAL_LIMIT}")
             db.execute("PRAGMA synchronous=NORMAL")
             db.execute("CREATE TABLE IF NOT EXISTS verdicts"
                        "(id BLOB PRIMARY KEY, day INTEGER NOT NULL, size INTEGER NOT NULL, sealed BLOB NOT NULL)")
@@ -93,6 +107,27 @@ class VerdictStore:
             db.close()
             raise
         return db
+
+    def _can_write(self):
+        now = time.monotonic()
+        if now >= self.next_space_check:
+            self.next_space_check = now + 60
+            self.writable = False
+            try:
+                folder = next(p for p in self.path.parents if p.exists())
+                self.writable = shutil.disk_usage(folder).free >= MIN_FREE
+            except OSError:
+                pass
+        return self.writable
+
+    def _measure(self):
+        allocated = 0
+        for suffix in ("", "-wal", "-shm"):
+            try:
+                allocated += Path(str(self.path) + suffix).stat().st_blocks * 512
+            except FileNotFoundError:
+                pass
+        self.metrics["disk_bytes"] = allocated
 
     def _load_secret(self):
         path = self.path.with_name("verdicts.key")
@@ -135,16 +170,25 @@ class VerdictStore:
         except (InvalidTag, ValueError, KeyError, TypeError):
             self._discard(name, day, sealed)
             raise
-        if day != today:
+        if day != today and not self.read_only and self._can_write():
             self.db.execute("UPDATE verdicts SET day=? WHERE id=?", (today, name))
         self.metrics["hits"] += 1
         return result
 
     def _discard(self, name, day, sealed):
+        if self.read_only or not self._can_write():
+            return
         # INSERT OR IGNORE must not keep a bad row forever. A peer may already have refreshed it.
         self.db.execute("DELETE FROM verdicts WHERE id=? AND day=? AND sealed=?", (name, day, sealed))
 
     def _write(self, engine, content, mime, result):
+        if not self._can_write():
+            return
+        if self.read_only:
+            if self.db is not None:
+                self.db.close()
+                self.db = None
+            self._open()
         if self.db is None:
             return
         name, key, digest = self._keys(engine, content, mime)
@@ -162,11 +206,15 @@ class VerdictStore:
             self.total += size
             self.metrics["stored"] += 1
         self.writes += 1
+        self._measure()
         if self.total > self.max_bytes or self.writes % PRUNE_EVERY == 0:
             self._prune()
 
     def _prune(self):
         """Drop what nobody asked for lately, then the longest unused if still too big."""
+        self._measure()
+        if not self._can_write():
+            return
         self.db.execute("DELETE FROM verdicts WHERE day < ?", (self.today() - self.idle_days,))
         self.total = self.db.execute("SELECT COALESCE(SUM(size), 0) FROM verdicts").fetchone()[0]
         if self.total <= self.max_bytes:

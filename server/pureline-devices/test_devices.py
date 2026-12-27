@@ -135,6 +135,17 @@ class RegistryTest(Case):
             Registry(self.db)
         self.assertEqual(upgraded.read("SELECT name FROM sqlite_master WHERE name='device_app_choices'"), [])
 
+    def test_unchanged_enrollment_is_reused_across_registry_updates(self):
+        import registry
+        first = self.join(app_choices=True)
+        levels = Levels(self.db)
+        self.addCleanup(lambda: levels.db.close())
+        with patch.object(registry, "enrollment_id", wraps=registry.enrollment_id) as digest:
+            levels.refresh()
+            self.r.set_device_choice(first["device"], "signal", "block")
+            levels.refresh()
+            self.assertEqual(digest.call_count, 1)
+
     def test_replacement_invalidates_both_versions_and_keeps_last_good_choices(self):
         device = self.join(app_choices=True)
         replacement = self.db.with_name("restored.sqlite3")
@@ -269,6 +280,11 @@ class ServiceTest(Case):
     def body(self):
         return {"code": self.r.make_code(self.person), "public_key": key(), "name": "PC", "platform": "windows"}
 
+    def test_enrollment_probe_is_non_mutating(self):
+        self.assertEqual(self.call("POST", "/v1/enroll", {"public_key": "!"}), (400, {"error": "bad_public_key"}))
+        self.assertFalse(self.r.peers())
+        self.assertFalse(self.tunnel.peers)
+
     def test_join_read_and_leave(self):
         status, joined = self.call("POST", "/v1/enroll", self.body())
         self.assertEqual((status, len(self.tunnel.peers)), (200, 1))
@@ -286,6 +302,8 @@ class ServiceTest(Case):
         for value, expected in ((True, "block"), (False, "today")):
             status, device = self.call("POST", "/v1/enroll", {**body, "app_choices": value})
             self.assertEqual(status, 200)
+            self.assertEqual(self.tunnel.peers, self.r.peers())
+            self.assertTrue(self.tunnel.peers)
             token = device["token"]
             settings = self.call("GET", "/v1/apps", token=token)[1]
             self.assertEqual(settings["undecided"], expected)

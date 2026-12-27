@@ -91,9 +91,9 @@ APPLE_NETWORK = ipaddress.ip_network("17.0.0.0/8")
 
 
 def host_name(value):
-    if not isinstance(value, str) or len(value) > 254:
+    if not isinstance(value, str) or not value.isascii() or len(value) > 254:
         return ""
-    name = value.rstrip(".").lower()
+    name = value.removesuffix(".").lower()
     if not HOST_RE.fullmatch(name):
         return ""
     try:
@@ -495,7 +495,17 @@ def extension_problem(host):
     return exclusion(host)
 
 
+# Exact reviewed service endpoints do not establish ownership of all public content.
+NO_FAMILY = frozenset("""
+deepseek.com mistral.ai 1password.com bitwarden.com todoist.com trello.com evernote.com
+monday.com surveymonkey.com moovitapp.com southwest.com teslamotors.com
+uber.com paypal.com squareup.com stripe.com
+""".split())
+
+
 def family_problem(domain):
+    if domain in NO_FAMILY:
+        return "company-wide permission excluded"
     if not domain or host_name(domain) != domain or domain.count(".") != 1:
         return "exact company domain required"
     label, tld = domain.split(".")
@@ -559,9 +569,10 @@ def read_approved(path, policy):
         if not isinstance(entry, list) or len(entry) != 2:
             raise ValueError("invalid approval")
         host, token = entry
-        if (approval_problem(policy, host) or host in approved or not isinstance(token, str)
+        if (not host or host_name(host) != host or len(host) > 253
+                or (policy is not None and approval_problem(policy, host)) or host in approved or not isinstance(token, str)
                 or not re.fullmatch("(?:family-)?[0-9a-f]{32}", token)
-                or token.startswith("family-") and family_problem(host)):
+                or token.startswith("family-") and host.count(".") != 1):
             raise ValueError("invalid approval")
         approved[host] = token
     return approved
@@ -1149,11 +1160,11 @@ class TLSCompatibility:
         host = host_name(getattr(conn, "sni", None))
         with self.lock:
             mode, entry = self.policy.match(host)
-            if entry is None:
-                if conn is context.client and not getattr(data, "is_dtls", False):
-                    self.unlisted_event(context, host, None)
+            if conn is not context.client or getattr(data, "is_dtls", False):
                 return
-            if mode != "adaptive" or conn is not context.client or getattr(data, "is_dtls", False):
+            if self.recorder and host:
+                self.recorder.event((host, None), None, None, self.clock())
+            if entry is None or mode != "adaptive":
                 return
             # A success before DNS arrives can only make learning stricter.
             key = self.device_key(context, self.policy.learning_scope(host, entry))

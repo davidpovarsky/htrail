@@ -28,6 +28,7 @@ class OpeningStore:
         self.capacity, self.ttl = capacity, ttl
         self.secret = None
         self.restored = OrderedDict()
+        self.previous = None
         self.dirty = threading.Event()
 
     def mac(self, value):
@@ -43,6 +44,7 @@ class OpeningStore:
         try:
             with directory(self.path) as folder:
                 data = private_json(folder, self.path.name)
+                self.previous = data
                 key = private_json(folder, self.key_name)
                 if key is None:
                     key = secrets.token_hex(32)
@@ -52,18 +54,18 @@ class OpeningStore:
                 self.secret = bytes.fromhex(key)
             if data is None:
                 return
-            rows, mac = data
-            if (not isinstance(rows, list) or len(rows) > self.capacity
-                    or not hmac.compare_digest(mac, self.mac(["file", policy, rows]))):
+            saved, rows, mac = data
+            elapsed = time.time() - saved
+            if (type(saved) not in (int, float) or not elapsed >= 0 or not isinstance(rows, list) or len(rows) > self.capacity
+                    or not hmac.compare_digest(mac, self.mac(["file", policy, saved, rows]))):
                 return
-            wall = time.time()
             live = OrderedDict()
             for tag, expiry, short in rows:
                 if (not re.fullmatch("[0-9a-f]{64}", tag) or type(expiry) is not int
-                        or type(short) is not bool or expiry > wall + self.ttl):
+                        or type(short) is not bool or not 0 < expiry <= (3600 if short else self.ttl)):
                     return
-                if expiry > wall:
-                    live[tag] = (now + (expiry - wall), short)
+                if expiry > elapsed:
+                    live[tag] = (now + (expiry - elapsed), short)
             self.restored = live
             if len(live) != len(rows):
                 self.dirty.set()
@@ -79,16 +81,19 @@ class OpeningStore:
         if self.secret is None:
             return
         now, policy, approvals, restored, active = snapshot
-        wall = time.time()
-        rows = [[tag, int(wall + (expiry - now)), short]
-                for tag, (expiry, short) in restored if expiry > now]
+        saved = time.time()
+        rows = [[tag, int(expiry - now), short]
+                for tag, (expiry, short) in restored if expiry - now >= 1]
         # Local release probes must start inspected again after a restart.
-        rows.extend([self.tag(key, policy, approvals), int(wall + (expiry - now)), short]
-                    for key, expiry, short in active if expiry > now and key[1] not in ("127.0.0.1", "::1"))
+        rows.extend([self.tag(key, policy, approvals), int(expiry - now), short]
+                    for key, expiry, short in active if expiry - now >= 1 and key[1] not in ("127.0.0.1", "::1"))
         rows = rows[-self.capacity:]
         with directory(self.path) as folder:
             # An older writer must not clobber a replacement key or a newer format at shutdown.
             if private_json(folder, self.key_name) != self.secret.hex():
                 return
-            private_json(folder, self.path.name)
-            write_private(folder, self.path.name, [rows, self.mac(["file", policy, rows])])
+            if private_json(folder, self.path.name) != self.previous:
+                return
+            data = [saved, rows, self.mac(["file", policy, saved, rows])]
+            write_private(folder, self.path.name, data)
+            self.previous = data

@@ -413,7 +413,7 @@ def run_staging_integration(mode="staging"):
             ]
             with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
                 core_res = list(ex.map(lambda h: curl_probe(proxy, f"https://{h}/"), core_hosts))
-            report["chatgpt_core_opaque"] = dict(zip(core_hosts, core_res))
+            report["chatgpt_core_opaque"] = core_res
             assert all(r["rc"] == 0 and r["ssl_verify"] == "0" and r["http"] != "000" for r in core_res), report["chatgpt_core_opaque"]
 
             # A2. A subdomain that no exact rule lists: first use may only resolve it.
@@ -440,7 +440,6 @@ def run_staging_integration(mode="staging"):
             ad_after = curl_probe(proxy, f"https://{ad_host}/")
             health_after_ad, _ = get_health(proxy)
             report["adaptive_lifecycle"] = {
-                "host": ad_host,
                 "inspected_with_pureline_ca": ad_inspected,
                 "pin_reject_1": ad_fail1,
                 "after_promotion_system_ca": ad_after,
@@ -525,18 +524,22 @@ def run_staging_integration(mode="staging"):
             token = (B / "modal-client/relay.token").read_text().strip()
             video_port = env["PURELINE_VIDEO_PORT"] if mode == "staging" else "18240"
 
-            def video_counts():
-                answer = subprocess.run(["curl", "-fsS", "--max-time", "5", "--retry", "5", "--retry-connrefused", "-H", "@-",
-                                         f"http://127.0.0.1:{video_port}/health"], input=f"X-Pureline-Token: {token}\n",
+            def local_status(port, path):
+                answer = subprocess.run(["curl", "-q", "--noproxy", "*", "-fsS", "--max-time", "5", "--retry", "5", "--retry-connrefused", "-H", "@-",
+                                         f"http://127.0.0.1:{port}/{path}"], input=f"X-Pureline-Token: {token}\n",
                                         capture_output=True, text=True, check=True, timeout=30)
-                return json.loads(answer.stdout)["counts"]
+                return json.loads(answer.stdout)
 
-            before = video_counts()
+            relay_port = env["PURELINE_RELAY_PORT"] if mode == "staging" else "18220"
+            identity = local_status(int(relay_port), "engine")
+            assert identity["app"] == json.loads((R / "runtime-manifest.json").read_text())["gpu_app"]
+            report["engine"] = identity["engine"]
+            before = local_status(video_port, "health")["counts"]
             base = "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/"
             _, _, playlist, _ = fetch_full(proxy, base + "prog_index.m3u8", ca=ca)
             name = next(x for x in playlist.decode().splitlines() if x.endswith(".ts"))
             status, _, clip, ms = fetch_full(proxy, base + name, ca=ca)
-            after = video_counts()
+            after = local_status(video_port, "health")["counts"]
             report["app_video"] = {"bytes": len(clip), "ms": ms, "segments": after.get("ts_segments", 0) - before.get("ts_segments", 0)}
             assert status == 200 and len(clip) % 188 == 0 and report["app_video"]["segments"] >= 1, report["app_video"]
 

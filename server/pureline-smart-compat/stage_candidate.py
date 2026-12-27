@@ -16,7 +16,7 @@ REL = B / "releases" / NAME
 WORK = B / "modal-client/v21-refused-20261227"
 SMART = ["tls-compatibility.json", "cloudflare-do-not-inspect.json", "unfiltered-apps.json", "tls_compatibility.py", "network_policy.py",
          "company-families.json", "build_cloudflare_catalog.py", "pureline-catalog.service", "pureline-catalog.timer",
-         "refused_addresses.py", "refusal_store.py", "opening_store.py",
+         "recover_release.py", "refused_addresses.py", "refusal_store.py", "opening_store.py",
          "production.toml", "transport_diagnostics_v3.py", "modal_addon.py", "pureline_health.py",
          "downstream/pureline_addon_candidate.py", "downstream/pureline_addon_v2.py",
          "downstream/http_input.py", "downstream/modal_pipe_worker.py"]

@@ -55,6 +55,79 @@ class Connections(unittest.TestCase):
         self.network.client_connected(client)
         return handler, task
 
+    def test_default_tls_and_quic_boundaries(self):
+        from aioquic.quic.configuration import QuicConfiguration
+        from aioquic.quic.connection import QuicConnection
+        from mitmproxy.addons.next_layer import NextLayer
+        from mitmproxy.proxy.layers.tls import ServerTLSLayer
+
+        opts = options.Options()
+        opts.add_option("pureline_http3_mode", str, "tcp", "test")
+        opts.add_option("pureline_quic_fast_reject", bool, True, "test")
+        self.enterContext(patch.object(network_policy.ctx, "options", opts, create=True))
+        device_addon.ctx.master.addons["nextlayer"] = NextLayer()
+        device_addon.ctx.master.event_loop = SimpleNamespace(time=lambda: 0)
+        host = "appstoreconnect.apple.com"
+        self.network.tls_compat.observe(host, ["8.8.8.8"])
+
+        def route(name, source="10.0.0.2", target="8.8.8.8", *, ech=False, udp=False):
+            client = connection.Client(peername=(source, 1234), sockname=("127.0.0.1", 443),
+                                       transport_protocol="udp" if udp else "tcp")
+            context = Context(client, opts)
+            context.server.address = (target, 443)
+            device_addon.TransparentProxy(context)
+            if udp:
+                quic = QuicConnection(configuration=QuicConfiguration(is_client=True, server_name=name,
+                                                                      alpn_protocols=["h3"]))
+                quic.connect(context.server.address, now=0)
+                data = quic.datagrams_to_send(now=0)[0][0]
+            else:
+                peer = SSL.Connection(SSL.Context(SSL.TLS_CLIENT_METHOD), None)
+                peer.set_connect_state()
+                peer.set_alpn_protos([b"h2"])
+                if name:
+                    peer.set_tlsext_host_name(name.encode())
+                with self.assertRaises(SSL.WantReadError):
+                    peer.do_handshake()
+                data = peer.bio_read(16384)
+                if ech:
+                    # Append an opaque ECH extension to the real outer ClientHello.
+                    raw = bytearray(data)
+                    offset = 43 + 1 + raw[43]
+                    offset += 2 + int.from_bytes(raw[offset:offset + 2])
+                    offset += 1 + raw[offset]
+                    outer = bytes.fromhex("0000010001010020") + bytes(32) + b"\x00\x20" + bytes(32)
+                    extension = b"\xfe\x0d" + len(outer).to_bytes(2) + outer
+                    for pos, size in ((3, 2), (6, 3), (offset, 2)):
+                        length = int.from_bytes(raw[pos:pos + size]) + len(extension)
+                        raw[pos:pos + size] = length.to_bytes(size)
+                    data = bytes(raw) + extension
+            layer = SimpleNamespace(context=context, layer=None, data_client=lambda: data, data_server=lambda: b"")
+            self.network.next_layer(layer)
+            return layer.layer
+
+        inspected = route(host)
+        self.assertIsInstance(inspected, ServerTLSLayer)
+        context = inspected.context
+        context.client.alpn = b"h2"
+        context.client.timestamp_tls_setup = 1
+        h2 = SimpleNamespace(context=context, layer=None, data_client=lambda: b"PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n",
+                             data_server=lambda: b"")
+        self.network.next_layer(h2)
+        from mitmproxy.proxy.layers.http import HttpLayer
+        self.assertIsInstance(h2.layer, HttpLayer)
+        context = route(host).context
+        context.client.sni = host
+        self.assertTrue(self.network.tls_compat.failure(SimpleNamespace(conn=context.client, context=context), "unknown_ca"))
+        for name in (None, "unknown.example", "music.apple.com", host):
+            with self.subTest(name=name):
+                for sni in (name, name.upper() + "." if name else None):
+                    self.assertIsInstance(route(sni), network_policy.TCPLayer if name == host else ServerTLSLayer)
+                    self.assertIsInstance(route(sni, source="10.0.0.3"), ServerTLSLayer)
+                    self.assertIsInstance(route(sni, target="1.1.1.1"), ServerTLSLayer)
+                    self.assertIsInstance(route(sni, udp=True), network_policy.RefuseQuicLayer)
+                    self.assertIsInstance(route(sni, ech=True), (ServerTLSLayer, network_policy.DeniedStreamLayer))
+
     def test_only_drained_certificate_flight_counts_as_one_silent_refusal(self):
         key, leaf = certs.create_ca("Test", "Local", 2048)
         for version, host in ((SSL.TLS1_2_VERSION, "i.instagram.com"), (SSL.TLS1_3_VERSION, "claude.ai")):

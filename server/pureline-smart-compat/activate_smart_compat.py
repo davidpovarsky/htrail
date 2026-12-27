@@ -24,7 +24,10 @@ manifest = json.loads((REL / "runtime-manifest.json").read_text())["identity"]
 staging = json.loads((S / "staging-receipt.json").read_text())
 assert staging["passed"] and staging["integration"]["manifest"] == manifest
 
-# A second run would overwrite the saved configuration with the new one.
+engine = staging["integration"]["engine"]
+if not isinstance(engine, str) or not re.fullmatch("[0-9a-f]{64}", engine):
+    raise RuntimeError("staged engine fingerprint missing")
+
 assert "20261227-v21-refused" not in M.read_text(), "already active"
 assert f"releases/{PREV.name}/" in M.read_text(), f"this release only follows {PREV.name}"
 if not re.search(r"(?m)^ExecStart=\S+ -B " + re.escape(str(PREV / "modal_relay.py")) + r"$", R.read_text()):
@@ -33,6 +36,7 @@ assert (S / "images-receipt.json").exists(), "run check_images.py on this releas
 assert json.loads((S / "images-receipt.json").read_text()) == {"passed": True, "manifest": manifest}
 BACK.mkdir(parents=True, exist_ok=True)
 os.chmod(BACK, 0o700)
+BACK = pathlib.Path(tempfile.mkdtemp(dir=BACK, prefix="attempt-"))
 
 def prepare_state():
     # A release switch must never replace or recursively chown an existing state tree.
@@ -59,12 +63,17 @@ def sha(p):
 
 def install_atomic(src_bytes, dst):
     fd, name = tempfile.mkstemp(dir=dst.parent, prefix=".pureline-smart-")
-    with os.fdopen(fd, "wb") as f:
-        f.write(src_bytes)
-        f.flush()
-        os.fsync(f.fileno())
-    os.chmod(name, 0o644)
-    os.replace(name, dst)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            if f.write(src_bytes) != len(src_bytes):
+                raise OSError("short unit write")
+            f.flush()
+            os.fchmod(f.fileno(), 0o644)
+            os.fsync(f.fileno())
+        os.replace(name, dst)
+    finally:
+        pathlib.Path(name).unlink(missing_ok=True)
+
 
 def status(unit):
     out = subprocess.check_output(
@@ -94,6 +103,7 @@ After=pureline-modal-relay.service pureline-video-gate.service pureline-devices-
 Environment=PYTHONDONTWRITEBYTECODE=1
 UnsetEnvironment=PURELINE_BATCH_CROPS PURELINE_FP16
 Environment=PURELINE_RUNTIME_MANIFEST_ID={manifest}
+Environment=PURELINE_EXPECTED_ENGINE={engine}
 Environment=PURELINE_TRANSPORT_DIAGNOSTICS_PATH=/srv/pureline-poc/diagnostics/20261227-v21-refused/transport.json
 Environment=PURELINE_OPENINGS_PATH={STATE}/openings.json
 Environment=PURELINE_REFUSED_ADDRESSES_PATH={STATE}/refused.json
@@ -165,24 +175,9 @@ WantedBy=multi-user.target
 
 timer = G.with_name("pureline-catalog.timer")
 catalog = timer.with_suffix(".service")
-saved_catalog = BACK / "catalog-state.json"
-saved_catalog.unlink(missing_ok=True)
 
 
 def install_catalog():
-    state = {}
-    for unit in (catalog, timer):
-        if unit.is_symlink():
-            raise RuntimeError("unexpected catalog unit link")
-        if unit.exists():
-            (BACK / unit.name).write_bytes(unit.read_bytes())
-            state[unit.name] = {kind: subprocess.run(["systemctl", "is-" + kind, "--quiet", unit.name],
-                                                     timeout=15).returncode == 0 for kind in ("active", "enabled")}
-    saved_catalog.write_text(json.dumps(state))
-    if timer.name in state:
-        run(["systemctl", "stop", timer.name], 30)
-    if catalog.name in state:
-        run(["systemctl", "stop", catalog.name], 30)
     for unit in (catalog, timer):
         install_atomic((REL / unit.name).read_bytes(), unit)
     run(["systemctl", "daemon-reload"], 15)
@@ -212,78 +207,63 @@ def entrance():
 
 if previous_gate is not None:
     (BACK / "previous-gate.service").write_bytes(previous_gate)
-else:
-    (BACK / "previous-gate.service").unlink(missing_ok=True)
 (BACK / "proposed-pureline.conf").write_bytes(proposed_main)
 (BACK / "proposed-relay.conf").write_bytes(proposed_relay)
 
-# Write standalone rollback helper
-rollback_script = """#!/usr/bin/env python3
-\"\"\"Restore the previous release's systemd drop-ins and restart services.\"\"\"
-import json, os, pathlib, subprocess, tempfile, time
-BACK = pathlib.Path("/srv/pureline-poc/rollback/20261227-v21-refused")
-M = pathlib.Path("/etc/systemd/system/pureline-poc.service.d/90-verified-candidate.conf")
-R = pathlib.Path("/etc/systemd/system/pureline-modal-relay.service.d/90-v6-modal.conf")
-assert os.geteuid() == 0
-def install(src, dst):
-    fd, name = tempfile.mkstemp(dir=dst.parent, prefix=".pureline-rb-")
-    with os.fdopen(fd, "wb") as f:
-        f.write(src.read_bytes()); f.flush(); os.fsync(f.fileno())
-    os.chmod(name, 0o644); os.replace(name, dst)
-release = pathlib.Path("/srv/pureline-poc/releases/20261227-v21-refused")
-join = pathlib.Path("/etc/systemd/system/pureline-devices-join.service")
-saved_catalog = BACK / "catalog-state.json"
-if (BACK / "previous-join.caddy").exists():
-    subprocess.check_call(["/usr/bin/python3", "-B", str(release / "open_choices.py"), "close"])
-# The saved Caddy block can already expose choices. Hold enrollment closed across the proxy restart.
-subprocess.check_call(["systemctl", "stop", join.name])
-install(BACK / "rollback-join.service", join)
-install(BACK / "previous-relay.conf", R)
-install(BACK / "previous-pureline.conf", M)
-gate = pathlib.Path("/etc/systemd/system/pureline-video-gate.service")
-if (BACK / "previous-gate.service").exists():
-    install(BACK / "previous-gate.service", gate)
-else:
-    subprocess.run(["systemctl", "disable", "--now", gate.name])
-    gate.unlink(missing_ok=True)
-subprocess.check_call(["systemctl", "daemon-reload"])
-if gate.exists():
-    subprocess.check_call(["systemctl", "restart", gate.name])
-subprocess.check_call(["systemctl", "restart", "pureline-modal-relay.service"])
-subprocess.check_call(["systemctl", "restart", "pureline-poc.service"])
-subprocess.check_call(["systemctl", "start", join.name])
-for url in ("http://127.0.0.1:18260/v1/apps", "https://PUBLIC_HOST/v1/apps"):
-    for attempt in range(15):
-        result = subprocess.run(["curl", "-q", "--noproxy", "*", "-s", "-o", "/dev/null", "-w", "%{http_code}",
-                                 "--max-time", "10", url], capture_output=True, text=True)
-        if not result.returncode and result.stdout == "401":
-            break
-        time.sleep(1)
-    else:
-        raise SystemExit("rollback app route unavailable")
-if saved_catalog.exists():
-    state = json.loads(saved_catalog.read_text())
-    for name in ("pureline-catalog.timer", "pureline-catalog.service"):
-        unit = join.with_name(name)
-        if unit.exists():
-            subprocess.check_call(["systemctl", "stop", name])
-            if name.endswith(".timer"):
-                subprocess.check_call(["systemctl", "disable", name])
-        if name in state:
-            install(BACK / name, unit)
-        else:
-            unit.unlink(missing_ok=True)
-    subprocess.check_call(["systemctl", "daemon-reload"])
-    for name, flags in state.items():
-        if flags["enabled"]:
-            subprocess.check_call(["systemctl", "enable", name])
-        if flags["active"]:
-            subprocess.check_call(["systemctl", "start", name])
-print("ROLLBACK_COMPLETE")
-"""
 rb_path = BACK / "rollback.py"
-rb_path.write_text(rollback_script.replace("PUBLIC_HOST", public_host))
-os.chmod(rb_path, 0o700)
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def prepare_recovery():
+    run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "prepare", "-", str(BACK)], 120)
+    [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "previous-join.caddy").read_text(), re.M)
+    rb_path.write_bytes((REL / "recover_release.py").read_bytes())
+    rb_path.chmod(0o700)
+    flags, files = {}, {}
+    for unit in (G, catalog, timer):
+        if unit.is_symlink():
+            raise RuntimeError("unexpected service link")
+        flags[unit.name] = {}
+        for key in ("active", "enabled"):
+            value = False
+            if unit.exists() and not (unit == catalog and key == "enabled"):
+                code = subprocess.run(["systemctl", "is-" + key, "--quiet", unit.name], timeout=15).returncode
+                if code not in (0, 3 if key == "active" else 1):
+                    raise RuntimeError("cannot determine service state")
+                value = code == 0
+            flags[unit.name][key] = value
+        if unit.exists() and unit != G:
+            (BACK / unit.name).write_bytes(unit.read_bytes())
+    try:
+        for unit, target, source in ((units[0], M, "previous-pureline.conf"), (units[1], R, "previous-relay.conf"),
+                                     (G.name, G, "previous-gate.service"), (JOIN.name, JOIN, "rollback-join.service"),
+                                     (catalog.name, catalog, catalog.name), (timer.name, timer, timer.name)):
+            staged = target.with_name("." + BACK.name + "-" + target.name)
+            saved = BACK / source
+            files[unit] = [str(target), str(staged), sha(saved) if saved.exists() else None]
+            if saved.exists():
+                install_atomic(saved.read_bytes(), staged)
+                sync(target.parent)
+        for item in BACK.iterdir():
+            sync(item)
+        sync(BACK)
+        sync(BACK.parent)
+        plan = dict(old=str(PREV), new=str(REL), host=old_host, files=files, flags=flags)
+        install_atomic(json.dumps(plan).encode(), BACK / "complete.json")
+        sync(BACK)
+    except BaseException:
+        (BACK / "complete.json").unlink(missing_ok=True)
+        for _, staged, _ in files.values():
+            pathlib.Path(staged).unlink(missing_ok=True)
+        raise
+
 
 units = ["pureline-poc.service", "pureline-modal-relay.service"]
 receipt = {
@@ -309,9 +289,13 @@ assert all(x["ActiveState"] == "active" for x in receipt["before"].values())
 assert receipt["entrance_before"]["services"] == ["active"] * 2 and receipt["entrance_before"]["without_a_token"] == "401"
 prepare_state()
 save()
-changed = False
+prepare_recovery()
 try:
-    changed = True
+    if timer.exists():
+        run(["systemctl", "disable", "--now", timer.name], 30)
+    if catalog.exists():
+        run(["systemctl", "stop", catalog.name], 30)
+    run(["systemctl", "stop", JOIN.name], 30)
     install_atomic(proposed_relay, R)
     install_atomic(proposed_main, M)
     install_atomic(proposed_gate, G)
@@ -331,13 +315,15 @@ try:
          str(S / "smart_compat_test_suite.py"), "production"], 180)
     prod = json.loads((S / "production-receipt.json").read_text())
     assert prod["passed"] and prod["integration"]["manifest"] == manifest
+    if prod["integration"]["engine"] != engine:
+        raise RuntimeError("production engine differs from staging")
     receipt["production_checks"] = prod
     receipt["after"] = {u: status(u) for u in units}
     assert all(x["ActiveState"] == "active" and x["NRestarts"] == "0" for x in receipt["after"].values())
     assert all(receipt["before"][u]["MainPID"] != receipt["after"][u]["MainPID"] for u in units)
     receipt["state"] = "opening-choices"
     save()
-    run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host], 600)
+    run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "open", public_host, str(BACK)], 600)
     receipt["entrance_after"] = entrance()
     if receipt["entrance_after"] != receipt["entrance_before"] or JOIN.read_text() != expected_join:
         raise RuntimeError("unexpected device entrance change")
@@ -350,15 +336,17 @@ try:
     save()
 except BaseException as e:
     receipt["error"] = f"{type(e).__name__}: {str(e)[:300]}"
-    if changed:
-        try:
-            run(["/usr/bin/python3", "-B", str(rb_path)], 650)
-            receipt["after"] = {u: status(u) for u in units}
-            receipt["state"] = "rolled_back" if all(x["ActiveState"] == "active" for x in receipt["after"].values()) else "rollback_incomplete"
-        except Exception as x:
-            receipt["state"] = "rollback_failed"
-            receipt["rollback_error"] = f"{type(x).__name__}: {str(x)[:200]}"
-    save()
+    try:
+        run(["/usr/bin/python3", "-B", str(rb_path)], 1200)
+        receipt["state"] = "rolled_back"
+    except Exception as x:
+        receipt["state"] = "rollback_incomplete"
+        receipt["resume"] = f"python3 -B {rb_path}"
+        receipt["rollback_error"] = type(x).__name__
+    try:
+        save()
+    except OSError:
+        receipt["receipt_write_failed"] = True
     print(json.dumps(receipt, indent=2), flush=True)
     sys.exit(1)
 

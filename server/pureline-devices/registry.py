@@ -311,7 +311,8 @@ class Levels:
                 rows = self.db.execute("SELECT d.address,p.level,d.undecided,d.id,d.choice_version,p.id,p.choice_version,d.token"
                                        " FROM devices d JOIN people p ON p.id=d.person")
                 for address, level, start, device, dv, person, pv, token in rows:
-                    enrollments[address] = enrollment_id(device, token)
+                    stamp = ("enrollment", device, token)
+                    enrollments[address] = cache[stamp] = self.cache.get(stamp) or enrollment_id(device, token)
                     fresh[address], undecided[address] = level, start
                     own = self.owner_choices(cache, "device", device, dv)
                     managed = self.owner_choices(cache, "person", person, pv)
@@ -322,7 +323,8 @@ class Levels:
                 rows = self.db.execute("SELECT d.address,p.level,d.id,d.token FROM devices d JOIN people p ON p.id=d.person")
                 for address, level, device, token in rows:
                     fresh[address] = level
-                    enrollments[address] = enrollment_id(device, token)
+                    stamp = ("enrollment", device, token)
+                    enrollments[address] = cache[stamp] = self.cache.get(stamp) or enrollment_id(device, token)
                 undecided = dict.fromkeys(fresh, "today")
                 has_choices = False
         if self.file_identity() != identity:

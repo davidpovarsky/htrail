@@ -2,6 +2,13 @@
 
 This is the living project record for useful discoveries, decisions and remaining work. Keep it concise and evidence based; detailed execution history belongs in the linked validation reports.
 
+## Device registry follow-up — 27 December 2026
+
+- [ ] Move SQLite reads for new connections, the watcher and health to one worker. The 10 ms
+  busy timeout leaves filesystem latency and full scans on the proxy loop. Coalesce refreshes,
+  publish a complete snapshot together, and hold or refuse clients awaiting a confirmed identity.
+  Keep disconnects on the loop. Test registry replacement, lock contention and address reuse.
+
 ## Video follow-up — 27 December 2026
 
 - [ ] Verify representation identity when a cross-origin viewer is unreadable. The same address and duration

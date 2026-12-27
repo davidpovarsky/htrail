@@ -83,21 +83,26 @@ def read_rows(folder, name, today, host_name, kinds):
         return {}, False
     if not isinstance(rows, dict) or len(rows) > MAX_ROWS:
         raise ValueError("invalid refusals file")
-    original = len(rows)
+    dirty = False
     for host, row in list(rows.items()):
+        if isinstance(row, dict) and "opened" in row:
+            dirty = True
+            if row.pop("opened") is not False:
+                del rows[host]
+                continue
         if (not host or host_name(host) != host or not isinstance(row, dict)
-                or row.keys() != {"first", "last", "count", "devices", "kind", "opened"}
+                or row.keys() != {"first", "last", "count", "devices", "kind"}
                 or type(row["count"]) is not int or not 1 <= row["count"] <= MAX_COUNT
                 or not (row["devices"] == "3+" or type(row["devices"]) is int and row["devices"] in (1, 2))
-                or type(row["opened"]) is not bool
                 or row["kind"] not in kinds):
             raise ValueError("invalid refusal")
         first, last = (date.fromisoformat(row[field]) for field in ("first", "last"))
         if first > last or last > today or str(first) != row["first"] or str(last) != row["last"]:
             raise ValueError("invalid refusal dates")
-        if (today - last).days >= 30:
+        if (today - last).days >= 14:
+            dirty = True
             del rows[host]
-    return rows, len(rows) != original
+    return rows, dirty
 
 
 def utc_day():
@@ -119,31 +124,34 @@ class Refusals:
         self.window, self.success_ttl = window, success_ttl
         self.pending = OrderedDict()
         self.successes = OrderedDict()
-        self.opened = OrderedDict()
+        self.retry = OrderedDict()
         self.evicted_success = {}
         self.changes = OrderedDict()
         self.devices = {}
 
     def expire(self, now):
-        for entries in (self.pending, self.successes, self.opened):
+        for entries in (self.pending, self.successes):
             while entries and next(iter(entries.values()))[0] <= now:
                 entries.popitem(last=False)
+
+    def suppressed(self, host, now):
+        return host in self.successes or self.evicted_success.get(hash(host) % MAX_KEYS, 0) > now
 
     def event(self, key, cid, kind, now):
         self.expire(now)
         host, source = key
         if kind is None:
-            if key not in self.successes and len(self.successes) >= MAX_KEYS:
+            if host not in self.successes and len(self.successes) >= MAX_KEYS:
                 old, (expires,) = self.successes.popitem(last=False)
                 # A collision can suppress a report, never turn a browser into a suspect app.
                 self.evicted_success[hash(old) % MAX_KEYS] = expires
-            remember(self.successes, key, (now + self.success_ttl,))
-            remember(self.opened, host, (now + self.success_ttl,))
+            remember(self.successes, host, (now + self.success_ttl,))
+            self.changes.pop(host, None)
             for silent in (False, True):
                 self.pending.pop((key, silent), None)
             return
         silent = kind == self.disconnect
-        if not cid or (silent and (key in self.successes or self.evicted_success.get(hash(key) % MAX_KEYS, 0) > now)):
+        if not cid or self.suppressed(host, now):
             return
         # Spare connections must never supply the second certificate alert.
         bucket = key, silent
@@ -172,12 +180,24 @@ class Refusals:
         today = today or utc_day()
         with lock:
             self.expire(now)
-            changes, self.changes = self.changes, OrderedDict()
+            # Only the worker owns the retry batch. Keep it until replacement succeeds.
+            for host, change in self.changes.items():
+                old = self.retry.pop(host, None)
+                if old:
+                    change["first"] = min(old["first"], change["first"])
+                    change["count"] = min(MAX_COUNT, change["count"] + old["count"])
+                    change["sources"] = set(list(change["sources"] | old["sources"])[:3])
+                self.retry[host] = change
+                if len(self.retry) > MAX_ROWS:
+                    self.retry.popitem(last=False)
+            self.changes.clear()
         with directory(self.path) as folder:
             rows, dirty = read_rows(folder, self.path.name, today, self.host_name, self.thresholds)
             devices = {h: self.devices.get(h, set()) for h in rows}
-            for host, change in changes.items():
-                row = rows.setdefault(host, dict(first=change["first"], count=0, opened=False, devices=1))
+            for host, change in self.retry.items():
+                if (today - date.fromisoformat(change["last"])).days >= 14:
+                    continue
+                row = rows.setdefault(host, dict(first=change["first"], count=0, devices=1))
                 sources = devices.setdefault(host, set())
                 for source in change["sources"]:
                     if len(sources) < 3:
@@ -189,11 +209,13 @@ class Refusals:
                            kind=change["kind"])
                 dirty = True
             with lock:
-                for host, row in rows.items():
-                    if host in self.opened and not row["opened"]:
-                        row["opened"] = dirty = True
+                for host in list(rows):
+                    if self.suppressed(host, now):
+                        del rows[host]
+                        dirty = True
             while len(rows) > MAX_ROWS:
                 del rows[min(rows, key=lambda h: rows[h]["last"])]
             if dirty:
                 write_private(folder, self.path.name, rows)
+            self.retry.clear()
             self.devices = {h: devices[h] for h in rows}

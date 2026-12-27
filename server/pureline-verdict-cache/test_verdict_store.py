@@ -44,6 +44,54 @@ class Store(unittest.IsolatedAsyncioTestCase):
         db.close()
         return rows
 
+    async def test_wal_is_counted_and_low_space_suspends_only_writes(self):
+        import threading
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from verdict_store import MIN_FREE, JOURNAL_LIMIT
+        store = self.open()
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+        self.assertEqual(store.db.execute("PRAGMA journal_size_limit").fetchone()[0], JOURNAL_LIMIT)
+        files = [Path(str(self.path) + suffix) for suffix in ("", "-wal", "-shm")]
+        self.assertGreater(files[1].stat().st_size, 0)
+        self.assertEqual(store.metrics["disk_bytes"], sum(p.stat().st_blocks * 512 for p in files))
+        loop_thread = threading.get_ident()
+        def low(path):
+            self.assertNotEqual(loop_thread, threading.get_ident())
+            return SimpleNamespace(free=MIN_FREE - 1)
+        self.day += 1
+        store.next_space_check = 0
+        with patch("verdict_store.shutil.disk_usage", side_effect=low) as usage:
+            for _ in range(2):
+                store.put("e", b"new", "image/jpeg", answer(b"new"))
+                self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+                self.assertIsNone(await store.get("e", b"new", "image/jpeg"))
+            self.assertEqual(usage.call_count, 1)
+            self.assertEqual(self.raw("SELECT day FROM verdicts"), [(100,)])
+            self.assertEqual(store.metrics["errors"], 0)
+        store.next_space_check = 0
+        store.put("e", b"new", "image/jpeg", answer(b"new"))
+        self.assertTrue(await store.get("e", b"new", "image/jpeg"))
+
+    async def test_low_space_startup_avoids_creation_and_reads_existing_rows(self):
+        from unittest.mock import patch
+        with patch("verdict_store.shutil.disk_usage") as usage:
+            usage.return_value.free = 0
+            store = self.open()
+            store.put("e", IMAGE, "image/jpeg", answer())
+            self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
+            self.assertFalse(self.path.parent.exists())
+        store.next_space_check = 0
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertTrue(await store.get("e", IMAGE, "image/jpeg"))
+        store.close()
+        with patch("verdict_store.shutil.disk_usage") as usage:
+            usage.return_value.free = 0
+            reader = self.open()
+            self.assertTrue(await reader.get("e", IMAGE, "image/jpeg"))
+            self.assertTrue(reader.read_only)
+
     async def test_answer_survives_a_restart(self):
         store = self.open()
         self.assertIsNone(await store.get("engine-1", IMAGE, "image/jpeg"))
