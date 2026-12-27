@@ -149,6 +149,21 @@ class BoundedProcessPool:
             await self.close()
             raise
 
+    def _pop_cached(self, key):
+        entry = self.cache.pop(key)
+        if (isinstance(entry, tuple) and len(entry) == 4
+                and type(entry[0]) in (int, float) and type(entry[1]) is int
+                and isinstance(entry[2], bytes) and len(entry[2]) == entry[1]
+                and isinstance(entry[3], tuple) and entry[3][:2] == (key, entry[0])):
+            self.cache_bytes -= entry[1]
+        else:
+            # A damaged size cannot tell us how many bytes were originally charged.
+            self.cache_bytes = sum(len(row[2]) for row in self.cache.values()
+                                   if isinstance(row, tuple) and len(row) >= 3 and isinstance(row[2], bytes))
+            entry = None
+        self.metrics["parent_cache_bytes"] = self.cache_bytes
+        return entry
+
     async def inspect(self, content, mime_type, *, timeout=None):
         if not self.coalesce:
             return await self._inspect_once(content, mime_type, timeout=timeout)
@@ -170,24 +185,24 @@ class BoundedProcessPool:
         # Content identity, MIME and this immutable pool/runtime instance form
         # the key. URLs, validators and client-supplied hashes are never trusted.
         key = (hashlib.sha256(content).digest(), mime_type.lower().strip())
-        cached = self.cache.pop(key, None)
+        cached = self._pop_cached(key) if key in self.cache else None
         if cached is not None:
             expires, size, value, integrity = cached
             # Valid JSON can still be a damaged verdict or belong to another cache key.
             result = None
-            if (expires > time.monotonic() and len(value) == size
+            if (expires > time.monotonic()
                     and integrity == (key, expires, hashlib.sha256(value).digest())):
                 result = json.loads(value)
             if result is not None and expires > time.monotonic():
                 self.cache[key] = cached
+                self.cache_bytes += size
+                self.metrics["parent_cache_bytes"] = self.cache_bytes
                 check_deadline()
                 self.metrics["parent_cache_hits"] += 1
                 result["cache_hit"] = True
                 result["pureline_timings"] = {"pool_wait_ms": 0, "worker_ms": 0,
                                                "cache_state": "parent-hit"}
                 return result
-            self.cache_bytes -= size
-            self.metrics["parent_cache_bytes"] = self.cache_bytes
         check_deadline()
         shared = self.inflight.get(key)
         while shared is not None and shared.subscribers == 0:
@@ -250,8 +265,7 @@ class BoundedProcessPool:
             return
         while self.cache and (self.cache_bytes + size > self.cache_limit
                               or len(self.cache) >= self.cache_entries):
-            _, (_, removed, _, _) = self.cache.popitem(last=False)
-            self.cache_bytes -= removed
+            self._pop_cached(next(iter(self.cache)))
             self.metrics["parent_cache_evictions"] += 1
         expires = time.monotonic() + self.cache_seconds
         integrity = (key, expires, hashlib.sha256(encoded).digest())

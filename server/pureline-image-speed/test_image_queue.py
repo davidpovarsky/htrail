@@ -44,6 +44,33 @@ class Queue(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(worker.exchange.await_count, 4)
         self.assertEqual(pool.cache_bytes, sum(entry[1] for entry in pool.cache.values()))
 
+    async def test_damaged_record_cannot_bypass_the_cache_byte_limit(self):
+        for damage in ("size", "truncated", "expiry", "payload"):
+            for removal in ("lookup", "eviction"):
+                with self.subTest(damage=damage, removal=removal):
+                    pool = BoundedProcessPool((), workers=1, result_cache_bytes=350)
+                    self.addAsyncCleanup(pool.close)
+                    worker = pool.workers[0]
+                    second = b"a" if removal == "lookup" else b"b"
+                    worker.exchange = AsyncMock(side_effect=[verdict(b"a"), verdict(second), verdict(b"c")])
+                    await pool.inspect(b"a", "image/png")
+                    key, = pool.cache
+                    expires, size, value, integrity = pool.cache[key]
+                    pool.cache[key] = {
+                        "size": (expires, 9999, value, integrity),
+                        "truncated": (expires, size, value),
+                        "expiry": (None, size, value, integrity),
+                        "payload": (expires, size, None, integrity),
+                    }[damage]
+                    await pool.inspect(second, "image/png")
+                    await pool.inspect(b"c", "image/png")
+                    self.assertEqual(worker.exchange.await_count, 3)
+                    self.assertEqual(len(pool.cache), 1)
+                    actual = sum(len(entry[2]) for entry in pool.cache.values())
+                    self.assertEqual(pool.cache_bytes, actual)
+                    self.assertEqual(pool.metrics["parent_cache_bytes"], actual)
+                    self.assertLessEqual(actual, pool.cache_limit)
+
     async def test_memory_eviction_keeps_new_verdict_and_correct_byte_count(self):
         pool = BoundedProcessPool((), workers=1, result_cache_entries=1)
         self.addAsyncCleanup(pool.close)

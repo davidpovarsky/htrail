@@ -4,6 +4,14 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep damaged verdict records within the memory limit (not live)
+
+- Lookup and eviction trusted a damaged byte count or raised on a truncated record. The resulting
+  undercount let the cache exceed its byte limit.
+- `server/pureline-image-speed/downstream/process_pool.py` discards malformed records and recounts
+  remaining payload bytes on damage. Preserve oldest-first eviction and all existing limits.
+- `test_image_queue.py` checks damaged sizes, missing fields, expiry and payload on lookup and eviction.
+
 ## 2026-12-27 — Keep eviction working with the verdict integrity field (not live)
 
 - The preceding in-memory check added a fourth field. Eviction in
