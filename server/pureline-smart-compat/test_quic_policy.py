@@ -1,10 +1,11 @@
 """Local transport checks with the same selector order as the TCP-only proxy."""
 from contextlib import suppress
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from mitmproxy import connection, ctx, options
 from mitmproxy.addons.next_layer import NextLayer
@@ -14,6 +15,7 @@ from mitmproxy.proxy.layers.modes import TransparentProxy
 
 sys.path.append(str(Path(__file__).resolve().parents[2] / "deploy/pureline-wireguard-20261128"))
 import network_policy
+from transport_diagnostics_v3 import TransportDiagnostics
 
 
 class QuicPolicyTests(unittest.TestCase):
@@ -55,3 +57,49 @@ class QuicPolicyTests(unittest.TestCase):
             selected = self.select(b"\xc0\x00\x00\x00\x01" + bytes(1195))
         self.assertIsInstance(selected, network_policy.DeniedDatagramLayer)
         self.assertEqual([type(c) for c in selected.handle_event(events.Start())], [commands.CloseConnection])
+
+    def dispatch(self, packet, peer="::1"):
+        selected = self.select(packet, peer)
+        client = selected.context.client
+        output = list(selected.handle_event(events.Start()))
+        output.extend(selected.handle_event(events.DataReceived(client, packet)))
+        self.assertTrue(all(c.connection is client for c in output))
+        self.assertEqual(list(selected.handle_event(events.DataReceived(client, packet))), [])
+        return [type(c) for c in output]
+
+    def test_refusal_builder_failure_only_closes_and_does_not_log_the_exception(self):
+        from check_quic_fallback import client_packet
+        _, packet = client_packet()
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "counts.json"
+            self.master.addons["transportdiagnostics"] = diagnostics = TransportDiagnostics(target)
+            with patch("pureline_quic_fallback.refuse_initial", side_effect=RuntimeError("sensitive.invalid")):
+                self.assertEqual(self.dispatch(packet), [commands.CloseConnection])
+            diagnostics.done()
+            counts = target.read_text()
+            self.assertIn("quic_refusal_failed_denied", counts)
+            self.assertNotIn("sensitive.invalid", counts)
+            self.assertNotIn("::1", counts)
+
+    def test_broken_diagnostics_do_not_swallow_refusal_or_close(self):
+        from check_quic_fallback import client_packet
+        _, packet = client_packet()
+        self.master.addons["transportdiagnostics"] = Mock()
+        self.master.addons["transportdiagnostics"].mark.side_effect = RuntimeError
+        self.assertEqual(self.dispatch(packet), [commands.SendData, commands.CloseConnection])
+
+    def test_invalid_previous_counts_recover_and_distinguish_client_families(self):
+        from check_quic_fallback import client_packet
+        _, packet = client_packet()
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "counts.json"
+            target.write_text("[]")
+            self.master.addons["transportdiagnostics"] = diagnostics = TransportDiagnostics(target)
+            for peer in ("127.0.0.1", "::1"):
+                self.assertEqual(self.dispatch(packet, peer), [commands.SendData, commands.CloseConnection])
+            diagnostics.done()
+            counts = target.read_text()
+            for family in ("ipv4", "ipv6"):
+                self.assertIn("quic_connection_refused|unknown|" + family, counts)
+            for private in ("127.0.0.1", "::1", "example.com"):
+                self.assertNotIn(private, counts)

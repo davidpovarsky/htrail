@@ -230,7 +230,8 @@ class TransportDiagnostics:
             if self.target.exists():
                 try:
                     current = json.loads(self.target.read_text())
-                    if current.get("epoch_id") != self.epoch_id and current.get("started_unix", 0) > self.started:
+                    if (isinstance(current, dict) and current.get("epoch_id") != self.epoch_id
+                            and current.get("started_unix", 0) > self.started):
                         return
                 except (ValueError, OSError, TypeError):
                     pass

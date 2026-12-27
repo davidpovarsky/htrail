@@ -99,7 +99,8 @@ with release_lock(B):
                           ("pureline-video-apps", APPS), ("pureline-verdict-cache", MEMORY), ("pureline-devices", devices)):
         for name in names:
             copy_source(src / folder / name, REL / name)
-    shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128/wireguard_lifecycle.py", REL / "wireguard_lifecycle.py")
+    for name in ("wireguard_lifecycle.py", "pureline_quic_fallback.py"):
+        shutil.copyfile(src.parent / "deploy/pureline-wireguard-20261128" / name, REL / name)
     for name in blocks:
         shutil.copyfile(join / name, REL / name)
     for p in [REL, *REL.rglob("*")]:

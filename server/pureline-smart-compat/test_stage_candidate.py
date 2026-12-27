@@ -237,3 +237,12 @@ class Staging(unittest.TestCase):
             name = str(path.relative_to(self.devices))
             self.assertEqual((release / name).read_bytes(), path.read_bytes())
             self.assertEqual(manifest["files"][name], hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def test_quic_refusal_is_taken_from_source_even_when_previous_release_is_stale(self):
+        name = "pureline_quic_fallback.py"
+        (self.old / name).write_text("# stale")
+        release = self.stage()
+        source = (self.join.parent / "pureline-wireguard-20261128" / name).read_bytes()
+        self.assertEqual((release / name).read_bytes(), source)
+        manifest = json.loads((release / "runtime-manifest.json").read_text())
+        self.assertEqual(manifest["files"][name], hashlib.sha256(source).hexdigest())

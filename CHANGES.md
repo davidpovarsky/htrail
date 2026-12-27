@@ -4,6 +4,17 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Keep QUIC refusal independent of diagnostics and stage the current helper (NOT live)
+
+- **Was** an exception while preparing or recording the reply skipped the client close. Even a previous
+  diagnostics file containing a JSON list stopped replies. Staging inherited the previous helper unchanged.
+- **Changed** `pureline_quic_fallback.py` closes even on builder failure, sends a valid refusal before
+  telemetry and records only fixed outcomes and IP family. Transport v3 recovers from a non-object snapshot.
+  `stage_candidate.py` copies the reviewed helper alongside the WireGuard lifecycle code before hashing.
+- **Must not break** at most one bounded reply, no upstream traffic or raw error data, newer epochs protected.
+- **Tests** `test_quic_policy.py` injects both failures and a damaged snapshot. `test_stage_candidate.py`
+  verifies stale helper replacement and its manifest digest.
+
 ## 2026-12-27 — Close UDP on transport selection failures (NOT live)
 
 - **Was** mitmproxy continued after an addon exception with a partially selected layer, including raw UDP.

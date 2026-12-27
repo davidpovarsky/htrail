@@ -17,6 +17,7 @@ from aioquic.quic.packet import pull_quic_header, QuicPacketType, QuicFrameType,
 from aioquic.quic.packet_builder import QuicPacketBuilder, QuicPacketBuilderStop
 from mitmproxy import ctx
 from mitmproxy.proxy import commands, events, layer
+from transport_diagnostics_v3 import family_of
 
 EXPECTED_AIOQUIC = {
     'quic/crypto.py':'ac1426a92a7ffd222de8a9073693bf847f653e4c88f32478026f5afd5d31356e',
@@ -72,11 +73,20 @@ class RefuseQuicLayer(layer.Layer):
     def _handle_event(self, event):
         if isinstance(event, events.DataReceived) and event.connection == self.context.client and not self.responded:
             self.responded = True
-            packet = refuse_initial(event.data)
-            telemetry = ctx.master.addons.get('transportdiagnostics')
-            if telemetry is not None:
-                telemetry.mark('policy_decision', transport='quic', stage='handshake',
-                    category='quic_connection_refused' if packet else 'invalid_quic_initial_denied')
+            try:
+                packet = refuse_initial(event.data)
+                category = "quic_connection_refused" if packet else "invalid_quic_initial_denied"
+            except Exception:
+                packet = None
+                category = "quic_refusal_failed_denied"
             if packet:
                 yield commands.SendData(self.context.client, packet)
             yield commands.CloseConnection(self.context.client)
+            # A diagnostics outage must never strand the client waiting for a reply.
+            try:
+                telemetry = ctx.master.addons.get("transportdiagnostics")
+                if telemetry is not None:
+                    telemetry.mark("policy_decision", transport="quic", stage="handshake",
+                                   category=category, family=family_of(self.context.client))
+            except Exception:
+                pass
