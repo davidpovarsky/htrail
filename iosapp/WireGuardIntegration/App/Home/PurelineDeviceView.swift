@@ -2,20 +2,15 @@ import SwiftUI
 
 struct PurelineDeviceView<Settings: View>: View {
     @ObservedObject private var coordinator: PurelineVPNCoordinator
-    private let onLocalConnect: (() -> Void)?
     private let onDisconnect: (() -> Void)?
-    private let localPreflightBusy: Bool
     private let tools: AnyView?
     private let settings: () -> Settings
     @State private var confirmingOff = false
 
-    init(coordinator: PurelineVPNCoordinator, onLocalConnect: (() -> Void)?,
-         onDisconnect: (() -> Void)?, localPreflightBusy: Bool, tools: AnyView? = nil,
+    init(coordinator: PurelineVPNCoordinator, onDisconnect: (() -> Void)?, tools: AnyView? = nil,
          @ViewBuilder settings: @escaping () -> Settings) {
         self.coordinator = coordinator
-        self.onLocalConnect = onLocalConnect
         self.onDisconnect = onDisconnect
-        self.localPreflightBusy = localPreflightBusy
         self.tools = tools
         self.settings = settings
     }
@@ -104,22 +99,15 @@ struct PurelineDeviceView<Settings: View>: View {
                 .disabled(!canConnect)
                 .accessibilityIdentifier("pureline.device.toggle")
         }
-        if localPreflightBusy { ProgressView(PurelineL10n.text("Checking local setup…")) }
     }
 
     private var canConnect: Bool {
         if coordinator.previewName != nil { return true }
-        guard PurelineVPNCoordinator.supportsTunnel, !localPreflightBusy else { return false }
-        return coordinator.selectedMode == .remote ? coordinator.remoteProfile != nil
-            : PurelineVPNCoordinator.supportsLocalFiltering && onLocalConnect != nil
+        return PurelineVPNCoordinator.supportsTunnel && coordinator.remoteProfile != nil
     }
 
     private func connect() {
-        if coordinator.previewName != nil || coordinator.selectedMode == .remote {
-            coordinator.requestConnection(coordinator.selectedMode)
-        } else {
-            onLocalConnect?()
-        }
+        coordinator.requestConnection(.remote)
     }
 
     private func disconnect() {

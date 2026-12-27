@@ -27,9 +27,7 @@ struct PurelineHelpView: View {
             }
             Section(PurelineL10n.text("Worth trying")) {
                 Text(PurelineL10n.text("Turn filtering off and on again."))
-                if coordinator.selectedMode == .remote {
-                    Text(PurelineL10n.text("Make sure the certificate is approved: Settings → General → About → Certificate Trust Settings."))
-                }
+                Text(PurelineL10n.text("Make sure the certificate is approved: Settings → General → About → Certificate Trust Settings."))
                 Text(PurelineL10n.text("Switch to another network, for example from Wi-Fi to cellular."))
             }
             Section(PurelineL10n.text("Coverage limits")) {
@@ -53,10 +51,9 @@ struct PurelineTechnicalDetailsView: View {
     var body: some View {
         Form {
             Section {
-                row("Selected mode", coordinator.selectedMode.title)
                 row("System connection", coordinator.phase.title)
                     .accessibilityIdentifier("pureline.technical.connection")
-                if coordinator.selectedMode == .remote, let endpoint = coordinator.remoteProfile?.endpoint, !endpoint.isEmpty {
+                if let endpoint = coordinator.remoteProfile?.endpoint, !endpoint.isEmpty {
                     row("Server", endpoint)
                 }
             }
@@ -67,7 +64,7 @@ struct PurelineTechnicalDetailsView: View {
                     Text(coordinator.filtering.detail).foregroundStyle(.secondary)
                 }
             }
-            if coordinator.selectedMode == .remote, coordinator.system.status(.remote) == .connected { traffic }
+            if coordinator.system.status(.remote) == .connected { traffic }
         }
         .navigationTitle(PurelineL10n.text("Technical details"))
         .navigationBarTitleDisplayMode(.inline)
