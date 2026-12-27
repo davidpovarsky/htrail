@@ -195,6 +195,25 @@ Area: `server/pureline-video/` and `server/pureline-video-apps/`.
 - Tests include `e2e_check.py` (recovery), `test_gateway.py` (delayed tail), and `test_blank.py` (H.265
   multi-slice motion and size failure). No change to models, levels, cover appearance or the default whole-video rule.
 
+## 2026-12-27: Never read a video header by halves (NOT live, prepared as v20)
+
+Area: `server/pureline-video-apps/gateway.py`.
+
+- **Was:** the gateway read a segment's header with one read. When the network delivered it in pieces, the video track was
+  not recognised, and that segment and those after it went out without a check.
+- **Changed:** it reads to the end of the range and refuses an incomplete header.
+- **Must not break:** never go back to a single `content.read(n)`. It returns what has arrived, not `n` bytes.
+- **Tests:** `test_header_arriving_in_pieces_still_hides` fails on the old code.
+
+## 2026-12-27: Activation moves the join service too (NOT live, prepared as v20)
+
+Area: `server/pureline-smart-compat/activate_smart_compat.py`.
+
+- **Was:** activating v19 left the join service on v18. It works only beside a proxy of its own release, so new devices
+  could not join and the app choices were closed until it was moved by hand.
+- **Changed:** the last activation step runs the release's `open_choices.py`, which checks the service and the public address.
+- **Must not break:** keep it last. When it fails it restores itself, and the previous proxy that returns still matches it.
+
 ## 2026-12-27: Renew the proxy's revocation list while it runs (live since 2026-12-27, v19)
 
 Area: `server/pureline-smart-compat/pureline_health.py`, `downstream/pureline_addon_candidate.py`.
