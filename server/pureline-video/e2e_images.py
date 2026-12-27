@@ -153,7 +153,7 @@ async def main():
             page.on("console", lambda m: errors.append(m.text[:150]) if m.type == "error" else None)
             await page.goto(f"http://site.test/{name}", wait_until="commit")
             red, green, start, shots = 0, [], asyncio.get_running_loop().time(), 0
-            while (now := asyncio.get_running_loop().time() - start) < (3.5 if name in ("swap", "sixty") else 2):
+            while (now := asyncio.get_running_loop().time() - start) < (3.5 if name in ("swap", "sixty", "handover") else 2):
                 try:
                     shot = await page.screenshot()
                 except Exception:   # Chrome refuses during the navigation itself
