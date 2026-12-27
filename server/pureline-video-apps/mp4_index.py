@@ -7,6 +7,10 @@ from dataclasses import dataclass, field
 from h264_blank import Unsupported
 
 CONTAINERS = {b"moov", b"trak", b"mdia", b"minf", b"stbl", b"moof", b"traf", b"mvex"}
+WITHOUT_PICTURES = {b"soun", b"text", b"sbtl", b"subt", b"clcp", b"meta", b"tmcd", b"hint", b"odsm", b"sdsm"}
+PICTURES = {b"avc1", b"avc2", b"avc3", b"avc4", b"hvc1", b"hev1", b"dvh1", b"dvhe", b"dva1", b"dvav", b"vvc1", b"vvi1",
+            b"vp08", b"vp09", b"av01", b"mp4v", b"encv", b"s263", b"h263", b"jpeg", b"mjpa", b"mjpb", b"png ",
+            b"ap4h", b"ap4x", b"apch", b"apcn", b"apcs", b"apco", b"mjp2", b"rle "}
 MAXIMUM_SAMPLES = 2_000_000
 
 
@@ -23,6 +27,7 @@ class Sample:
 class Track:
     id: int = 0
     kind: bytes = b""
+    doubt: bool = False
     codec: bytes = b""
     scale: int = 1
     prefix: int = 4
@@ -99,13 +104,14 @@ def hevc_config(track, body):
 def read_track(data, at, end):
     track, tables = Track(), {}
 
-    def walk(at, end):
+    def walk(at, end, parent):
         for kind, body, stop in children(data, at, end):
             if kind in CONTAINERS:
-                walk(body, stop)
-            else:
+                walk(body, stop, kind)
+            elif kind != b"hdlr" or parent == b"mdia":
+                # QuickTime has a second one in minf that names the data source, not the media.
                 tables[kind] = (body, stop)
-    walk(at, end)
+    walk(at, end, b"trak")
     if b"tkhd" in tables:
         at = tables[b"tkhd"][0]
         track.id = number(data, at + (20 if data[at] else 12))
@@ -114,6 +120,10 @@ def read_track(data, at, end):
         track.scale = number(data, at + (20 if data[at] else 12)) or 1
     if b"hdlr" in tables:
         track.kind = bytes(data[tables[b"hdlr"][0] + 8:tables[b"hdlr"][0] + 12])
+    if track.kind != b"vide":
+        code = bytes(data[tables[b"stsd"][0] + 12:tables[b"stsd"][0] + 16]) if b"stsd" in tables else b""
+        # Pictures under another label. The second one is the header of video media.
+        track.doubt = track.kind not in WITHOUT_PICTURES or code in PICTURES or b"vmhd" in tables
     if track.kind != b"vide" or b"stsd" not in tables:
         return track
     at, end = tables[b"stsd"]
@@ -203,6 +213,10 @@ def read_moov(data, at, end):
     for key, value in defaults.items():
         if key in tracks:
             tracks[key].defaults = value
+    # Finding no video must mean that there is none, never that a label was not understood.
+    # Beside a video track such a track is not what plays: the depth picture of an iPhone, for one.
+    if not any(t.kind == b"vide" for t in tracks.values()) and any(t.doubt for t in tracks.values()):
+        raise Unsupported("unknown track")
     return tracks
 
 

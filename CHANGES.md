@@ -4,6 +4,24 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Judge the pictures of QuickTime movies (NOT live)
+
+- **Was** every QuickTime movie, such as a .mov from an iPhone, passed the app video gate without a single check.
+  An .mp4 written with the same inner format did too.
+- **Changed** take a track's kind only from the label directly under its media box. Refuse a movie without a video
+  track when one of its tracks has an unknown kind, holds a picture format or has a video header. Beside a video track,
+  such a track doesn't stop the movie: players don't show it, and some iPhone movies have one.
+- **Why** QuickTime has a second label of the same name that describes the data source. It overwrote "video", so the
+  gate saw a file without pictures.
+- **Now refused** QuickTime movies the gate can't filter, which used to pass unchecked: ProRes HQ, Motion JPEG, PNG,
+  JPEG 2000, Animation, uncompressed, and movies with two video tracks.
+- **Must not break** sound, timecode and allowed pictures stay byte for byte.
+- **Still open** a jump inside a sound-only MP4 is refused once its start has played, as since v23. Three drafts that
+  allowed it let some pictures through unchecked, so it is fixed separately.
+- **Tests** H.264 and HEVC, table at the end, at the start and fragmented, under both names: all pictures hidden when
+  denied, the file unchanged when allowed. Rotated pictures too. A movie whose video label is unknown, empty or
+  says sound is refused, and a movie with sound only still plays.
+
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 
 - **Was** an empty fragment map could make the gateway read compressed picture bytes as a box header.

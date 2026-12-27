@@ -486,3 +486,92 @@ def test_sent_refusal_closes_the_next_piece(site, monkeypatch, ending):
             assert any(gate.limit.closed(name) for name in gate.limit.videos)
 
     drive(site, work, judge, origin)
+
+
+@pytest.mark.parametrize("codec", ["libx264", "libx265"])
+@pytest.mark.parametrize("flags", ["", "+faststart", "+frag_keyframe+empty_moov+default_base_moof"])
+@pytest.mark.parametrize("name", ["a.mov", "a.mp4"])
+def test_quicktime_movies_are_judged(tmp_path, codec, flags, name):
+    """QuickTime labels a track twice. The wrong label hid the pictures from the judge, and all of them played."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=320x180:r=24:d=3", "-f", "lavfi", "-i",
+                    "sine=d=3", "-c:v", codec, "-pix_fmt", "yuv420p", "-g", "24", "-c:a", "aac", "-timecode", "01:00:00:00",
+                    *(["-x265-params", "log-level=none", "-tag:v", "hvc1"] if codec == "libx265" else []),
+                    *(["-movflags", flags] if flags else []), "-f", "mov", tmp_path / "flat"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-display_rotation", "90", "-i", tmp_path / "flat", "-map", "0:v", "-map", "0:a",
+                    "-c", "copy", *(["-movflags", flags] if flags else []), "-f", "mov", tmp_path / name], check=True)
+    data = (tmp_path / name).read_bytes()
+    calls = []
+
+    def judge(action):
+        async def answer(body):
+            calls.append(action)
+            return action
+        return answer
+
+    async def work(get):
+        half = len(data) // 2
+        return [(await get("/" + name))[::2], (await get("/" + name, Range="bytes=0-"))[::2],
+                (await get("/" + name, Range=f"bytes={half}-"))[::2]]
+
+    def shown(body):
+        with av.open(io.BytesIO(body)) as movie:
+            return [frame.to_ndarray(format="gray").std() > 5 for frame in movie.decode(video=0)]
+    whole, opened, tail = drive(tmp_path, work, judge("blur"))
+    assert calls and (whole[0], opened[0]) == (200, 206)
+    for body in (whole[1], opened[1]):
+        assert len(body) == len(data) and len(shown(body)) == 72 and not any(shown(body))
+    if not flags.startswith("+frag"):
+        assert tail == (206, whole[1][len(data) // 2:])
+    assert drive(tmp_path, work, judge("allow"))[0] == (200, data)
+
+
+@pytest.mark.parametrize("change, status", [
+    ("none", 200), ("handler", 502), ("empty handler", 502), ("sound handler", 502), ("other codec", 502),
+    ("sound only", 200)])
+def test_no_video_found_is_not_a_pass(tmp_path, change, status):
+    """A track that is not understood must not make a movie count as one without pictures."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=160x90:r=24:d=1", "-f", "lavfi", "-i",
+                    "sine=d=1", *(["-map", "1"] if change == "sound only" else []), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-movflags", "+faststart", tmp_path / "x.mp4"], check=True)
+    data = (tmp_path / "x.mp4").read_bytes()
+    label = {"handler": b"abcd", "empty handler": bytes(4), "sound handler": b"soun"}.get(change)
+    if label:
+        assert data.count(b"\0\0\0\0vide") == 1
+        data = data.replace(b"\0\0\0\0vide", b"\0\0\0\0" + label)
+    if change == "other codec":
+        assert data.count(b"avc1") == 2  # one of them in the list of compatible brands
+        data = data.replace(b"\0\0\0\0vide", b"\0\0\0\0meta").replace(b"avc1", b"rle ")
+    (tmp_path / "x.mp4").write_bytes(data)
+
+    async def allow(body):
+        return "allow"
+
+    async def work(get):
+        return [(await get("/x.mp4"))[::2], (await get("/x.mp4", Range=f"bytes={len(data) // 2}-"))[::2]]
+    async def serve(request, path):
+        answer = web.FileResponse(path)
+        answer.content_type = "audio/mp4" if status == 200 else "video/mp4"
+        return answer
+    whole, tail = drive(tmp_path, work, allow, serve)
+    assert whole == ((200, data) if status == 200 else (502, b""))
+    assert status == 200 or tail == (502, b"")
+
+
+def test_a_depth_picture_beside_the_video_does_not_stop_it(tmp_path):
+    """Some iPhone movies carry a second picture track that players don't show."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=160x90:r=24:d=1", "-map", "0", "-map", "0",
+                    "-pix_fmt", "yuv420p", "-f", "mov", "-movflags", "+faststart", tmp_path / "x.mov"], check=True)
+    data = (tmp_path / "x.mov").read_bytes()
+    at = data.rindex(b"mhlrvide")
+    data = data[:at] + b"mhlrauxv" + data[at + 8:]
+    (tmp_path / "x.mov").write_bytes(data)
+    calls = []
+
+    async def judge(body):
+        calls.append(1)
+        return "allow"
+
+    async def work(get):
+        return await get("/x.mov")
+    status, _, body = drive(tmp_path, work, judge)
+    assert (status, body) == (200, data) and calls
