@@ -103,3 +103,40 @@ class QuicPolicyTests(unittest.TestCase):
                 self.assertIn("quic_connection_refused|unknown|" + family, counts)
             for private in ("127.0.0.1", "::1", "example.com"):
                 self.assertNotIn(private, counts)
+
+    def test_local_h2_responses_do_not_invent_upstream_reuse(self):
+        client = connection.Client(peername=("::1", 1234), sockname=("::1", 443))
+        upstream = connection.Server(address=("127.0.0.1", 443))
+        flow = SimpleNamespace(client_conn=client, server_conn=upstream,
+                               request=SimpleNamespace(http_version="HTTP/2.0"),
+                               response=SimpleNamespace(status_code=200))
+        with TemporaryDirectory() as folder:
+            diagnostics = TransportDiagnostics(Path(folder) / "counts.json")
+            for _ in range(2):
+                diagnostics.response(flow)
+            self.assertFalse(any(k.startswith("upstream_reuse|") for k in diagnostics.counts))
+            upstream.peername = upstream.address
+            upstream.timestamp_tcp_setup = 1
+            upstream.alpn = b"h2"
+            for _ in range(2):
+                diagnostics.response(flow)
+            for category in ("first_response", "reused"):
+                self.assertEqual(diagnostics.counts[f"upstream_reuse|upstream|tcp|none|{category}|h2|ipv4|none"], 1)
+
+    def test_h2_counts_keep_client_family_without_addresses_or_content(self):
+        with TemporaryDirectory() as folder:
+            target = Path(folder) / "counts.json"
+            diagnostics = TransportDiagnostics(target)
+            for peer in ("::1", "127.0.0.1"):
+                client = connection.Client(peername=(peer, 1234), sockname=(peer, 443))
+                flow = SimpleNamespace(client_conn=client, request=SimpleNamespace(http_version="HTTP/2.0"),
+                                       response=SimpleNamespace(status_code=200, content=b"sensitive"))
+                diagnostics.request(flow)
+                diagnostics.response(flow)
+            diagnostics.done()
+            text = target.read_text()
+            for family in ("ipv4", "ipv6"):
+                self.assertEqual(diagnostics.counts[f"http_request|none|tcp|request|none|h2|{family}|none"], 1)
+                self.assertEqual(diagnostics.counts[f"http_response|none|tcp|response_body|2xx|h2|{family}|none"], 1)
+            for private in ("127.0.0.1", "::1", "sensitive"):
+                self.assertNotIn(private, text)

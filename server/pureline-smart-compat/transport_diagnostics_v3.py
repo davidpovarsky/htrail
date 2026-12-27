@@ -191,7 +191,8 @@ class TransportDiagnostics:
 
     def request(self, flow):
         conn = flow.client_conn
-        self.mark("http_request", transport=transport_of(conn), protocol=self._http_protocol(flow), stage="request")
+        self.mark("http_request", transport=transport_of(conn), protocol=self._http_protocol(flow),
+                  stage="request", family=family_of(conn))
 
     @staticmethod
     def _http_protocol(flow):
@@ -202,16 +203,18 @@ class TransportDiagnostics:
         status = getattr(getattr(flow, "response", None), "status_code", 0)
         family = "%dxx" % (status // 100) if 100 <= status < 600 else "other"
         self.mark("http_response", transport=transport_of(flow.client_conn), protocol=self._http_protocol(flow),
-                  stage="response_body", category=family)
+                  stage="response_body", category=family, family=family_of(flow.client_conn))
         conn_id = getattr(getattr(flow, "server_conn", None), "id", None)
-        if conn_id is not None:
+        # Lazy mode allocates a server ID even for a local reply that never contacted a peer.
+        if conn_id is not None and flow.server_conn.peername is not None:
             reused = conn_id in self.connections
             self.connections[conn_id] = self.monotonic()
             self.connections.move_to_end(conn_id)
             while len(self.connections) > 2048:
                 self.connections.popitem(last=False)
             self.mark("upstream_reuse", side="upstream", category="reused" if reused else "first_response",
-                      transport=transport_of(flow.server_conn), protocol=protocol_of(flow.server_conn))
+                      transport=transport_of(flow.server_conn), protocol=protocol_of(flow.server_conn),
+                      family=family_of(flow.server_conn))
 
     def error(self, flow):
         response = getattr(flow, "response", None)

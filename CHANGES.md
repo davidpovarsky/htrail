@@ -4,6 +4,15 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Count HTTP fallback traffic by IP family and exclude unopened connections (NOT live)
+
+- **Was** transport v3 grouped IPv4 and IPv6 HTTP traffic as unknown. Two local replies could also look
+  like upstream reuse because mitmproxy assigns an ID before opening the connection.
+- **Changed** use the client family for HTTP requests and responses and the actual peer family for upstream
+  reuse in `server/pureline-smart-compat/transport_diagnostics_v3.py`. Skip reuse counts without a peer.
+- **Must not break** keep connection IDs in memory only. Never persist addresses or request and response data.
+- **Tests** `test_quic_policy.py` checks local replies, first and repeated responses, and anonymous H2 counts.
+
 ## 2026-12-27 — Keep QUIC refusal independent of diagnostics and stage the current helper (NOT live)
 
 - **Was** an exception while preparing or recording the reply skipped the client close. Even a previous
