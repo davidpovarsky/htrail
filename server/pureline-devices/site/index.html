@@ -27,9 +27,15 @@
     <button id="signout" class="plain">יציאה</button>
   </header>
   <p id="family-error" class="notice" role="alert" hidden></p>
+  <section id="requests" class="person" aria-labelledby="requests-title" hidden>
+    <h2 id="requests-title">מחכים לאישור</h2>
+    <p class="quiet">מאשרים רק מספר שקיבלתם ישירות ממי שמבקש להצטרף.</p>
+    <ul></ul>
+  </section>
   <p id="empty" class="quiet" hidden>מוסיפים את בני המשפחה, ואז מחברים את המכשירים שלהם.</p>
   <div id="people"></div>
   <button id="add-person" class="button soft">הוספת בן או בת משפחה</button>
+  <button id="signout-all" class="plain">יציאה מכל המכשירים</button>
 </main>
 
 <main id="offline" class="signin" hidden>
@@ -51,6 +57,17 @@
   </form>
 </dialog>
 
+<dialog id="approve-dialog" aria-labelledby="approve-title">
+  <h2 id="approve-title"></h2>
+  <p class="quiet">האישור פותח משפחה חדשה ונפרדת. המשפחה שלכם נשארת פרטית.</p>
+  <p id="approve-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="approve-yes" class="button">אישור</button>
+    <a class="button again" href="/account/signin" hidden>כניסה מחדש</a>
+    <button type="button" class="button soft" data-close>ביטול</button>
+  </div>
+</dialog>
+
 <dialog id="device-dialog" aria-labelledby="device-title">
   <h2 id="device-title"></h2>
   <div id="device-ready">
@@ -66,7 +83,29 @@
   <p id="device-error" class="notice" role="alert" hidden></p>
   <div class="actions">
     <button id="new-code" class="button" hidden>קוד חדש</button>
+    <a class="button again" href="/account/signin" hidden>כניסה מחדש</a>
     <button type="button" class="button soft" data-close>סגירה</button>
+  </div>
+</dialog>
+
+<dialog id="leave-dialog" aria-labelledby="leave-title">
+  <h2 id="leave-title"></h2>
+  <p>אפשר יהיה להסיר את Pureline מהמכשירים של <bdi id="leave-name"></bdi> בלי אישור שלכם. מתאים למבוגרים.</p>
+  <p id="leave-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="leave-yes" class="button">לאפשר</button>
+    <a class="button again" href="/account/signin" hidden>כניסה מחדש</a>
+    <button type="button" class="button soft" data-close autofocus>ביטול</button>
+  </div>
+</dialog>
+
+<dialog id="signout-dialog" aria-labelledby="signout-title">
+  <h2 id="signout-title">לצאת מהחשבון בכל המכשירים?</h2>
+  <p>גם ניהול המשפחה באפליקציה ייסגר, ויהיה צריך להיכנס שוב. הסינון לא משתנה.</p>
+  <p id="signout-error" class="notice" role="alert" hidden></p>
+  <div class="actions">
+    <button id="signout-yes" class="button">יציאה</button>
+    <button type="button" class="button soft" data-close autofocus>ביטול</button>
   </div>
 </dialog>
 
@@ -76,6 +115,7 @@
   <p id="remove-error" class="notice" role="alert" hidden></p>
   <div class="actions">
     <button id="remove-yes" class="button danger">הסרה</button>
+    <a class="button again" href="/account/signin" hidden>כניסה מחדש</a>
     <button type="button" class="button soft" data-close autofocus>ביטול</button>
   </div>
 </dialog>

@@ -1,6 +1,7 @@
 """Open the app choices to devices, after the proxy of the same release is live. Undoes itself on failure.
 
 Run as root from the release folder: python3 -B open_choices.py open HOST | close
+After manual review of the entire shared file: python3 -B open_choices.py confirm-checked-file ATTEMPT
 Order matters (README): the join service first, the public address last. Close before the proxy goes back to an older
 release: that one ignores every block. The registry stays upgraded; older releases can read it.
 """
@@ -19,22 +20,14 @@ from contextlib import closing
 from pathlib import Path
 
 from check_app_release import check
-from release_ops import control, finish_caddy, install_atomic, save_caddy
+from release_ops import (CADDY, CaddyChanged, caddy_pair, caddy_stop, control, finish_caddy, install_atomic,
+                         marked, save_caddy, sync)
 
 HERE = Path(__file__).resolve().parent
 BASE = Path("/srv/pureline-poc")
 BACK = BASE / "rollback" / HERE.name
 REGISTRY = BASE / "devices/devices.sqlite3"
 UNIT = Path("/etc/systemd/system/pureline-devices-join.service")
-CADDY = Path("/pds/caddy/etc/caddy/Caddyfile")
-MARKER = re.compile(rb"^# (BEGIN|END) PURELINE DEVICE JOIN(?:\r?\n|\Z)", re.M)
-
-
-def marked(data):
-    markers = list(MARKER.finditer(data))
-    if [m[1] for m in markers] != [b"BEGIN", b"END"]:
-        raise RuntimeError("the marked block must exist exactly once")
-    return data[markers[0].start():markers[1].end()]
 
 
 def with_block(data, block):
@@ -68,17 +61,21 @@ def block_for(unit):
     return (folder / ("Caddyfile.accounts.block" if enabled else "Caddyfile.block")).read_bytes()
 
 
+def known_blocks(previous):
+    return {path.read_bytes() for folder in (previous, HERE)
+            for name in ("Caddyfile.block", "Caddyfile.accounts.block")
+            if (path := folder / name).is_file()}
+
+
 def checked_caddy(previous_unit, restore=None, back=None):
     previous, _ = join_command(previous_unit)
-    known = {path.read_bytes() for folder in (previous, HERE)
-             for name in ("Caddyfile.block", "Caddyfile.accounts.block")
-             if (path := folder / name).is_file()}
+    known = known_blocks(previous)
     if restore is not None and restore not in known:
         raise RuntimeError("unrecognized saved join block")
     with CADDY.open("rb") as file:
         fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         data = file.read()
-    if back and (back / "caddy-write.json").exists():
+    if back:
         data = repair_image(back, data)
     if marked(data) not in known:
         raise RuntimeError("join address changed outside activation")
@@ -94,21 +91,47 @@ def install_unit(text, *, restore=False, forward=False):
     control("restart", UNIT.name, timeout=90, forward=forward)
 
 
-class CaddyChanged(RuntimeError):
-    pass
+def written_prefix(marker, images, data):
+    before, after = images
+    _, direction, *lengths = marker.stem.split("-")
+    if direction == "undo":
+        before, after = after, before
+    # Each reversal starts from the exact partial image of the previous write.
+    source = before
+    for length in lengths:
+        n = int(length)
+        if not 0 < n <= len(after):
+            raise CaddyChanged("invalid Caddy write length")
+        source = after[:n] + source[n:]
+        before, after = after, before
+    n = len(os.path.commonprefix([after, data]))
+    if data not in images and data != after[:n] + source[n:]:
+        raise CaddyChanged("shared file differs from both saved images and any interrupted write")
+    return after, n
 
 
 def repair_image(back, data):
-    before, after = [(back / name).read_bytes() for name in ("caddy-before", "caddy-after")]
-    if [hashlib.sha256(x).hexdigest() for x in (before, after)] != json.loads((back / "caddy-write.json").read_text()):
-        raise CaddyChanged("damaged Caddy write backup")
-    # A single write at offset zero, interrupted before truncate, leaves exactly this suffix.
-    n = len(os.path.commonprefix([after, data]))
-    if data in (before, after):
+    marker, images = caddy_pair(back, HERE, CADDY)
+    if not marker or marker.name == "caddy-hashes.json":
         return data
-    if n and data == after[:n] + before[n:]:
-        return after
-    raise CaddyChanged("shared file differs from both saved images and any interrupted write")
+    # A growing write can finish the marked block and still overwrite the next site.
+    target, _ = written_prefix(marker, images, data)
+    return data if data in images else target
+
+
+def begin_caddy(back, actual, proposed):
+    marker, images = caddy_pair(back, HERE, CADDY)
+    if proposed not in images or (actual not in images and marker.name == "caddy-hashes.json"):
+        # A manual mode switch or neighboring site edit can require a different pair.
+        return save_caddy(back, actual, proposed)
+    if actual in images:
+        name = "caddy-write" if proposed == images[1] else "caddy-undo"
+    else:
+        target, n = written_prefix(marker, images, actual)
+        name = marker.stem if proposed == target else f"{marker.stem}-{n}"
+    if name != marker.stem:
+        marker.replace(marker.with_name(name + ".json"))
+    sync(marker.parent)
 
 
 def validate(data):
@@ -117,43 +140,77 @@ def validate(data):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def confirm_checked_file(back):
+    # Use the same lock order as rollback. Never authorize a retired attempt.
+    rollback = back.parents[1]
+    with (rollback / ".lock").open("a") as lock, CADDY.open("rb") as file:
+        for held in (lock, file):
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        plan = json.loads((back / "complete.json").read_text())
+        if (rollback / "active").read_text() != str(back) or plan["new"] != str(HERE):
+            raise CaddyChanged("finished or superseded attempt")
+        data = file.read()
+        if marked(data) not in known_blocks(Path(plan["old"])):
+            raise CaddyChanged("unknown join block")
+        validate(data)
+        verify_caddy(file, data)
+        # Publish a private, checked baseline. Neither side claims a change to the shared file.
+        save_caddy(back, data, data)
+        verify_caddy(file, data)
+        finish_caddy(back)
+
+
+def verify_caddy(file, expected):
+    file.seek(0)
+    if file.read() != expected or not os.path.samestat(os.fstat(file.fileno()), CADDY.stat()):
+        raise CaddyChanged("Caddyfile changed before installation")
+
+
 def install_caddy(before, block, back=None):
     # Keep the bind-mounted inode. Never truncate before the complete write.
     proposed = with_block(before, block)
     with CADDY.open("r+b", buffering=0) as f:
-        def verify(expected):
-            f.seek(0)
-            if f.read() != expected or not os.path.samestat(os.fstat(f.fileno()), CADDY.stat()):
-                raise CaddyChanged("Caddyfile changed before installation")
-
         def update(data):
+            nonlocal expected
             f.seek(0)
-            if f.write(data) != len(data):
+            written = f.write(data)
+            expected = data[:written] + expected[written:]
+            if written != len(data):
                 raise OSError("short Caddyfile write")
-            f.truncate()
+            verify_caddy(f, expected)
+            f.truncate(len(data))
+            expected = data
             os.fsync(f.fileno())
 
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         actual = f.read()
-        logical = repair_image(back, actual) if back and (back / "caddy-write.json").exists() else actual
+        logical = repair_image(back, actual) if back else actual
         if logical != before:
             raise CaddyChanged("Caddyfile changed before installation")
-        verify(actual)
+        verify_caddy(f, actual)
         validate(proposed)
         if proposed != actual:
-            if back and not (actual != logical and logical == proposed):
-                save_caddy(back, actual, proposed)
-            verify(actual)
+            if back:
+                begin_caddy(back, actual, proposed)
+            verify_caddy(f, actual)
+            expected = actual
             try:
                 update(proposed)
             except BaseException:
-                update(actual)
+                verify_caddy(f, expected)
+                # Never roll back to a torn source. Its existing intent already covers a retry.
+                if expected != actual and actual == logical:
+                    if back:
+                        begin_caddy(back, expected, actual)
+                    verify_caddy(f, expected)
+                    update(actual)
+                    verify_caddy(f, actual)
                 raise
-        verify(proposed)
+        verify_caddy(f, proposed)
         subprocess.check_call(["docker", "exec", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile",
                                "--adapter", "caddyfile"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                               timeout=30)
-        verify(proposed)
+        verify_caddy(f, proposed)
         if back:
             finish_caddy(back)
 
@@ -207,6 +264,9 @@ def prepare(back):
             raise RuntimeError("public block does not match previous join unit")
     validate(proposed)
     save_caddy(back, original, proposed)
+    marker, images = caddy_pair(back, HERE, CADDY)
+    if not marker or marker.name != "caddy-write.json" or images != (original, proposed):
+        raise CaddyChanged("Caddy write backup differs from preflight")
     finish_caddy(back)
     copy = back / "devices-before.sqlite3"
     with closing(sqlite3.connect(f"file:{REGISTRY}?mode=ro", uri=True)) as live, closing(sqlite3.connect(copy)) as kept:
@@ -222,6 +282,13 @@ def prepare(back):
 def main(action, host=None, attempt=None):
     if os.geteuid() != 0:
         raise SystemExit("run as root")
+    if action == "confirm-checked-file":
+        if not host or attempt:
+            raise SystemExit("usage: open_choices.py confirm-checked-file ATTEMPT")
+        try:
+            return confirm_checked_file(Path(host))
+        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+            raise CaddyChanged(f"Caddy: confirmation failed. {error}") from None
     back = Path(attempt) if attempt else BACK
     saved_unit, saved_block = back / "previous-join.service", back / "previous-join.caddy"
     if action == "prepare":
@@ -236,11 +303,14 @@ def main(action, host=None, attempt=None):
         else:
             previous = (back / "rollback-join.service").read_text()
         block = (back / "rollback-join.caddy").read_bytes()
-        before = checked_caddy(previous, block, back)
-        if block != block_for(previous):
-            raise RuntimeError("rollback block does not match the join unit")
-        if action == "restore-public":
-            install_caddy(before, block, back)
+        try:
+            before = checked_caddy(previous, block, back)
+            if block != block_for(previous):
+                raise RuntimeError("rollback block does not match the join unit")
+            if action == "restore-public":
+                install_caddy(before, block, back)
+        except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+            raise caddy_stop(back, error, HERE, CADDY) from None
         return
     if action == "close":
         close(saved_unit.read_text(), saved_block)
@@ -271,4 +341,7 @@ def main(action, host=None, attempt=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    try:
+        main(*sys.argv[1:])
+    except CaddyChanged as error:
+        raise SystemExit(str(error)) from None

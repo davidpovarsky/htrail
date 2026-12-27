@@ -8,9 +8,9 @@ import runpy
 import subprocess
 import time
 
-from release_ops import (FORWARD, RETURN, PendingJob, budget, check_unit, command, control, engine_ready, flag,
-                         install_atomic, limit, process_matches, progress, require, require_switch_unit, settle, show,
-                         switch_command, sync)
+from release_ops import (FORWARD, RETURN, CaddyChanged, PendingJob, budget, caddy_stop, check_unit, command, control,
+                         engine_ready, flag, install_atomic, limit, process_matches, progress, require,
+                         require_switch_unit, settle, show, switch_command, sync, verified_public)
 
 back = Path(__file__).resolve().parent
 active = back.parents[1] / "active"
@@ -28,9 +28,13 @@ def step(name, work, *args, tries=1):
             results[name] = "ok" if done else "restarted"
             return done
         except Exception as error:
-            results[name] = str(error) if isinstance(error, PendingJob) else type(error).__name__
+            if name == "restore public":
+                results[name] = str(caddy_stop(back, error, new))
+            else:
+                results[name] = str(error) if isinstance(error, PendingJob) else type(error).__name__
     if results[name] != previous:
-        progress(f"{name} failed ({results[name]})")
+        # The last words may be a command the operator needs to copy.
+        progress(f"{name} failed. {results[name]}")
     return False
 
 
@@ -121,9 +125,14 @@ def enroll():
 
 
 def probe(script, *args, timeout=35):
-    answer = subprocess.run(["/usr/bin/python3", "-B", str(new / script), *args], capture_output=True, timeout=limit(timeout))
+    answer = subprocess.run(["/usr/bin/python3", "-B", str(new / script), *args], capture_output=True, text=True, timeout=limit(timeout))
     if answer.returncode:
         time.sleep(limit(1))
+        # Only the helper's deliberate diagnostic belongs in the return report.
+        if script == "open_choices.py":
+            if answer.stderr.startswith("Caddy: "):
+                raise CaddyChanged(answer.stderr.splitlines()[0])
+            raise RuntimeError(f"Caddy helper exited with status {answer.returncode}")
         raise RuntimeError("route unavailable")
 
 
@@ -242,18 +251,39 @@ def recover():
         recover_other_services()
     if warning:
         progress(f"cannot mark recovery ({warning})")
+    if results.get("verify return") == "ok" and all(value == "ok" for value in results.values()):
+        if step("finish return", finish_return):
+            return
+    save_results()
+    raise RuntimeError("unfinished steps")
+
+
+def save_results():
     try:
         install_atomic(json.dumps(results).encode(), log, 0o600)
     except OSError as error:
         progress(f"cannot write recovery.json ({error})")
-    if results.get("verify return") != "ok" or any(value != "ok" for value in results.values()):
-        raise RuntimeError("unfinished steps")
-    previous = back / "previous-active"
-    if previous.exists():
-        previous.replace(active)
-    else:
-        active.unlink()
-    sync(active.parent)
+
+
+def finish_return():
+    block = verified(back / "rollback-join.caddy", plan["block"])
+    with verified_public(old, block, plan["host"]):
+        save_results()
+        previous = back / "previous-active"
+        if previous.exists():
+            previous.replace(active)
+        else:
+            active.unlink()
+        # The old script already lost ownership. Replaying it cannot finish this sync.
+        warning = None
+        try:
+            sync(active.parent)
+        except OSError:
+            warning = "Return complete. The previous release is running. Only the directory sync needs repeating. Run sync"
+            if "on_return" not in globals():
+                raise SystemExit(warning) from None
+        if "on_return" in globals():
+            on_return(warning)
 
 
 def recover_other_services():

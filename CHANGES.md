@@ -57,6 +57,143 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
   denied, the file unchanged when allowed. Rotated pictures too. A movie whose video label is unknown, empty or
   says sound is refused, and a movie with sound only still plays.
 
+## 2026-12-27 — Join app management to v26-family on live v24-muse (NOT live)
+
+- **Was** the reviewed app changes used an older staging script and described a return to v23.
+- **Changed** stage ten site files with both reviewed Caddy blocks and check ticket cancellation through Caddy.
+  Size the interrupted-write fixture from the actual blocks to keep its 4096-byte boundary and torn neighbor.
+  Exercise the signed-in household and both app scopes across a return to `cbc7861` and a second upgrade.
+- **Why** the approval page, join service and public routes must switch together. The previous service ignores
+  app permissions and leave rules but still applies `none`. Report affected person IDs to the owner before returning.
+- **Known limit** a recent sign-in proves only that the browser was connected recently, not that the parent is there.
+  The README, the app contract and `docs/DECISIONS.md` now say so. Do not describe it as proof of the parent.
+- **Must not break** keep both databases, invited sign-in and the v24-muse to v26-family pair. Never use
+  `5e83032` as a base or return target. A one-device session must never grant family access.
+
+## 2026-12-27: Manage the family from the Pureline app (NOT live)
+
+Area: `server/pureline-devices/`, the accounts Caddy block, release staging and the app contract.
+
+- **Was:** family management required the website. The operator alone could change levels and per-person app choices.
+- **Changed (version 2):** the first draft gave a child's device ten minutes of family access and
+  started the clock at exchange. Limit it to that enrolled device and start all clocks at callback.
+  Parents use a separate 30-day family session on their own device. Require a recent sign-in to
+  switch filtering off, allow free removal or remove a device. Share the registry with the website.
+  A separate handoff cookie supports checking, confirming and cancelling without signing out the website.
+  Both buttons now name the permission shown so a second sign-in cannot replace it under an open page.
+  Require recent sign-in for codes at `none` or `free` and changes to app `open` or `null`. Count
+  connection sessions from callback using their ten-minute lifetime. Keep missing handoffs out of
+  the shared approval budget and wait up to 250 ms for a proxy slot during bursts.
+- **Why:** the owner approved management in the app. A short session alone did not protect the rest of
+  the family. Isolate invalid exchanges and bound proxy waits so junk traffic cannot exhaust real
+  exchanges or take device workers. Reserve capacity for family requests and preserve four device slots.
+- **Must not break:** keep approvals on the website, recheck ownership, spend a ticket on bad proof,
+  revoke sessions on closure and keep v23 (`104912a`) able to open both databases. Check levels at
+  rollback because `none` stays unfiltered. Never roll back to `5e83032`, which gives one-device
+  tokens family access. Ship the matching confirmation page with these routes.
+- **Tests:** `test_accounts` covers iTorah, approval and expiry boundaries, scoped access, ownership
+  changes, limits, worker admission, the Caddy block and a v23 upgrade and restart. Added stale
+  buttons, strict JSON, 120 anonymous attempts, code and choice freshness, delayed callbacks,
+  reversed clocks and five simultaneous lists. Checked PUT and DELETE bodies through Caddy. Also ran
+  `test_devices`, `test_app_release` and local Caddy. All 23
+  `check_site.cjs` checks passed. They cover the confirmation page with a second sign-in in the same browser,
+  “כניסה מחדש” in the windows that remove a device, allow free removal or give a code, and the website's new
+  “יציאה מכל המכשירים”, which the app points to when it cannot end its own sign-in.
+
+## 2026-12-27 — Put the family accounts release on top of the live v24-muse (NOT live)
+
+- **Was** the accounts release was prepared as `v24-family` on v23. The Muse fix went live first as v24-muse,
+  since 21:05 UTC from `cbc7861`, so the Muse entry below that says "NOT live" is live.
+- **Changed** the pair is now `20261227-v24-muse` to `20261227-v26-family`, and the switch tests build the previous
+  release from `cbc7861`. The number 25 is kept for the app video fix, which goes out before this one.
+  The README now lists two known limits of a return and a required copy of the shared Caddyfile before a switch.
+- **Why** a return must restore what really serves. The independent review still says HOLD for the two limits. Both need
+  a damaged private state file, and closing them would need another recovery mechanism with its own faults.
+- **Must not break** keep both address lists and policy revision 2026122702, the account options, `--signups invited`
+  and both databases. Do not drop the outside copy of the Caddyfile while the first limit exists.
+
+## 2026-12-27 — Release pair v23-video to v24-muse
+
+- **Was** v23-video, live since 19:42 UTC from `104912a`, so the app video entries below that say "NOT live" are live.
+  **Changed** the release pair and the switch tests now start from v23. Nothing else in the release tools differs.
+- **Why** the Muse fix must go out alone, with a return to v23.
+- **Must not break** keep the account options, `--signups invited`, both databases, the engine and the address lists.
+  The family accounts release comes after this one and must be put on top of it.
+
+## 2026-12-27 — Let the Muse app connect (NOT live)
+
+- **Was** Meta's Muse agent (`com.facebook.hatch`) never connected. It closes silently after our certificate on
+  `hatch-api.meta.ai` (94 refusals in a day) and `hatch.metaaivm.com` (21). Neither was listed. `meta.ai` is also barred
+  from the automatic rule and from owner approval.
+- **Changed** list these two exact addresses as adaptive, under a new app `muse` with its own open and block choice.
+- **Why** a listed address opens on the device that refused the certificate, and nowhere else.
+- **Must not break** do not widen this to `meta.ai` or `metaaivm.com`. Meta's picture, video, web and chat addresses stay
+  filtered. Pictures that Muse sends through these two addresses pass unfiltered. `hatch.metaaivm.com` must not
+  also be in `/etc/pureline-approved-addresses.json`: an approval that repeats a listed rule makes the whole file invalid.
+- **Reach** an opening belongs to the device, not to the app. The learning key is the address and the device only, as for
+  every adaptive address, so a browser on that device also gets these two addresses unfiltered: for an hour after a first
+  silent close, for a day after a repeat or a certificate alert, and always while the app's choice is "open".
+- **On activation** revision 2026122702 ends every learned opening at once. Other apps that refuse the certificate may
+  fail once and then reconnect.
+- **Sources** checked 2026-12-27. Android `com.facebook.aura`: Meta names it in `https://muse.ai/.well-known/assetlinks.json`,
+  and Google Play lists it as "Muse from Meta" by Meta Platforms, Inc. iPhone `com.facebook.hatch`: Apple's lookup
+  (`https://itunes.apple.com/lookup?bundleId=com.facebook.hatch`) gives "Muse from Meta", Meta Platforms, Inc., App Store id 6760173601.
+- **Tests** `test_muse_opens_only_its_two_addresses_on_the_device_that_refused` in `test_tls_catalog.py`.
+
+## 2026-12-27 — v23 is live: app video
+
+- **Was** v22-accounts. **Changed** v23-video serves since 19:42 UTC from `104912a`. The app video entries below that
+  say "NOT live" are live with it. The Caddy rollback fix and v24-family are not.
+- **Why** the owner approved it. It is meant to end the stalls on X, and it hides pictures v22 could return unchecked.
+- **Must not break** the next release starts from `104912a` and keeps the account options, `--signups invited` and
+  both databases. Read the gateway's `unsupported_` and `stopped_` counts before loosening what it refuses.
+
+## 2026-12-27 — Assemble v24-family after v23-video (NOT live)
+
+- **Was** the switch fixture created a household with the candidate's schema and sign-in behavior.
+  It could not show whether the previous release would read both databases after migration.
+- **Changed** pair `20261227-v24-family` with `20261227-v23-video`, refresh the five reviewed site
+  and Caddy hashes, and build the household with v23 modules from `104912a`. Exercise each release's
+  own account and registry code during upgrade, return and a second upgrade.
+- **Why** v24 numbers waiting requests and adds leave rules. Existing people start free, new people
+  require approval and an explicit choice must survive a return.
+- **Must not break** preserve every previous column and row, both session types, waiting requests,
+  choices, device addresses, video pairing and shared files with accounts enabled or disabled.
+- **Tests** compare both databases across manual and automatic returns. Through the staged service,
+  a connected supervised device gets HTTP 403 `needs_approval` and remains enrolled.
+
+## 2026-12-27 — Restore a changed public Caddy block on a full disk (NOT live)
+
+- **Was** rollback could restore all four services but leave the new accounts block in place when
+  the disk had no room for another pair of Caddyfile backups.
+- **Changed** read back and verify both complete images before the first stop. Reuse them in either
+  direction by renaming the synced hash file. Record the written prefix when undoing a torn switch.
+- **Why** a return can itself be interrupted. The next run needs to prove exactly which bytes belong
+  to the switch without allocating new recovery files.
+- **Must not break** preserve the bind-mounted inode, neighboring sites, foreign edits and unchanged
+  blocks. Restore the filter and join first, then validate before reloading Caddy.
+- **Tests** change the accounts block, exhaust space at each switch step, damage saved images, edit
+  the shared file, interrupt both writes and retry recovery.
+- **Recovery** publish a refreshed, verified pair through one atomic pointer change. Before compensating, verify the
+  exact partial bytes and record the reversal by renaming the intent. Leave v22 and v23 attempts to their
+  own saved helpers. Under the nonblocking Caddy lock, check the marked block and GET `/v1/account`
+  (401 with accounts, 404 without) and keep the lock through the success record and active pointer change.
+- **Free space** a release now refuses to begin with less than 500 MB free where it writes. Do not lower it to get
+  a release through: a disk that fills up during the switch is what makes a return hard.
+- **Regression tests** exit processes at refresh boundaries and partway through compensation, preserve
+  an edit that ignores the lock, and race the manual installer against activation and both return paths.
+- **Pending writes** a whole join block can hide a torn neighboring site. Accept only a complete saved
+  image or an exact interrupted write. With unexplained bytes or missing or damaged evidence, stop and
+  name the files. After manual review and repair of the entire file, `confirm-checked-file` checks the
+  block and validates under lock, saves a private copy and retires the intent without editing the file.
+  Test both sides of the block, interrupted growth, stale tails, damaged backups and explicit confirmation.
+- **Pair selection** losing `caddy-current` could hide a pending write and lose a neighboring site.
+  Select the original pair explicitly before starting the first refresh. One reader verifies the selector,
+  marker and both images. Never fall back to the original after a refresh. Even if the helper fails, name
+  the selector, shared file and candidate images and explain how to review, confirm and resume.
+- **Completed return** once the active pointer moves, a failed directory sync needs only `sync`.
+  The completed return cannot be replayed.
+
 ## 2026-12-27 — Serve fragmented app video only from a proven start (NOT live)
 
 - **Was** an empty fragment map could make the gateway read compressed picture bytes as a box header.
@@ -247,6 +384,96 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Must not break** releases without accounts need no website. Recovery uses the names saved with each attempt.
 - **Tests** change the release name, drop each required file, exclude stale and private files and verify manifest hashes.
 
+## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
+
+Area: `server/pureline-devices/` (`service.py`, `account_http.py`, `provider.py`).
+
+- **Was:** every start asked iTorah about deleted accounts at once, with a fresh budget of 28 questions. With about
+  5,000 accounts, three starts in a minute passed iTorah's 60 per minute. The refused batch waited for a later pass,
+  because the saved place had already moved behind it.
+- **Changed:** the first round starts 60 seconds after the service does. A question answered with 429, or not sent because
+  three requests were already running, puts the saved place back, so the next round starts with it.
+- **Why:** a new process can't know how many questions the one before it asked in the last minute.
+- **Must not break:** wait a minute before every round, the first included. Any other failure still moves on, so a
+  batch that always fails can't keep the others waiting. Putting the place back must not write down a deleted account.
+- **Tests:** `test_accounts` restarts five times over 5,017 accounts, and covers the refused batch and the 429 answer.
+  `test_devices` now also checks that a removed device is cut off when reading the handshakes fails; that code was right.
+
+## 2026-12-27: The iTorah test follows the sign-in page's host
+
+Area: `server/pureline-devices/test_accounts.py`. Test only.
+
+- **Was:** `test_itorah_loopback` expected iTorah's sign-in page on `api.itorah.pp.ua`. iTorah f5c2e9d moved it to
+  `mcp.itorah.pp.ua`, because Google returns only there, and the test failed.
+- **Changed:** the test stays on the host iTorah answers with. It passes before and after that change.
+- **Must not break:** Pureline still starts sign-in, checks tokens and asks about deleted accounts on `api.itorah.pp.ua`.
+
+## 2026-12-27: Let the family set device removal per person (NOT released)
+
+Area: `server/pureline-devices/` and `deploy/pureline-devices-join/Caddyfile.accounts.block`.
+
+- **Was:** only the server operator could change the rule.
+- **Changed:** the family website asks before turning on “הסרת מכשירים בלי אישור”. `GET /v1/account` shows
+  each person's `leave`. `PUT /v1/account/people/ID` sets it to `free` or `approval` immediately.
+- **Why:** the family can allow a person to remove their own devices without changing anyone else's rule.
+- **Must not break:** existing people stay `free` on upgrade. New people start with `approval`. A connection
+  session cannot see or change the rule. Keep both databases usable by `e56239b`.
+- **Tests:** `test_accounts` covers the API, connected devices in the local trial, family boundaries, routes
+  and rollback. `check_site.cjs` walks the switch: cancelling and a refusal move nothing. `test_devices` and `test_app_release` cover removal and release checks.
+
+## 2026-12-27: The owner approves new accounts on the website (NOT live)
+
+Area: `server/pureline-devices/site/`, `account_http.py`, `check_site.cjs`, `deploy/pureline-devices-join/Caddyfile.accounts.block`.
+
+- **Was:** somebody had to run a command on the server for every new account, and could not tell who was asking.
+- **Changed:** a person who waits sees the number of the request. The owner's page lists the waiting requests, and approves or refuses each after a question.
+  When the sign-in is older than ten minutes the page asks to sign in again. The proxy lets `POST /v1/account/requests/NUMBER` through.
+- **Must not break:** the page takes the number only from the server's cookie, never from the address. A link with a number could make somebody pass on a
+  stranger's request. Another account's earlier number is cleared. Nobody but the owner gets the list.
+- **Tests:** the walk `a stranger's request is approved by its number`, `test_login_binding_replay_failure_and_cancellation`,
+  `test_exact_proxy_routes_and_staging`.
+
+## 2026-12-27: Let the family owner answer account requests (NOT live)
+
+Area: `server/pureline-devices/` (accounts, HTTP, management, local trial and tests).
+
+- **Was:** only the command line could approve a request. A full waiting list evicted the oldest entry.
+- **Changed:** give each request a stable four-digit number and 30 days. Refuse new entries at 256 so
+  later arrivals cannot displace earlier ones. The command line selects one owner. An ordinary owner
+  session can list requests and, within ten minutes of sign-in, approve a new empty family or dismiss.
+- **Must not break:** recheck ownership and session age in the transaction that consumes the unique row
+  ID. Disabling or closing clears ownership. Numbers grant nothing. Keep other replies and v21 behavior
+  unchanged. Upgrade the accounts file in place and keep it writable by `e56239b`.
+- **Tests:** `test_accounts` covers expiry, collisions, competing decisions, ownership changes, deletion,
+  rollback through the old program and accounts-off replies. `check_accounts.py --identity PATH` supports
+  separate browser sessions for the owner and a waiting stranger.
+
+## 2026-12-27: Make the family browser walks independent of machine speed (NOT live)
+
+Area: `server/pureline-devices/` (`check_site.cjs`, `check_accounts.py`).
+
+- **Was:** all 17 walks started together. Short codes could expire before enrollment, and fixed sleeps
+  could end before a response was handled, a device was marked as joined or keyboard focus returned.
+- **Changed:** run up to three walks at once. Control the browser and trial registry clocks, hold replies
+  and tunnel completion until released, and wait for refresh, registration and focus events.
+- **Must not break:** use browser requests confined to the trial origin. Check real code lifetimes, device
+  references and enrollment results, including a tunnel failure after the page has shown “connecting”.
+- **Tests:** `check_site.cjs` checks the delayed six-second code just before and at expiry, enrollment in
+  the last second of a three-second code, and the one-minute wait with successful and failed refreshes.
+
+## 2026-12-27: Resume deletion checks before iTorah's limit (NOT live)
+
+Area: `server/pureline-devices/` (`account_http.py`, `accounts.py`, `test_accounts.py`, `README.md`).
+
+- **Was:** iTorah could reject question 61 on every pass, leaving the last of 3,001 accounts open indefinitely.
+- **Changed:** stop normally after 28 questions of up to 50 accounts, counting both sides of the wrap together.
+  Two rounds and a repeated question after a restart fit within 60 per rolling minute. When the last subject
+  is deleted, save its predecessor so the next round still starts at the right place.
+- **Must not break:** keep the saved position across restarts and advance past a failing batch. Only real errors
+  start failure logging. A deleted identity must still be forgotten.
+- **Tests:** `test_deleted_account_beyond_the_provider_limit` checks all 3,001 subjects and the last session
+  against a rolling limit across unaligned minutes. `test_a_batch_that_fails_keeps_nobody_else_waiting` checks failure fairness.
+
 ## 2026-12-27: Deleting an iTorah account closes the family's management (NOT live)
 
 Area: `server/pureline-devices/` (`provider.py`, `accounts.py`, `account_http.py`, `service.py`, `manage.py`, `README.md`).
@@ -400,6 +627,19 @@ Area: `server/pureline-devices/provider.py`.
 - **Why:** only a verified provider and subject belong in the account mapping.
 - **Must not break:** keep the destination fixed and never keep a provider token.
 - **Tests:** `ProviderTest` covers the forms, response limits, refusal, claims and optional signature.
+
+## 2026-12-27: A child's device cannot leave Pureline by itself (NOT live)
+
+Area: `server/pureline-devices/` (`registry.py`, `service.py`, `tunnel.py`, `manage.py`), `docs/PLATFORM_APPS.md`.
+
+- **Was:** any device could remove itself from the account with its own token, also a child's.
+- **Changed:** each person has a rule, `approval` or `free`. With `approval` the server answers 403 `needs_approval`, and only removal from the
+  account counts as the parent's approval. New people start with `approval`. People who already exist stay `free` until
+  `manage.py leave PERSON approval`. `GET /v1/device` tells the app the rule in `leave`.
+- **Why:** owner's decision that removal needs the parent's password.
+- **Must not break:** an app that could not finish joining may still remove itself, as long as its tunnel never connected. A `free` device leaves
+  also when WireGuard cannot be read. The registry stays at version 1, so v21 can open it after going back. Joining answers as before.
+- **Tests:** `test_devices.py`. `check_devices.py` and `check_live.py` check both rules on a real tunnel; not run yet.
 
 ## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 

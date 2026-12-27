@@ -17,8 +17,8 @@ import sys
 import tempfile
 import time
 
-from release_ops import (FORWARD, budget, check_unit, command, control, engine_ready, flag, install_atomic,
-                         limit, progress, release_lock, require, require_switch_unit, show, switch_command, sync)
+from release_ops import (CADDY, FORWARD, budget, check_unit, command, control, engine_ready, flag, install_atomic,
+                         limit, progress, release_lock, require, require_room, require_switch_unit, show, switch_command, sync, verified_public)
 from release_names import NAME, PREVIOUS, work_name
 
 control = partial(control, forward=True)
@@ -321,7 +321,8 @@ def prepare_recovery():
         require(previous.parent.name == PREV.name, "active attempt belongs to another release")
         (BACK / "previous-active").write_text(str(previous))
     run(["/usr/bin/python3", "-B", str(REL / "open_choices.py"), "prepare", "-", str(BACK)], 120)
-    [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "proposed-join.caddy").read_text(), re.M)
+    public_block = (BACK / "proposed-join.caddy").read_bytes()
+    [public_host] = re.findall(r"^([a-z0-9.-]+) \{$", public_block.decode(), re.M)
     [old_host] = re.findall(r"^([a-z0-9.-]+) \{$", (BACK / "rollback-join.caddy").read_text(), re.M)
     require(probe(f"https://{old_host}/v1/apps") == "401", "previous public join route unavailable")
     prepare_state()
@@ -366,7 +367,7 @@ def prepare_recovery():
             engine_ready(B, app, engine, flags[G.name]["active"])
             progress("picture engine ready")
         install_atomic(str(BACK).encode(), ACTIVE)
-        return public_host
+        return public_host, public_block
     except BaseException:
         if ACTIVE.exists() and ACTIVE.read_text() == str(BACK):
             raise
@@ -404,6 +405,7 @@ with release_lock(B) as lock:
     require(receipt["entrance_before"]["services"] == ["active"] * 2
             and receipt["entrance_before"]["without_a_token"] == "401", "device entrance unavailable")
     app = preflight()
+    require_room(B, CADDY.parent)
     BACK.mkdir(parents=True, exist_ok=True)
     os.chmod(BACK, 0o700)
     BACK = pathlib.Path(tempfile.mkdtemp(dir=BACK, prefix="attempt-"))
@@ -420,7 +422,7 @@ with release_lock(B) as lock:
 
     rb_path = BACK / "rollback.py"
     save()
-    public_host = prepare_recovery()
+    public_host, public_block = prepare_recovery()
     switch_start = time.monotonic()
     try:
         with budget(switch_start, FORWARD):
@@ -470,22 +472,29 @@ with release_lock(B) as lock:
             if receipt["apps"] != {"local": "401", "public": "401"}:
                 raise RuntimeError("app choices unavailable")
             install_catalog()
-            receipt["state"] = "activated"
-            save()
+            with verified_public(REL, public_block, public_host):
+                receipt["state"] = "activated"
+                save()
             progress("activation complete")
     except BaseException as e:
         receipt["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+
+        def record_return(state, warning=None):
+            receipt["state"] = state
+            if warning:
+                receipt["warning"] = warning
+            try:
+                save()
+            except OSError:
+                receipt["receipt_write_failed"] = True
+
         try:
-            runpy.run_path(str(rb_path), init_globals={"lock_fd": lock.fileno(), "switch_start": switch_start})
-            receipt["state"] = "rolled_back"
+            runpy.run_path(str(rb_path), init_globals={"lock_fd": lock.fileno(), "switch_start": switch_start,
+                                                       "on_return": partial(record_return, "rolled_back")})
         except (Exception, SystemExit) as x:
-            receipt["state"] = "rollback_incomplete"
             receipt["resume"] = switch_command(rb_path)
             receipt["rollback_error"] = type(x).__name__
-        try:
-            save()
-        except OSError:
-            receipt["receipt_write_failed"] = True
+            record_return("rollback_incomplete")
         print(json.dumps(receipt, indent=2), flush=True)
         sys.exit(1)
 

@@ -16,7 +16,7 @@ from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from account_http import FILES, configured
+from account_http import APP_CHOICE, APP_LIST, APP_PAGE, FILES, PERSON, configured
 from check_app_release import proxy_ready
 from registry import Refused, Registry, clean_key
 from tunnel import DNS, Tunnel
@@ -25,6 +25,7 @@ MAXIMUM_BODY = 4096
 RECEIVE_SECONDS = 10
 WORKERS = 16
 DEVICE_RESERVE = 4
+FAMILY_RESERVE = 2
 MAX_PENDING = 32
 
 
@@ -35,12 +36,28 @@ class Devices:
         self.server_key = None
         self.lock = threading.Lock()
 
-    def sync(self):
+    def sync(self, *, observe=False):
         with self.lock:  # two at once could leave out the newer device
-            self.tunnel.sync(self.registry.peers())
+            try:
+                if observe:
+                    self.registry.observe_handshakes(self.tunnel.handshakes)
+            finally:
+                # A failed read must not keep a peer removed by the manager.
+                self.tunnel.sync(self.registry.peers())
+
+    def leave(self, device):
+        with self.lock:
+            removed = self.registry.observe_handshakes(self.tunnel.handshakes, leaving=device)
+            if removed:
+                self.tunnel.sync(self.registry.peers())
+            return removed
+
+    @staticmethod
+    def choices_ready():
+        return proxy_ready(choices_only=True)
 
     def enroll(self, body):
-        if body.get("app_choices") is True and not proxy_ready(choices_only=True):
+        if body.get("app_choices") is True and not self.choices_ready():
             raise RuntimeError("app choices unavailable")
         if not self.server_key:
             # Before the code is spent: a device that joined must not depend on another program for the answer.
@@ -86,7 +103,12 @@ class RequestInput(io.RawIOBase):
         return self.connection.recv_into(buffer)
 
 
-def ready_device(request):
+APP_REQUEST = re.compile((rf"(GET {APP_PAGE}|POST /v1/account/(ticket|token)|GET /v1/account(/ticket)?"
+                          rf"|DELETE /v1/account/(session|ticket)|PUT {PERSON}"
+                          rf"|GET {APP_LIST}|PUT {APP_CHOICE}) HTTP/1\.[01]\r?").encode())
+
+
+def ready_device(request, accounts=True):
     # Only inspect overflow traffic. Peeking leaves the original request for the HTTP parser.
     try:
         data = request.recv(65537, socket.MSG_PEEK | socket.MSG_DONTWAIT)
@@ -97,8 +119,8 @@ def ready_device(request):
         return False
     if not newline:
         return None
-    if not re.fullmatch(rb"(GET /v1/(device|apps)|DELETE /v1/device|POST /v1/enroll|PUT /v1/apps/[^\s/]+)"
-                        rb" HTTP/1\.[01]\r?", line):
+    if not (accounts and APP_REQUEST.fullmatch(line)) and not re.fullmatch(
+            rb"(GET /v1/(device|apps)|DELETE /v1/device|POST /v1/enroll|PUT /v1/apps/[^\s/]+) HTTP/1\.[01]\r?", line):
         return False
     if not re.search(rb"\n\r?\n", data):
         return None
@@ -138,11 +160,12 @@ class JoinServer(ThreadingHTTPServer):
                 self.shutdown_request(request)
             self.pending.clear()
 
-    @staticmethod
-    def state(request):
+    def state(self, request):
         """True for a complete device request, None while it may still become one, False for anything else."""
         try:
-            return ready_device(request)
+            family = (getattr(self.RequestHandlerClass, "accounts_enabled", False)
+                      and len(self.workers) < WORKERS - DEVICE_RESERVE)
+            return ready_device(request, family)
         except (OSError, HTTPException, ValueError):
             return False
 
@@ -150,9 +173,13 @@ class JoinServer(ThreadingHTTPServer):
         # The listener alone owns admission. A partial request never blocks accept or uses
         # a reserved thread, even if its first bytes look like a device request.
         self.workers = {s: row for s, row in self.workers.items() if row[0].is_alive()}
+        # Leave the last four slots exclusively for the device routes, even during family traffic.
+        reserve = DEVICE_RESERVE
+        if getattr(self.RequestHandlerClass, "accounts_enabled", False):
+            reserve += FAMILY_RESERVE
         for request, (address, deadline) in list(self.pending.items()):
             ready = deadline > monotonic()
-            if ready and len(self.workers) >= WORKERS - DEVICE_RESERVE:
+            if ready and len(self.workers) >= WORKERS - reserve:
                 ready = self.state(request)
             if ready is None or (ready and len(self.workers) >= WORKERS):
                 continue
@@ -175,6 +202,7 @@ class JoinServer(ThreadingHTTPServer):
 def handler_for(devices, website=None):
     class Handler(BaseHTTPRequestHandler):
         timeout = RECEIVE_SECONDS
+        accounts_enabled = website is not None
         account_reply = False
 
         def setup(self):
@@ -227,7 +255,7 @@ def handler_for(devices, website=None):
                     self.answer(200, device)
                 return
             try:
-                if device := self.device(self.path == "/v1/apps" and proxy_ready(choices_only=True)):
+                if device := self.device(self.path == "/v1/apps" and devices.choices_ready()):
                     self.answer(200, devices.registry.apps(device["address"]))
             except Exception:
                 self.answer(503, {"error": "unavailable"})
@@ -236,15 +264,21 @@ def handler_for(devices, website=None):
             if self.account_request():
                 return
             if device := self.device(self.path == "/v1/device"):
-                devices.registry.remove_device(device["device"])
-                devices.sync()
-                self.answer(200, {"removed": True})
+                try:
+                    if devices.leave(device["device"]):
+                        self.answer(200, {"removed": True})
+                    else:
+                        self.answer(403, {"error": "needs_approval"})
+                except Refused:
+                    self.answer(401, {"error": "refused"})
+                except Exception:
+                    self.answer(503, {"error": "unavailable"})
 
-        def body(self):
+        def body(self, *, object_pairs_hook=None):
             size = int(self.headers.get("Content-Length", ""))
             if not 0 < size <= MAXIMUM_BODY:
                 raise Refused("bad_request")
-            body = json.loads(self.rfile.read(size))
+            body = json.loads(self.rfile.read(size), object_pairs_hook=object_pairs_hook)
             if not isinstance(body, dict):
                 raise Refused("bad_request")
             return body
@@ -254,7 +288,7 @@ def handler_for(devices, website=None):
                 return
             try:
                 match = re.fullmatch(r"/v1/apps/([^/]+)", self.path)
-                device = self.device(match is not None and proxy_ready(choices_only=True))
+                device = self.device(match is not None and devices.choices_ready())
                 if not device:
                     return
                 body = self.body()
@@ -295,6 +329,21 @@ def handler_for(devices, website=None):
     return Handler
 
 
+def follow_provider(website, wait):
+    # Wait first. A new process doesn't know how many questions the one before it asked in the last minute.
+    failing = False
+    while not wait(60):
+        try:
+            website.follow_provider()
+            if failing:
+                print("account check works again", flush=True)
+            failing = False
+        except Exception as error:
+            if not failing:
+                print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
+            failing = True
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in ("--db", "--key-file", "--certificate", "--endpoint"):
@@ -319,26 +368,13 @@ def main():
         pause = threading.Event()
         while not pause.wait(60):
             try:
-                devices.sync()
+                devices.sync(observe=True)
             except Exception as error:
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()
 
-    def follow_provider():
-        pause, failing = threading.Event(), False
-        while True:
-            try:
-                website.follow_provider()
-                if failing:
-                    print("account check works again", flush=True)
-                failing = False
-            except Exception as error:
-                if not failing:
-                    print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
-                failing = True
-            pause.wait(60)
     if website:
-        threading.Thread(target=follow_provider, daemon=True).start()
+        threading.Thread(target=follow_provider, args=(website, threading.Event().wait), daemon=True).start()
     JoinServer(("127.0.0.1", a.listen), handler_for(devices, website)).serve_forever()
 
 

@@ -8,14 +8,15 @@ const REASONS = {
   bad_name: "אי אפשר להשתמש בשם הזה.",
   slow_down: "יותר מדי ניסיונות. נסו שוב בעוד דקה.",
   not_found: "זה כבר לא קיים בחשבון.",
+  sign_in_again: "צריך להיכנס שוב, ואז לחזור לכאן בתוך עשר דקות.",
 };
 const SIGNIN = {
   cancelled: "הכניסה בוטלה.",
-  not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
+  not_invited: "החשבון הזה לא מאושר ל-Pureline.",
   failed: "הכניסה לא הצליחה. נסו שוב.",
 };
 const JOINING = 60000;  // longer than the server may need to connect a device
-let people = [], asked = 0;
+let people = [], requests = [], asked = 0;
 /* What the open window is about. A late answer for an earlier window finds another value here and changes nothing. */
 let shown = null, opener;
 
@@ -74,7 +75,17 @@ function open(id) {
   shown = {};
   opener = document.activeElement.dataset.key;
   $(id).querySelectorAll("button").forEach(item => item.disabled = false);
+  signInAgain($(id), false);
   $(id).showModal();
+}
+
+/* Instead of the action itself: it needs a sign-in of the last ten minutes. */
+function signInAgain(dialog, needed) {
+  const link = dialog?.querySelector(".again");
+  if (!link) return;
+  link.hidden = !needed;
+  link.previousElementSibling.hidden = needed;
+  if (needed) link.focus();
 }
 
 document.querySelectorAll("dialog").forEach(item => item.addEventListener("close", () => {
@@ -91,6 +102,18 @@ function refocus(key) {
 function draw() {
   const focused = document.activeElement.dataset.key;
   $("empty").hidden = people.length > 0;
+  $("requests").hidden = !requests.length;
+  $("requests").querySelector("ul").replaceChildren(...requests.map(request => {
+    const row = make("li"), about = make("div", "device", "בקשה " + request.number);
+    about.append(make("small", "", new Date(request.asked * 1000).toLocaleString("he-IL", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"})));
+    row.append(about, ...[["אישור", true], ["דחייה", false]].map(([text, approve]) => {
+      const item = button(approve ? "plain" : "plain danger", text, () => askAnswer(request, approve));
+      item.setAttribute("aria-label", `${text} של בקשה ${request.number}`);
+      item.dataset.key = (approve ? "approve-" : "dismiss-") + request.id;
+      return item;
+    }));
+    return row;
+  }));
   $("people").replaceChildren(...people.map(person => {
     const card = make("section", "person"), top = make("div", "top"), list = make("ul"), add = make("div", "add");
     const face = make("span", "face", [...person.name][0]);
@@ -110,16 +133,46 @@ function draw() {
     connect.setAttribute("aria-label", `חיבור מכשיר של ${person.name}`);
     connect.dataset.key = "connect-" + person.id;
     add.append(connect);
-    card.append(top, list, add);
+    card.append(top, list, ...("leave" in person ? [leaving(person)] : []), add);
     return card;
   }));
   refocus(focused);
+}
+
+/* Whether this person may remove Pureline without the family's manager. It shows what the server said, never the press itself. */
+function leaving(person) {
+  const free = person.leave === "free", key = "leave-" + person.id;
+  const row = button("choice", "הסרת מכשירים בלי אישור", event => free ? busy(event.currentTarget, "family-error", async () => {
+    await ask("PUT", "/people/" + person.id, {leave: "approval"});
+    await load();
+    if (!shown) refocus(key);
+  }) : askLeaving(person));
+  row.setAttribute("role", "switch");
+  row.setAttribute("aria-checked", free);
+  row.setAttribute("aria-label", `הסרת מכשירים בלי אישור, ${person.name}`);
+  row.dataset.key = key;
+  row.append(make("span", "switch"));
+  return row;
+}
+
+function askLeaving(person) {
+  complain("leave-error");
+  $("leave-title").textContent = `לאפשר ל${apart(person.name)} להסיר מכשירים לבד?`;
+  $("leave-name").textContent = person.name;
+  $("leave-yes").onclick = event => busy(event.currentTarget, "leave-error", async () => {
+    const mine = shown;
+    await ask("PUT", "/people/" + person.id, {leave: "free"});
+    if (mine === shown) $("leave-dialog").close();
+    await load();
+  });
+  open("leave-dialog");
 }
 
 async function refresh() {
   const turn = ++asked, answer = await ask("GET", "");
   if (turn !== asked) return false;  // a newer list is on its way
   people = answer.people;
+  requests = answer.requests || [];
   draw();
   return true;
 }
@@ -139,7 +192,10 @@ async function busy(item, error, action) {
   item.disabled = true;
   complain(error);
   try { await action(); } catch (problem) {
-    if (problem.message !== "signed_out" && current()) complain(error, problem);
+    if (problem.message !== "signed_out" && current()) {
+      complain(error, problem);
+      if (problem.message === "sign_in_again") signInAgain(item.closest("dialog"), true);
+    }
   } finally { if (current()) item.disabled = false; }
 }
 
@@ -241,6 +297,21 @@ function newCode(person) {
   }
 }
 
+function askAnswer(request, approve) {
+  const yes = $("approve-yes");
+  complain("approve-error");
+  $("approve-title").textContent = `${approve ? "לאשר" : "לדחות"} את בקשה ${request.number}?`;
+  $("approve-dialog").querySelector(".quiet").hidden = !approve;
+  yes.textContent = approve ? "אישור" : "דחייה";
+  yes.onclick = () => busy(yes, "approve-error", async () => {
+    const mine = shown;
+    await ask("POST", "/requests/" + request.id, {approve});
+    if (mine === shown) $("approve-dialog").close();
+    await load();
+  });
+  open("approve-dialog");
+}
+
 function askRemoval(device) {
   complain("remove-error");
   $("remove-title").textContent = `להסיר את ${apart(device.name)}?`;
@@ -258,11 +329,22 @@ $("signout").addEventListener("click", event => busy(event.currentTarget, "famil
   await ask("DELETE", "/session");
   show("signin");
 }));
+$("signout-all").addEventListener("click", () => {
+  complain("signout-error");
+  open("signout-dialog");
+});
+$("signout-yes").addEventListener("click", event => busy(event.currentTarget, "signout-error", async () => {
+  await ask("DELETE", "/sessions");
+  show("signin");
+}));
 $("retry").addEventListener("click", load);
 
 const error = new URLSearchParams(location.search).get("error");
 if (error) {
-  $("signin-error").textContent = SIGNIN[error] || SIGNIN.failed;
+  // From the server's cookie, never from the address, which anybody could have written.
+  const number = error === "not_invited" && document.cookie.match(/(?:^|; )__Host-pureline-request=([0-9]{4})(?:;|$)/)?.[1];
+  $("signin-error").textContent = number ? `הבקשה נרשמה. מספר הבקשה: ${number}. מסרו אותו למי שהזמין אתכם.` : SIGNIN[error] || SIGNIN.failed;
+  $("signin-error").className = number ? "done" : "notice";
   $("signin-error").hidden = false;
   history.replaceState(null, "", "/");
 }

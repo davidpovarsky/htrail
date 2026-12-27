@@ -29,7 +29,7 @@ MEMORY = ["downstream/verdict_store.py"]
 DEVICES = ["device_addon.py", "registry.py", "tunnel.py", "service.py", "manage.py", "check_live.py", "check_app_release.py", "open_choices.py"]
 ACCOUNTS = ["accounts.py", "account_http.py", "provider.py"]
 ACCOUNT_BLOCK = "Caddyfile.accounts.block"
-SITE = ["index.html", "connect.html", "join.html", "account.js", "connect.js", "join.js", "account.css", "qr.js"]
+SITE = ["index.html", "connect.html", "join.html", "app.html", "app.js", "account.js", "connect.js", "join.js", "account.css", "qr.js"]
 VIDEO = ["video_addon.py", "video_guard.js", "image_guard.js"]
 APPS = ["media_route.py", "gateway.py", "cleaner.py", "ts_cleaner.py", "mp4_index.py", "h264_blank.py", "h265_blank.py",
         "still_blank.py", "dash.py", "policy.py", "ump.py", "webm.py"]

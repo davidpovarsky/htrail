@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -68,7 +69,18 @@ def main(database, certificate, port, join_port):
                                 capture_output=True, text=True).stdout.strip()
         picture = get(PICTURE, "--resolve", f"www.google.com:443:{google}")
         results["picture_was_checked"] = picture in (["200", "allow"], ["200", "blur"]) or picture
-        results["level"] = call("GET", "device")["level"] == "high"
+        current = call("GET", "device")
+        results["level"] = current["level"] == "high"
+        results["approval_required"] = current["leave"] == "approval"
+        try:
+            call("DELETE", "device")
+            results["refused"] = False
+        except urllib.error.HTTPError as error:
+            with error:
+                results["refused"] = error.code == 403 and json.load(error) == {"error": "needs_approval"}
+        results["still_connected"] = get(PAGE, "--resolve", f"example.com:443:{address}")[:1] == ["200"]
+        registry.set_leave(person, "free")
+        results["free_to_leave"] = call("GET", "device")["leave"] == "free"
         results["removed"] = call("DELETE", "device") == {"removed": True}
         results["closed_after_removal"] = len(get(PAGE, "--resolve", f"example.com:443:{address}", "--max-time", "4")) == 1 and \
             get(PAGE, "--resolve", f"example.com:443:{address}", "--max-time", "4") != ["200"]
@@ -84,7 +96,7 @@ def main(database, certificate, port, join_port):
         if (pathlib.Path("/etc/netns") / NS).exists():
             (pathlib.Path("/etc/netns") / NS).rmdir()
     print(json.dumps(results))
-    return 0 if len(results) == 6 and all(v is True for v in results.values()) else 1
+    return 0 if len(results) == 10 and all(v is True for v in results.values()) else 1
 
 
 # Asks the tunnel's name server directly: the host's resolver could answer from outside the namespace.

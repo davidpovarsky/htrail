@@ -1,9 +1,10 @@
 "use strict";
 /* Opened by an app: choose whose device this is, and hand the app a one-time code. The account doesn't stay signed in here. */
 const $ = id => document.getElementById(id);
+let number;
 const REASONS = {
   cancelled: "הכניסה בוטלה.",
-  not_invited: "החשבון הזה עוד לא אושר ל-Pureline. הבקשה נרשמה.",
+  not_invited: "החשבון הזה לא מאושר ל-Pureline.",
   signed_out: "עבר יותר מדי זמן. נכנסים שוב וממשיכים.",
   too_many_people: "הגעתם למספר האנשים המרבי בחשבון.",
   too_many_devices: "הגעתם למספר המכשירים המרבי בחשבון.",
@@ -25,6 +26,7 @@ async function ask(method, path, body) {
 
 function complain(reason) {
   $("error").hidden = !reason;
+  $("error").className = reason === "not_invited" && number ? "done" : "notice";
   $("error").textContent = reason ? REASONS[reason] || "משהו השתבש. נסו שוב." : "";
   if (["cancelled", "not_invited", "signed_out", "failed"].includes(reason)) {
     $("title").textContent = "חיבור ל-Pureline";
@@ -79,6 +81,9 @@ $("new").addEventListener("submit", event => {
 (async () => {
   const error = new URLSearchParams(location.search).get("error");
   history.replaceState(null, "", "/connect");
+  // From the server's cookie, never from the address, which anybody could have written.
+  number = document.cookie.match(/(?:^|; )__Host-pureline-request=([0-9]{4})(?:;|$)/)?.[1];
+  if (number) REASONS.not_invited = `הבקשה נרשמה. מספר הבקשה: ${number}. מסרו אותו למי שהזמין אתכם.`;
   if (error) return complain(Object.hasOwn(REASONS, error) ? error : "failed");
   try {
     (await ask("GET", "")).people.forEach(add);

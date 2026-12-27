@@ -25,7 +25,12 @@ SCOPE = "pureline:signin"
 SECRET = re.compile(r"[A-Za-z0-9_-]{43}")
 ACCOUNTS_SCOPE = "pureline:accounts"
 ASK_AT_ONCE = 50
+TRY_LATER = 75  # the exit status of a worker that iTorah turned away, as in sysexits.h
 SUBJECT = re.compile(r"(?:transit|itorah)-owner|(?:itorah-account|(?:transit|itorah)-customer):[A-Za-z0-9_-]{43}")
+
+
+class Busy(ValueError):
+    """Turned away before the question was looked at, so it says nothing about what was asked."""
 
 
 def encode(raw):
@@ -47,7 +52,7 @@ def post(operation, content_type, body):
     # A socket timeout cannot cancel DNS or a trickling response. Keep the whole
     # exchange in a killable process, with credentials only in the private pipes.
     if not EXCHANGES.acquire(blocking=False):
-        raise ValueError
+        raise Busy
     try:
         deadline = time.monotonic() + EXCHANGE_SECONDS
         with subprocess.Popen(TOKEN_COMMAND, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -57,6 +62,8 @@ def post(operation, content_type, body):
             except subprocess.TimeoutExpired:
                 child.kill()
                 raise TimeoutError from None
+            if child.returncode == TRY_LATER:
+                raise Busy
             if child.returncode or time.monotonic() > deadline:
                 raise ValueError
             return json.loads(data)
@@ -69,6 +76,8 @@ def request(operation, content_type, body):
     with closing(HTTPSConnection(HOST, timeout=5)) as conn:
         conn.request("POST", f"{PATH}/{operation}", body, {"Content-Type": content_type})
         response = conn.getresponse()
+        if response.status == 429:
+            raise Busy
         if response.status != 200:
             raise ValueError
         raw = response.read(8193)
@@ -139,7 +148,11 @@ class ITorah:
 
 
 def token_worker():
-    json.dump(request(*json.load(sys.stdin)), sys.stdout)
+    try:
+        answer = request(*json.load(sys.stdin))
+    except Busy:
+        sys.exit(TRY_LATER)
+    json.dump(answer, sys.stdout)
 
 
 if __name__ == "__main__":
