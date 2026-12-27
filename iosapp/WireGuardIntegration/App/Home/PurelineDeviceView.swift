@@ -9,6 +9,7 @@ struct PurelineDeviceView<Settings: View>: View {
     private let settings: () -> Settings
     @State private var confirmingOff = false
     @State private var confirmingLeave = false
+    @State private var askingCode = false
     private let device = PurelineDevice.shared
 
     init(coordinator: PurelineVPNCoordinator, onLocalConnect: (() -> Void)?,
@@ -47,7 +48,9 @@ struct PurelineDeviceView<Settings: View>: View {
             if device.membership != nil { joined }
 
             Section { action(summary) } footer: {
-                if coordinator.previewName != nil {
+                if device.locked {
+                    Text(PurelineJoinL10n.text("lock.on"))
+                } else if coordinator.previewName != nil {
                     Text(PurelineL10n.text("No VPN is running in this preview."))
                         .accessibilityIdentifier("pureline.device.preview")
                 } else if !PurelineVPNCoordinator.supportsTunnel {
@@ -75,13 +78,20 @@ struct PurelineDeviceView<Settings: View>: View {
                     PurelineConnectionDiagnosticsView(coordinator: coordinator)
                 }
                 .accessibilityIdentifier("pureline.device.diagnostics")
-                NavigationLink(PurelineL10n.text("Connection settings"), destination: settings)
-                    .accessibilityIdentifier("pureline.device.settings")
+                if !device.locked {
+                    NavigationLink(PurelineL10n.text("Connection settings"), destination: settings)
+                        .accessibilityIdentifier("pureline.device.settings")
+                }
                 if device.membership == nil, summary.state != .needsSetup, coordinator.selectedMode == .remote { joinLink("join.title") }
             }
 
-            if device.membership != nil {
+            if device.membership != nil, !device.locked {
                 Section {
+                    if device.certificateTrusted, !device.removedElsewhere, coordinator.phase == .connected {
+                        Button(PurelineJoinL10n.text("lock.action")) { askingCode = true }
+                            .disabled(device.busy)
+                            .accessibilityIdentifier("pureline.device.lock")
+                    }
                     Button(PurelineJoinL10n.text("leave.action"), role: .destructive) { confirmingLeave = true }
                         .disabled(device.busy)
                         .accessibilityIdentifier("pureline.device.leave")
@@ -93,6 +103,7 @@ struct PurelineDeviceView<Settings: View>: View {
                 }
             }
         }
+        .sheet(isPresented: $askingCode) { PurelineLockView(device: device, opening: device.locked) }
         .navigationTitle(PurelineL10n.text("This device"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -128,19 +139,22 @@ struct PurelineDeviceView<Settings: View>: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("pureline.device.person")
-                if person.access == .high, !device.removedElsewhere {
+                if person.access == .high, !device.removedElsewhere, !device.locked {
                     NavigationLink(PurelineJoinL10n.text("apps.title")) { PurelineUnfilteredAppsView(device: device) }
                         .accessibilityIdentifier("pureline.device.apps")
                 }
             } footer: {
-                if person.access == .high { Text(PurelineJoinL10n.text("apps.note")) }
+                if person.access == .high, !device.locked { Text(PurelineJoinL10n.text("apps.note")) }
             }
         }
     }
 
     @ViewBuilder
     private func action(_ summary: PurelineDeviceSummary) -> some View {
-        if device.removedElsewhere {
+        if device.locked {
+            Button(PurelineJoinL10n.text("unlock.action")) { askingCode = true }
+                .accessibilityIdentifier("pureline.device.unlock")
+        } else if device.removedElsewhere {
             EmptyView()
         } else if summary.state == .needsSetup {
             joinLink("join.withCode")

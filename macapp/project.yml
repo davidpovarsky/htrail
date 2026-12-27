@@ -48,9 +48,11 @@ targets:
       - path: ../iosapp/WireGuardIntegration/App/PurelineL10n.swift
       - path: ../iosapp/WireGuardIntegration/App/Localizations
       - path: ../iosapp/WireGuardIntegration/App/Join/PurelineCertificate.swift
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineCodeLock.swift
       - path: ../iosapp/WireGuardIntegration/App/Join/PurelineDevice.swift
       - path: ../iosapp/WireGuardIntegration/App/Join/PurelineDeviceStatus.swift
       - path: ../iosapp/WireGuardIntegration/App/Join/PurelineJoinService.swift
+      - path: ../iosapp/WireGuardIntegration/App/Join/PurelineLockView.swift
       - path: ../iosapp/WireGuardIntegration/App/Join/PurelineUnfilteredAppsView.swift
       - path: ../iosapp/WireGuardIntegration/App/Home/PurelineAppAccess.swift
       - path: ../iosapp/WireGuardIntegration/App/Home/PurelineDeviceSummary.swift
@@ -107,6 +109,7 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         PurelineKeychainGroup: "$(AppIdentifierPrefix)com.davidpovarsky.pureline"
+        PurelineJoinURL: "$(PURELINE_JOIN_URL)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
           NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).PacketTunnelProvider"

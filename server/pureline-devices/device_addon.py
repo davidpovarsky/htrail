@@ -37,6 +37,7 @@ class PurelineDevices:
     def __init__(self, path=None):
         self.levels = Levels(path or os.environ["PURELINE_DEVICES_DB"])
         self.task = None
+        self.refresh()  # Load the initial snapshot before accepting connections.
 
     def running(self):
         self.task = asyncio.create_task(self.watch())
@@ -56,9 +57,10 @@ class PurelineDevices:
         except Exception as error:
             # The last known levels stay in force; with none known, everything is refused.
             logging.error(f"Device list unavailable: {type(error).__name__}")
-            return
+            return False
         if changed:
             self.disconnect(changed)
+        return True
 
     @staticmethod
     def disconnect(addresses):

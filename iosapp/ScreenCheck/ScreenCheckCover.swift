@@ -70,8 +70,13 @@ final class ScreenTimeCover: ScreenCheckCover {
     private let store = ManagedSettingsStore(named: .init("pureline.screen-check"))
     let coversScreen = true
 
+    // Authorization belongs to the app, even though the shield and the removal rule use separate stores.
+    static func authorizeApps() async throws {
+        try await AuthorizationCenter.shared.requestAuthorization(for: PurelineDevice.shared.locked ? .child : .individual)
+    }
+
     func authorize() async throws {
-        try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
+        try await ScreenTimeCover.authorizeApps()
         // A crash while covered would otherwise leave every app shielded.
         hide()
     }
@@ -118,7 +123,7 @@ struct ScreenCheckCoveredAppsButton: View {
         Button(PurelineL10n.text("Choose apps to cover"), systemImage: "square.grid.2x2") {
             Task {
                 // The picker is empty without this permission.
-                try? await AuthorizationCenter.shared.requestAuthorization(for: .individual)
+                try? await ScreenTimeCover.authorizeApps()
                 isChoosing = true
             }
         }

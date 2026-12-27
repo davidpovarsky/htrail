@@ -126,6 +126,7 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected:** remembering by address (the same address can later serve another image); matching similar images
   (a near match could open a forbidden one); storing blurred copies unencrypted.
 - **When customers get different strictness levels**, the level must become part of the key.
+
 ## 2026-12-24: Embedded pictures release activated
 
 - `20261224-v11-embedded-images` is live since 18:57 UTC with the owner's approval; the production checks passed. Undo with that
@@ -286,6 +287,7 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Limits:** a very busy device still has one core. The video judge and its places are shared by all.
 - **Before a release:** services for the further processes, release scripts that know them, and the owner's yes. The live
   server has 2 cores that are already busy, so it gains only on a server with more cores.
+
 ## 2026-12-25: The opening: one line closes the shield
 
 - **What:** On a full launch one line comes down both sides of the shield, closes, and the check mark is drawn in it.
@@ -315,6 +317,7 @@ Append-only. Major product and architecture choices, with the alternatives that 
   Partout (GPL or a paid license); AmneziaWG (brings Xray and many more dependencies); Mullvad's own wireguard-go fork
   (they left it for GotaTun); copying Mullvad's iOS code (GPL).
 - **Kept on purpose:** a change of network keeps the session and the counters; a lost socket is replaced, never fatal.
+
 ## 2026-12-25: Windows app
 
 - WireGuard's official embeddable service, not our own code around its driver: it also sets routes and name servers and blocks traffic outside the tunnel.
@@ -353,6 +356,7 @@ Append-only. Major product and architecture choices, with the alternatives that 
 - **Rejected:** the usual whole-matrix 8-bit model. On 150 real crops it changed about one decision in five; 8 bits in small blocks is the replacement.
 - **Lock:** a code on the device, with the Windows rules. On an ordinary phone Settings can still stop the VPN; only a phone managed from the start holds.
 - The app's calls to the join service now always go outside the tunnel, so the exception for the filter's own certificate was removed.
+
 ## 2026-12-25: Linux app (linuxapp/, Fedora and GNOME)
 
 - **Choice:** one WireGuard connection that belongs to NetworkManager, reached over its own D-Bus interface. It keeps the key in a file
@@ -424,3 +428,33 @@ Append-only. Major product and architecture choices, with the alternatives that 
   it, and capping a moving wall-clock deadline on every request. Moving the clock could still skip the wait
   or renew it forever. A fixed pool of socket readers could all be occupied by silent callers, so wait for
   readable packets together and keep changes to the lock serial.
+
+## 2026-12-27: Keep the app API in step with enforcement (not live)
+
+- Release the proxy, then enrollment, then the two public routes. Reverse that order on rollback.
+  [Release checks and rollback](../server/pureline-devices/README.md#releasing-app-choices) require a matching
+  runtime manifest and a working choice reader. A healthy v16 proxy alone cannot enforce these settings.
+- Exclude shared sign-in endpoints even when an app has no other eligible host. For mail, remember old addresses
+  only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
+- **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
+  rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
+
+## 2026-12-27: Open proposal — protecting Pureline outside the app
+
+- **Unmanaged Mac.** Give the child a standard account and keep the administrator password with the parent.
+  None of the options below prevents an administrator from switching off the VPN in System Settings.
+- A [signed, notarized installer](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) can install root-owned files in a protected directory.
+  The customer authorizes installation. Check the enclosing directory too, since write access there can permit deletion. An administrator can remove the files as root.
+- A bundled [SMAppService LaunchDaemon](https://developer.apple.com/documentation/servicemanagement/smappservice) needs [administrator approval](https://developer.apple.com/videos/play/wwdc2022/10096/).
+  It could watch for outages after the window closes. It needs a way to coordinate with the user's VPN owner. An administrator can disable the background item or remove the bundle.
+- [Immutable file flags](https://developer.apple.com/library/archive/documentation/OpenSource/Conceptual/ShellScripting/ShellScriptSecurity/ShellScriptSecurity.html) impede updates too.
+  The owner or root can clear a user flag. A system flag requires root and may need recovery access to undo. Reject both for normal installs.
+- [Developer ID distribution](https://developer.apple.com/documentation/technotes/tn3134-network-extension-provider-deployment) requires a packet tunnel system extension in place of our Mac App Store app extension.
+  Sign with the appropriate entitlements and have the customer approve activation. A [system extension](https://developer.apple.com/documentation/systemextensions) serves all users but deleting the app can remove it.
+  Apple's [nonremovable settings](https://developer.apple.com/documentation/devicemanagement/systemextensions) require management.
+- **Supervised iPad.** Back up first. [Manual supervision](https://support.apple.com/guide/deployment/about-device-supervision-dep1d89f0bff/1/web/1.0) erases an existing device. Enroll a new one at setup.
+  Use nonremovable enrollment and a managed [VPN payload](https://developer.apple.com/documentation/devicemanagement/vpn) with VPNType VPN, VPNSubType the app ID and ProviderBundleIdentifier the extension ID.
+  Adapt provisioning for the managed profile and its key reference. Set [ProviderType packet-tunnel, OnDemandEnabled 1, OnDemandUserOverrideDisabled 1](https://developer.apple.com/documentation/devicemanagement/vpn/vpn-data.dictionary)
+  and a catch-all Connect rule. This locks the Connect On Demand toggle. IncludeAllNetworks controls routing. Neither promises uninterrupted service.
+  [allowVPNCreation false and allowAppRemoval false](https://developer.apple.com/documentation/devicemanagement/restrictions) restrict competing configurations and app removal. Managed apps can still create VPNs.
+  [Always On VPN](https://developer.apple.com/documentation/devicemanagement/networkvpnalwayson) requires IKEv2. It cannot make this third-party WireGuard tunnel always on.

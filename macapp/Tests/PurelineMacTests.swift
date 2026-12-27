@@ -6,7 +6,20 @@ import Testing
 
 private final class Memory: PurelineMembershipStoring {
     var value: PurelineMembership?
-    func load() -> PurelineMembership? { value }
+    var lock: PurelineCodeLock?
+    var unreadable = false, lockUnreadable = false, writeFails = false
+    func load() throws -> PurelineMembership? {
+        if unreadable { throw PurelineCodeLock.Failure.storage }
+        return value
+    }
+    func loadLock() throws -> PurelineCodeLock? {
+        if lockUnreadable { throw PurelineCodeLock.Failure.storage }
+        return lock
+    }
+    func saveLock(_ lock: PurelineCodeLock?) throws {
+        if writeFails { throw PurelineCodeLock.Failure.storage }
+        self.lock = try lock.map { try JSONDecoder().decode(PurelineCodeLock.self, from: JSONEncoder().encode($0)) }
+    }
     func save(_ value: PurelineMembership?) throws { self.value = value }
 }
 
@@ -18,6 +31,12 @@ private final class FakeVPN: PurelineVPNManaging {
     var refuses = false
     var unreadable = false
     var removed = false
+    var removalReply: (() -> Void)?
+    var removedFromAccount = false
+    func checkRemoval(token: String, confirmed: @escaping () -> Void) {
+        removalReply = confirmed
+        if removedFromAccount { confirmed() }
+    }
     func removeRemote() async throws { removed = true; state.profiles = [] }
     func load() async throws -> PurelineVPNSystemState {
         if unreadable { throw PurelineVPNFailure.message("unreadable") }
@@ -39,6 +58,183 @@ private final class FakeVPN: PurelineVPNManaging {
     }
     func installLocal(port: Int) async throws {}
     func requestStatistics(_ reply: @escaping (Data?) -> Void) throws { reply(nil) }
+}
+
+private final class AccountReply: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+    override func startLoading() {
+        let url = request.url!
+        guard let status = Int(url.pathComponents[1]) else {
+            client?.urlProtocol(self, didFailWithError: URLError(.timedOut))
+            return
+        }
+        let response = HTTPURLResponse(url: status == 302 ? url.appendingPathComponent("login") : url,
+                                       statusCode: status == 302 ? 401 : status, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data("{}".utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
+@MainActor
+struct LockTests {
+    private func owner(_ vpn: FakeVPN) -> PurelineVPNCoordinator {
+        PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
+    }
+
+    @Test func matchesWindows() throws {
+        #expect(throws: PurelineCodeLock.Failure.short) { try PurelineCodeLock.create(code: "🔐a") }
+        #expect(throws: PurelineCodeLock.Failure.short) { try PurelineCodeLock.create(code: String(repeating: "🔐", count: 32) + "a") }
+        let short = try PurelineCodeLock.create(code: "🔐🔐")
+        let long = try PurelineCodeLock.create(code: String(repeating: "🔐", count: 32))
+        #expect(short.salt.count == 16 && long.hash.count == 32 && short.salt != long.salt)
+        // Independent PBKDF2 vector including a surrogate pair and an embedded zero.
+        let vector = PurelineCodeLock(salt: Data(0..<16), hash: Data(base64Encoded: "b0IAZJSXLkFv3aIryTkSj0O6ZcCtK7JioLsAJfzjuRI=")!)
+        #expect(try vector.opens("🔐a\0é"))
+        #expect(try !vector.opens("🔐a\0e"))
+        var lock = short
+        let now = Date()
+        for minutes in [0, 0, 0, 0, 1, 2, 4, 8, 16, 32, 60, 60] {
+            lock = lock.afterWrong(at: now)
+            #expect(lock.until == (minutes == 0 ? nil : now.addingTimeInterval(Double(minutes * 60))))
+        }
+    }
+
+    @Test func wrongAnswersSurviveRestartAndClockRollback() async throws {
+        let memory = Memory()
+        memory.value = .init(token: "token", certificate: "", device: nil)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        var now = Date(timeIntervalSince1970: 10_000)
+        func restart() -> PurelineDevice {
+            PurelineDevice(coordinator: owner(FakeVPN()), store: memory, now: { now })
+        }
+        for count in 1...5 {
+            let device = restart()
+            await device.unlock(code: "0000")
+            #expect(device.error == PurelineCodeLock.Failure.wrong.localizedDescription)
+            #expect(memory.lock?.wrong == count)
+        }
+        let device = restart()
+        for second in [8_000, 10_059] {
+            now = Date(timeIntervalSince1970: Double(second))
+            await device.unlock(code: "1234")
+            #expect(device.locked && device.error == PurelineCodeLock.Failure.wait.localizedDescription)
+            #expect(memory.lock?.wrong == 5)
+        }
+        now.addTimeInterval(1)
+        await device.unlock(code: "0000")
+        #expect(memory.lock?.until == now.addingTimeInterval(120))
+        now.addTimeInterval(120)
+        memory.writeFails = true
+        await device.unlock(code: "0000")
+        #expect(device.error == PurelineCodeLock.Failure.storage.localizedDescription)
+        await device.unlock(code: "1234")
+        #expect(device.locked && memory.lock != nil)
+        memory.writeFails = false
+        await device.unlock(code: "1234")
+        #expect(!device.locked && !restart().locked)
+    }
+
+    @Test func aWrongClockCostsAtMostAnHour() async throws {
+        let memory = Memory()
+        memory.value = .init(token: "token", certificate: "", device: nil)
+        var now = Date(timeIntervalSince1970: 3_000_000)
+        var lock = try PurelineCodeLock.create(code: "1234")
+        for _ in 1...5 { lock = lock.afterWrong(at: now) }
+        memory.lock = lock
+        now = Date(timeIntervalSince1970: 1_000)  // the clock was a month ahead, or somebody moves it back to guess freely
+        let device = PurelineDevice(coordinator: owner(FakeVPN()), store: memory, now: { now })
+        await device.unlock(code: "1234")
+        #expect(device.locked && memory.lock?.until == now.addingTimeInterval(3600))
+        now.addTimeInterval(3600)
+        await device.unlock(code: "1234")
+        #expect(!device.locked && memory.lock == nil)
+    }
+
+    @Test func keychainFailureIsNotAnEmptyKeychain() async throws {
+        let memory = Memory(), vpn = FakeVPN()
+        let coordinator = owner(vpn)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        memory.unreadable = true
+        let device = PurelineDevice(coordinator: coordinator, store: memory)
+        #expect(device.locked && device.error != nil && memory.lock != nil)
+        coordinator.requestDisconnect()
+        await device.join(code: "ABCD")
+        #expect(!coordinator.busy && device.error == PurelineCodeLock.Failure.storage.localizedDescription)
+        memory.unreadable = false
+        memory.lockUnreadable = true
+        await device.keepOn()
+        #expect(device.locked && memory.lock != nil)
+        memory.lockUnreadable = false
+        await device.keepOn()
+        #expect(!device.locked && memory.lock == nil)
+    }
+
+    @Test func onlyTheAccountCanReleaseTheLock() async throws {
+        let config = URLSessionConfiguration.ephemeral
+        config.protocolClasses = [AccountReply.self]
+        let session = URLSession(configuration: config)
+        defer { session.invalidateAndCancel() }
+        let memory = Memory()
+        memory.value = .init(token: "token", certificate: "", device: nil)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        var reply = "500"
+        var now = Date()
+        let device = PurelineDevice(coordinator: owner(FakeVPN()), store: memory, now: { now }) {
+            try PurelineJoinService(address: "https://example.invalid/" + reply, session: session)
+        }
+        for answer in ["500", "timeout", "403", "200", "302", "401"] {
+            reply = answer
+            let check = PurelineRemovalCheck(token: "token")
+            let result = await check.answer(base: "https://example.invalid/" + reply, session: session)
+            #expect(result == (reply == "401" ? PurelineRemovalCheck.confirmed : nil))
+            await device.refreshLevel()
+            #expect(device.removedElsewhere == (reply == "401"))
+            #expect(device.locked == (reply != "401"))
+            #expect((memory.lock != nil) == device.locked)
+            now.addTimeInterval(31)
+        }
+    }
+
+    @Test func aDeadTunnelCanReceiveConfirmationFromItsProvider() async throws {
+        let memory = Memory(), vpn = FakeVPN()
+        memory.value = .init(token: "token", certificate: "", device: nil)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        let device = PurelineDevice(coordinator: owner(vpn), store: memory, service: {
+            throw PurelineJoinService.Failure.unreachable
+        })
+        await device.refreshLevel()
+        #expect(device.locked && !device.removedElsewhere)
+        let confirmed = try #require(vpn.removalReply)
+        confirmed()
+        for _ in 0..<20 where device.locked { await Task.yield() }
+        #expect(device.removedElsewhere && !device.locked && memory.lock == nil)
+    }
+
+    @Test func lockedDeviceRefusesChangesBeforeCallingTheService() async throws {
+        let memory = Memory(), vpn = FakeVPN()
+        memory.value = .init(token: "token", certificate: "", device: nil)
+        memory.lock = try PurelineCodeLock.create(code: "1234")
+        let coordinator = owner(vpn)
+        var called = false
+        let device = PurelineDevice(coordinator: coordinator, store: memory, service: {
+            called = true
+            throw PurelineJoinService.Failure.unreachable
+        })
+        let held = PurelineCodeLock.Failure.held.localizedDescription
+        await device.lock(code: "5678")
+        #expect(device.error == held)
+        await device.join(code: "ABCD")
+        #expect(device.error == held)
+        await device.leave()
+        #expect(device.error == held)
+        let choice = await device.choose("open", app: "whatsapp")
+        #expect(!choice.kept && !called && device.error == held)
+        await coordinator.removeRemote()
+        #expect(!vpn.removed && coordinator.error == held && device.membership != nil)
+    }
 }
 
 struct JoinTests {
@@ -134,6 +330,28 @@ struct LeaveTests {
         #expect(!asked && device.membership != nil)
         #expect(device.error == PurelineJoinService.Failure.unreachable.errorDescription)
     }
+
+    @Test(arguments: [true, false])
+    func onlyAConfirmedRemovalGivesTheInternetBack(removed: Bool) async throws {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = PurelineMembership(token: "t", certificate: "", device: nil)
+        vpn.removedFromAccount = removed
+        try await vpn.start(.remote, whileCurrent: { true })
+        let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: false)
+        await coordinator.refresh()
+        let device = PurelineDevice(coordinator: coordinator, store: memory, service: { try PurelineJoinService(address: "https://127.0.0.1:1") })
+        await device.refreshLevel()
+        for _ in 0..<50 where removed && coordinator.anyActive { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(device.removedElsewhere == removed && coordinator.anyActive == !removed)
+        #expect(device.membership != nil)  // the certificate is still here to clean up
+    }
+}
+
+struct RemovalCheckTests {
+    @Test(arguments: [nil, "", "http://127.0.0.1:1", "https://127.0.0.1:1"])
+    func noAnswerIsNoRemoval(base: String?) async {
+        #expect(await PurelineRemovalCheck(token: "t").answer(base: base, session: .shared) == nil)
+    }
 }
 
 /// Against the real service, started beside the tests; the runner writes its address and codes.
@@ -174,6 +392,14 @@ struct RealServiceTests {
         #expect(await device.apps() == nil)
     }
 
+    @Test func theServiceSaysThatADeviceWasRemoved() async {
+        let vpn = FakeVPN(), memory = Memory()
+        memory.value = PurelineMembership(token: "no-such-device-token-000000", certificate: "", device: nil)
+        let device = make(vpn, memory)
+        await device.refreshLevel()
+        #expect(device.removedElsewhere)
+    }
+
     @Test func failedInstallLeavesNoDeviceBehind() async throws {
         let vpn = FakeVPN(), memory = Memory()
         vpn.refuses = true
@@ -190,15 +416,16 @@ struct RealServiceTests {
 @MainActor
 @Suite(.serialized, .enabled(if: FileManager.default.fileExists(atPath: "/tmp/pureline-mac-shots")))
 struct Pictures {
-    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true), ("apps", "high", true)])
+    @Test(arguments: [("join", nil, true), ("on", "high", true), ("approval", "high", false), ("unfiltered", "none", true), ("apps", "high", true), ("locked", "high", true), ("lock", "high", true), ("unlock", "high", true)])
     func draw(name: String, level: String?, trusted: Bool) async throws {
         for dark in [false, true] {
             let vpn = FakeVPN()
             UserDefaults.standard.set(level == nil ? nil : "connected", forKey: "purelineConnectionPreview")
             let coordinator = PurelineVPNCoordinator(backend: vpn, supportsTunnel: true, initialMode: .remote, useLaunchPreview: true)
             let device = PurelineDevice(coordinator: coordinator, store: Memory())
-            device.preview(level: level, trusted: trusted)
+            device.preview(level: level, trusted: trusted, locked: name.hasSuffix("locked") || name == "unlock")
             let content = name == "apps" ? AnyView(PurelineUnfilteredAppsView(device: device).frame(width: 460, height: 560))
+                : name.hasSuffix("lock") ? AnyView(PurelineLockView(device: device, opening: name == "unlock"))
                 : AnyView(MacHomeView(coordinator: coordinator, device: device).frame(width: 420).fixedSize(horizontal: false, vertical: true))
             let view = NSHostingView(rootView: content
                 .background(Color(nsColor: .windowBackgroundColor))

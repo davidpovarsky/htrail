@@ -1,8 +1,13 @@
 import Foundation
+import NetworkExtension
 import Observation
 import Security
 #if os(iOS)
 import UIKit
+#if PURELINE_SCREEN_TIME
+import FamilyControls
+import ManagedSettings
+#endif
 #endif
 
 /// These tables have short names as keys, so a language without a translation takes the English text.
@@ -34,7 +39,9 @@ struct PurelineMembership: Codable, Equatable {
 }
 
 protocol PurelineMembershipStoring {
-    func load() -> PurelineMembership?
+    func load() throws -> PurelineMembership?
+    func loadLock() throws -> PurelineCodeLock?
+    func saveLock(_ lock: PurelineCodeLock?) throws
     func save(_ value: PurelineMembership?) throws
 }
 
@@ -45,25 +52,41 @@ struct PurelineKeychainMembership: PurelineMembershipStoring {
     private let account = "this-device"
     #endif
 
-    private var query: [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.davidpovarsky.pureline.membership",
+    func load() throws -> PurelineMembership? { try read("membership") }
+    func save(_ value: PurelineMembership?) throws { try write(value, "membership") }
+    func loadLock() throws -> PurelineCodeLock? { try read("lock") }
+    func saveLock(_ lock: PurelineCodeLock?) throws { try write(lock, "lock") }
+
+    private func query(_ service: String) -> [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "com.davidpovarsky.pureline." + service,
          kSecAttrAccount: account, kSecUseDataProtectionKeychain: true]
     }
 
-    func load() -> PurelineMembership? {
+    private func read<T: Decodable>(_ service: String) throws -> T? {
         var result: CFTypeRef?
-        guard SecItemCopyMatching(query.merging([kSecReturnData: true]) { $1 } as CFDictionary, &result) == errSecSuccess,
-              let data = result as? Data else { return nil }
-        return try? JSONDecoder().decode(PurelineMembership.self, from: data)
+        let request = query(service).merging([kSecReturnData: true]) { $1 }
+        let status = SecItemCopyMatching(request as CFDictionary, &result)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess, let data = result as? Data else { throw PurelineCodeLock.Failure.storage }
+        return try JSONDecoder().decode(T.self, from: data)
     }
 
-    func save(_ value: PurelineMembership?) throws {
-        SecItemDelete(query as CFDictionary)
-        guard let value else { return }
-        let item = query.merging([kSecValueData: try JSONEncoder().encode(value),
-                                  kSecAttrAccessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 }
-        let status = SecItemAdd(item as CFDictionary, nil)
-        guard status == errSecSuccess else { throw PurelineWGKeychain.StorageError.failed(status) }
+    private func write<T: Encodable>(_ value: T?, _ service: String) throws {
+        let key = query(service)
+        guard let value else {
+            let status = SecItemDelete(key as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else { throw PurelineCodeLock.Failure.storage }
+            return
+        }
+        // A failed replacement must leave the old lock and attempt count intact.
+        let data: [CFString: Any] = [kSecValueData: try JSONEncoder().encode(value)]
+        var status = SecItemUpdate(key as CFDictionary, data as CFDictionary)
+        if status == errSecItemNotFound {
+            var item = key.merging(data) { $1 }
+            item[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+            status = SecItemAdd(item as CFDictionary, nil)
+        }
+        guard status == errSecSuccess else { throw PurelineCodeLock.Failure.storage }
     }
 }
 
@@ -77,11 +100,12 @@ final class PurelineDevice {
 
     #if os(iOS)
     static let shared: PurelineDevice = {
-        let device = PurelineDevice(coordinator: .shared)
+        let device = PurelineDevice(coordinator: PurelineVPNCoordinator())
         #if DEBUG
         let settings = UserDefaults.standard
-        if PurelineVPNCoordinator.shared.previewName != nil {
-            device.preview(level: settings.string(forKey: "purelinePreviewLevel"), trusted: !settings.bool(forKey: "purelinePreviewUntrusted"))
+        if device.coordinator.previewName != nil {
+            device.preview(level: settings.string(forKey: "purelinePreviewLevel"), trusted: !settings.bool(forKey: "purelinePreviewUntrusted"),
+                           locked: settings.bool(forKey: "purelinePreviewLocked"))
         }
         #endif
         return device
@@ -92,18 +116,148 @@ final class PurelineDevice {
     private var previewApps: PurelineJoinService.AppList?
     #endif
 
-    private let coordinator: PurelineVPNCoordinator
+    let coordinator: PurelineVPNCoordinator
+    private var held: PurelineCodeLock?
+    private var storageFailed = false
+    var locked: Bool { storageFailed || held != nil }
+    private let now: () -> Date
+    private var monitor: Task<Void, Never>?
+    #if os(iOS) && PURELINE_SCREEN_TIME
+    static let blocksRemovalOfAllApps = true
+    private let removal = ManagedSettingsStore(named: .init("pureline.removal"))
+    #endif
     private let store: PurelineMembershipStoring
     private let service: () throws -> PurelineJoinService
     private var lastLevelRead = Date.distantPast
 
     init(coordinator: PurelineVPNCoordinator, store: PurelineMembershipStoring = PurelineKeychainMembership(),
+         now: @escaping () -> Date = { Date() },
          service: @escaping () throws -> PurelineJoinService = PurelineJoinService.configured) {
         self.coordinator = coordinator
         self.store = store
         self.service = service
-        membership = store.load()
+        self.now = now
+        restore()
+    }
+
+    private func restore() {
+        do {
+            let member = try store.load()
+            let saved = try store.loadLock()
+            // After reinstall, only a confirmed missing membership makes the lock an orphan.
+            if member == nil, saved != nil { try store.saveLock(nil) }
+            if member != nil { try saved?.validate() }
+            membership = member
+            checkCertificate()
+            storageFailed = false
+            error = nil
+            setLock(member == nil ? nil : saved)
+            #if os(iOS) && PURELINE_SCREEN_TIME
+            if let held {
+                Task {
+                    do {
+                        try await AuthorizationCenter.shared.requestAuthorization(for: .child)
+                        if self.held?.salt == held.salt { removal.application.denyAppRemoval = true }
+                    } catch {
+                        if self.held?.salt == held.salt { self.error = error.localizedDescription }
+                    }
+                }
+            }
+            #endif
+        } catch {
+            storageFailed = true
+            self.error = PurelineCodeLock.Failure.storage.localizedDescription
+            coordinator.lockFailure = PurelineCodeLock.Failure.storage
+            watch()
+        }
+    }
+
+    private func setLock(_ value: PurelineCodeLock?) {
+        held = value
+        coordinator.lockFailure = value == nil ? nil : PurelineCodeLock.Failure.held
+        #if os(iOS) && PURELINE_SCREEN_TIME
+        if value == nil { removal.application.denyAppRemoval = nil }
+        #endif
+        if locked { watch() }
+        else { monitor?.cancel(); monitor = nil }
+    }
+
+    private func saveLock(_ value: PurelineCodeLock?) throws {
+        do { try store.saveLock(value) }
+        catch { throw PurelineCodeLock.Failure.storage }
+        setLock(value)
+    }
+
+    // The Mac menu can outlive the window. Preference changes need not send a VPN status event.
+    private func watch() {
+        guard monitor == nil else { return }
+        monitor = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(5)) } catch { return }
+                guard self != nil else { return }
+                await self?.keepOn()
+                // Waiting for an unreachable account service must not stall repair.
+                if self?.held != nil { Task { [weak self] in await self?.refreshLevel() } }
+            }
+        }
+    }
+
+    func keepOn() async {
+        if storageFailed { restore() }
+        guard held != nil, !coordinator.busy else { return }
+        await coordinator.refresh()
+        guard held != nil, !coordinator.busy else { return }
+        guard let remote = coordinator.remoteProfile else { return }
+        if [.disconnected, .invalid].contains(remote.status) || (remote.status == .connected && !remote.onDemand) {
+            coordinator.requestConnection(.remote)
+        }
+    }
+
+    private func needsUnlocked() throws {
+        if let failure = coordinator.lockFailure { throw failure }
+    }
+
+    func lock(code: String) async {
+        await work {
+            try self.needsUnlocked()
+            try self.checkReady()
+            let made = try await Task.detached { try PurelineCodeLock.create(code: code) }.value
+            #if os(iOS) && PURELINE_SCREEN_TIME
+            try await AuthorizationCenter.shared.requestAuthorization(for: .child)
+            #endif
+            #if os(iOS)
+            await self.probeCertificate()
+            #endif
+            await self.coordinator.refresh()
+            try self.checkReady()
+            try self.saveLock(made)
+            #if os(iOS) && PURELINE_SCREEN_TIME
+            self.removal.application.denyAppRemoval = true
+            #endif
+        }
+    }
+
+    private func checkReady() throws {
         checkCertificate()
+        guard membership != nil, !removedElsewhere, certificateTrusted, !coordinator.busy,
+              coordinator.phase == .connected, coordinator.remoteProfile?.status == .connected else {
+            throw PurelineCodeLock.Failure.notReady
+        }
+    }
+
+    func unlock(code: String) async {
+        await work {
+            if self.storageFailed { throw PurelineCodeLock.Failure.storage }
+            guard let current = self.held else { return }
+            if let waiting = current.waiting(at: self.now()) {
+                if waiting != current { try self.saveLock(waiting) }
+                throw PurelineCodeLock.Failure.wait
+            }
+            let opens = try await Task.detached { try current.opens(code) }.value
+            guard self.held == current else { return }  // a 401 may have arrived meanwhile
+            try self.saveLock(opens ? nil : current.afterWrong(at: self.now()))
+            if !opens { throw PurelineCodeLock.Failure.wrong }
+        }
     }
 
     var device: PurelineJoinService.Device? { membership?.device }
@@ -119,6 +273,7 @@ final class PurelineDevice {
 
     func join(code: String) async {
         await work {
+            try self.needsUnlocked()
             let service = try self.service()
             let (joined, profile) = try await service.join(code: code, name: Self.name)
             do {
@@ -153,12 +308,22 @@ final class PurelineDevice {
         if let previewApps { return previewApps }
         #endif
         guard let membership else { return nil }
-        return try? await service().apps(token: membership.token)
+        do { return try await service().apps(token: membership.token) }
+        catch PurelineJoinService.Failure.removed { removed(token: membership.token) }
+        catch {}
+        return nil
     }
 
     /// The list as it is afterwards, and whether the choice was kept. The list is always read again:
     /// saving closes this device's connections, so the answer to it can get lost.
     func choose(_ choice: String, app: String) async -> (PurelineJoinService.AppList?, kept: Bool) {
+        guard !busy else { return (nil, false) }
+        if let failure = coordinator.lockFailure {
+            error = failure.localizedDescription
+            return (nil, false)
+        }
+        busy = true
+        defer { busy = false }
         #if DEBUG
         if let index = previewApps?.apps.firstIndex(where: { $0.id == app }) {
             previewApps?.apps[index].choice = choice
@@ -166,7 +331,9 @@ final class PurelineDevice {
         }
         #endif
         guard let membership else { return (nil, false) }
-        try? await service().choose(choice, app: app, token: membership.token)
+        do { try await service().choose(choice, app: app, token: membership.token) }
+        catch PurelineJoinService.Failure.removed { removed(token: membership.token) }
+        catch {}
         var list = await apps()
         if list == nil {  // the connection may need a moment to come back
             try? await Task.sleep(for: .seconds(1))
@@ -215,8 +382,9 @@ final class PurelineDevice {
     /// Outside the tunnel: the server closes it while removing the device, so an answer through it never arrives.
     /// If the server cannot be told, filtering comes back, because a device it still knows could not join again cleanly.
     func leave() async {
-        guard let membership else { return }
         await work {
+            try self.needsUnlocked()
+            guard let membership = self.membership else { return }
             let connected = self.coordinator.anyActive
             do {
                 if connected, await !self.coordinator.disconnectAndWait() { throw PurelineJoinService.Failure.unreachable }
@@ -247,8 +415,8 @@ final class PurelineDevice {
 
     /// The level is decided elsewhere, so it is read again now and then.
     func refreshLevel() async {
-        guard let current = membership, !busy, Date.now.timeIntervalSince(lastLevelRead) > 30 else { return }
-        lastLevelRead = .now
+        guard let current = membership, !busy, now().timeIntervalSince(lastLevelRead) > 30 else { return }
+        lastLevelRead = now()
         do {
             let device = try await service().device(token: current.token)
             guard membership?.token == current.token, device != current.device else { return }
@@ -258,8 +426,25 @@ final class PurelineDevice {
             if certificateTrusted { await probeCertificate() }  // it can be removed in Settings, or be needed only now
             #endif
         } catch PurelineJoinService.Failure.removed {
-            removedElsewhere = true
+            removed(token: current.token)
+        } catch PurelineJoinService.Failure.unreachable {
+            // The server carries nothing for a removed device, so its 401 never arrives through the tunnel.
+            coordinator.checkRemoval(token: current.token) { [weak self] in self?.removed(token: current.token) }
         } catch {}  // offline: the last known level stays on screen
+    }
+
+    /// The server no longer filters or carries anything for this device: the lock opens, and a connection left open
+    /// would only cut off its internet.
+    private func removed(token: String) {
+        guard membership?.token == token else { return }
+        let news = !removedElsewhere
+        removedElsewhere = true
+        if held != nil {
+            do { try saveLock(nil) } catch { self.error = error.localizedDescription; return }
+            if coordinator.anyActive { coordinator.requestDisconnect() }
+        } else if news, coordinator.anyActive {
+            coordinator.requestDisconnect()
+        }
     }
 
     private func work(_ operation: () async throws -> Void) async {
@@ -271,7 +456,9 @@ final class PurelineDevice {
     }
 
     #if DEBUG
-    func preview(level: String?, trusted: Bool) {
+    func preview(level: String?, trusted: Bool, locked: Bool = false) {
+        held = locked ? try? PurelineCodeLock.create(code: "2468") : nil
+        coordinator.lockFailure = locked ? PurelineCodeLock.Failure.held : nil
         membership = level.map { PurelineMembership(token: "preview", certificate: "",
                                                device: .init(name: "Preview", person: "דנה", level: $0)) }
         certificateTrusted = trusted
@@ -289,6 +476,7 @@ final class PurelineDevice {
 
 extension PurelineVPNCoordinator {
     func disconnectAndWait() async -> Bool {
+        guard lockFailure == nil else { return false }
         requestDisconnect()
         for _ in 0..<50 where busy || anyActive {
             try? await Task.sleep(for: .milliseconds(200))
