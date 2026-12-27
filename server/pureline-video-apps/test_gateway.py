@@ -486,3 +486,159 @@ def test_sent_refusal_closes_the_next_piece(site, monkeypatch, ending):
             assert any(gate.limit.closed(name) for name in gate.limit.videos)
 
     drive(site, work, judge, origin)
+
+
+@pytest.mark.parametrize("codec", ["libx264", "libx265"])
+@pytest.mark.parametrize("flags", ["", "+faststart", "+frag_keyframe+empty_moov+default_base_moof"])
+@pytest.mark.parametrize("name", ["a.mov", "a.mp4"])
+def test_quicktime_movies_are_judged(tmp_path, codec, flags, name):
+    """QuickTime labels a track twice. The wrong label hid the pictures from the judge, and all of them played."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=320x180:r=24:d=3", "-f", "lavfi", "-i",
+                    "sine=d=3", "-c:v", codec, "-pix_fmt", "yuv420p", "-g", "24", "-c:a", "aac", "-timecode", "01:00:00:00",
+                    *(["-x265-params", "log-level=none", "-tag:v", "hvc1"] if codec == "libx265" else []),
+                    *(["-movflags", flags] if flags else []), "-f", "mov", tmp_path / "flat"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-display_rotation", "90", "-i", tmp_path / "flat", "-map", "0:v", "-map", "0:a",
+                    "-c", "copy", *(["-movflags", flags] if flags else []), "-f", "mov", tmp_path / name], check=True)
+    data = (tmp_path / name).read_bytes()
+    calls = []
+
+    def judge(action):
+        async def answer(body):
+            calls.append(action)
+            return action
+        return answer
+
+    async def work(get):
+        half = len(data) // 2
+        return [(await get("/" + name))[::2], (await get("/" + name, Range="bytes=0-"))[::2],
+                (await get("/" + name, Range=f"bytes={half}-"))[::2]]
+
+    def shown(body):
+        with av.open(io.BytesIO(body)) as movie:
+            return [frame.to_ndarray(format="gray").std() > 5 for frame in movie.decode(video=0)]
+    whole, opened, tail = drive(tmp_path, work, judge("blur"))
+    assert calls and (whole[0], opened[0]) == (200, 206)
+    for body in (whole[1], opened[1]):
+        assert len(body) == len(data) and len(shown(body)) == 72 and not any(shown(body))
+    if not flags.startswith("+frag"):
+        assert tail == (206, whole[1][len(data) // 2:])
+    assert drive(tmp_path, work, judge("allow"))[0] == (200, data)
+
+
+@pytest.mark.parametrize("change, status", [
+    ("none", 200), ("handler", 502), ("empty handler", 502), ("sound handler", 502), ("other codec", 502),
+    ("sound only", 200)])
+def test_no_video_found_is_not_a_pass(tmp_path, change, status):
+    """A track that is not understood must not make a movie count as one without pictures."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=160x90:r=24:d=1", "-f", "lavfi", "-i",
+                    "sine=d=1", *(["-map", "1"] if change == "sound only" else []), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-movflags", "+faststart", tmp_path / "x.mp4"], check=True)
+    data = (tmp_path / "x.mp4").read_bytes()
+    label = {"handler": b"abcd", "empty handler": bytes(4), "sound handler": b"soun"}.get(change)
+    if label:
+        assert data.count(b"\0\0\0\0vide") == 1
+        data = data.replace(b"\0\0\0\0vide", b"\0\0\0\0" + label)
+    if change == "other codec":
+        assert data.count(b"avc1") == 2  # one of them in the list of compatible brands
+        data = data.replace(b"\0\0\0\0vide", b"\0\0\0\0meta").replace(b"avc1", b"rle ")
+    (tmp_path / "x.mp4").write_bytes(data)
+
+    async def allow(body):
+        return "allow"
+
+    async def work(get):
+        return [(await get("/x.mp4"))[::2], (await get("/x.mp4", Range=f"bytes={len(data) // 2}-"))[::2]]
+    async def serve(request, path):
+        answer = web.FileResponse(path)
+        answer.content_type = "audio/mp4" if status == 200 else "video/mp4"
+        return answer
+    whole, tail = drive(tmp_path, work, allow, serve)
+    assert whole == ((200, data) if status == 200 else (502, b""))
+    assert status == 200 or tail == (502, b"")
+
+
+def test_a_depth_picture_beside_the_video_does_not_stop_it(tmp_path):
+    """Some iPhone movies carry a second picture track that players don't show."""
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=160x90:r=24:d=1", "-map", "0", "-map", "0",
+                    "-pix_fmt", "yuv420p", "-f", "mov", "-movflags", "+faststart", tmp_path / "x.mov"], check=True)
+    data = (tmp_path / "x.mov").read_bytes()
+    at = data.rindex(b"mhlrvide")
+    data = data[:at] + b"mhlrauxv" + data[at + 8:]
+    (tmp_path / "x.mov").write_bytes(data)
+    calls = []
+
+    async def judge(body):
+        calls.append(1)
+        return "allow"
+
+    async def work(get):
+        return await get("/x.mov")
+    status, _, body = drive(tmp_path, work, judge)
+    assert (status, body) == (200, data) and calls
+
+
+@pytest.mark.parametrize("same_length", [False, True])
+@pytest.mark.parametrize("before", ["the start", "a jump", "the whole file"])
+def test_a_file_that_replaces_a_quicktime_movie_is_judged(tmp_path, same_length, before):
+    """A kept table of the old movie would let the new file's pictures pass, and stop an allowed file from opening."""
+    for name, size, seconds in ("old", "160x90", 1), ("new", "320x180", 6):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s={size}:r=24:d={seconds}", "-g", "24",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-f", "mov" if name == "old" else "mp4",
+                        tmp_path / name], check=True)
+    old, new = (tmp_path / "old").read_bytes(), (tmp_path / "new").read_bytes()
+    if same_length:
+        free = len(new) - len(old)
+        old += free.to_bytes(4, "big") + b"free" + bytes(free - 8)
+        (tmp_path / "old").write_bytes(old)
+    now, calls, action = ["old"], [], ["blur"]
+    asked = {"the start": f"bytes=0-{old.index(b'mdat') - 5}", "a jump": f"bytes={old.index(b'mdat') + 900}-"}.get(before)
+    middle = len(new) // 2
+
+    async def judge(body):
+        calls.append(1)
+        return action[0]
+
+    async def serve(request, path):
+        return web.FileResponse(tmp_path / now[0], headers={"Content-Type": "video/mp4"})
+
+    async def first(get, name):
+        now[0] = "old"
+        assert (await get(name, **({"Range": asked} if asked else {})))[0] == (206 if asked else 200)
+        now[0] = "new"
+        calls.clear()
+
+    async def hidden(get):
+        for name, whole in ("/a.mp4", False), ("/b.mp4", True):
+            await first(get, name)
+            blank = (await get(name))[2] if whole else None
+            status, _, tail = await get(name, Range=f"bytes={middle}-")
+            assert status == 206 and calls and tail != new[middle:]
+            assert blank is None or tail == blank[middle:]
+
+    async def allowed(get):
+        action[0] = "allow"
+        await first(get, "/x.mp4")
+        for start, last in (0, 1), (0, None), (middle, None):
+            status, _, body = await get("/x.mp4", Range=f"bytes={start}-{'' if last is None else last}")
+            assert (status, body) == (206, new[start:None if last is None else last + 1])
+    drive(tmp_path, hidden, judge, serve)
+    drive(tmp_path, allowed, judge, serve)
+
+
+def test_a_file_that_changes_during_a_jump_is_refused(tmp_path):
+    """Its header came from the old movie, so its pictures would not be found."""
+    for name, form, seconds in ("old", "mov", 1), ("new", "mp4", 6):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=s=320x180:r=24:d={seconds}", "-g", "24",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-f", form, tmp_path / name], check=True)
+    middle, seen = (tmp_path / "old").stat().st_size // 2, []
+
+    async def serve(request, path):
+        jump = request.headers["Range"].endswith("-")  # the header is read by closed ranges
+        seen.append(jump)
+        return web.FileResponse(tmp_path / ("new" if jump and seen.count(True) > 1 else "old"),
+                                headers={"Content-Type": "video/mp4"})
+
+    async def work(get):
+        status, _, body = await get("/x.mp4", Range=f"bytes={middle}-")
+        assert seen.count(True) == 2 and (status, body) == (502, b"")
+    drive(tmp_path, work, serve=serve)

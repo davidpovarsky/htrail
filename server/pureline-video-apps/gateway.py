@@ -17,6 +17,7 @@ import sys
 import time
 from collections import Counter, OrderedDict, deque
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -387,6 +388,9 @@ class Gateway:
         if tracks:
             if any(t.kind == b"vide" for t in tracks.values()) and not any(t.samples for t in tracks.values()):
                 self.remember(self.starts, urljoin(address, "."), address, 500)
+            # The table of a QuickTime movie is read again for every jump. Another file may be here by then, and
+            # a kept table would let its pictures through.
+            tracks = {k: replace(t, samples=[]) if t.quicktime else t for k, t in tracks.items()}
             self.remember(self.index, address, tracks, 24)
             # Long films have large tables; the newest always stays.
             while len(self.index) > 1 and sum(len(t.samples) for x in self.index.values() for t in x.values()) > 400_000:
@@ -447,7 +451,7 @@ class Gateway:
                 transport = request.transport
                 self.pieces.append(timing.row(transport is None or transport.is_closing()))
 
-    async def media(self, request, address, headers, tracks=None):
+    async def media(self, request, address, headers, tracks=None, length=None):
         try:
             wanted = span(headers.get("Range"))
         except Refused:
@@ -471,6 +475,9 @@ class Gateway:
                 raise Unsupported("unexpected range")
             if origin.headers.get("Content-Type", "").lower().startswith(UMP):
                 return await self.mixed(request, origin)
+            now = origin.headers.get("Content-Range", "").rpartition("/")[2]
+            if length and now.isdigit() and length != now:
+                raise Unsupported("file changed")  # between reading its header and its pictures
             head = await self.peek(origin)
             timing = request[TIMING]
             timing.seconds["download"] = time.monotonic() - timing.start
@@ -499,7 +506,7 @@ class Gateway:
                     tracks = await self.header(address, headers)
                     if not tracks:
                         raise Unsupported("no tracks")
-                    return await self.media(request, address, headers, tracks)
+                    return await self.media(request, address, headers, tracks, now if now.isdigit() else None)
             return await self.movie(request, origin, address, headers, head, wanted, start, first, last, tracks)
 
     async def youtube(self, request, address, headers, body):
@@ -712,8 +719,7 @@ class Gateway:
             cleaner, ready = await begin(tracks)
         except Unsupported as error:
             if str(error) == "pictures before the index":
-                await self.header(address, headers)
-                cleaner, ready = await begin(self.index[address])
+                cleaner, ready = await begin(await self.header(address, headers))
             elif str(error) == "fragment without a header":
                 # No playlist told which header it needs: the newest from the same place.
                 # A wrong one cannot be decoded, and what is not decoded is hidden.
