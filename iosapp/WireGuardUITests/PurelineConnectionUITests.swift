@@ -227,7 +227,7 @@ final class PurelineUnfilteredAppsUITests: XCTestCase {
         shot("unfiltered-menu")
         block.tap()
         expectation(for: NSPredicate(format: "value == %@", "חסומה"), evaluatedWith: app.buttons["pureline.apps.instagram"])
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 30)
         shot("unfiltered-chosen")
         app.terminate()
     }

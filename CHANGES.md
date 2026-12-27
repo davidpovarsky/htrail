@@ -9,7 +9,8 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 Area: `scripts/build_tunnel_engine.sh`, `rust-toolchain.toml` of the tunnel engine, `pureline-ipad.yml`.
 
 - **Was:** the iPad check waited hours for a free Mac with an Apple chip, and GitHub dropped it each time.
-- **Changed:** it runs on GitHub's Intel Macs, and there the engine is also built for the Intel simulator.
+- **Changed:** it runs on GitHub's Intel Macs, and there the engine is also built for the Intel simulator. The simulator is slow there, so
+  the test of the app list waits longer for a choice to show.
 - **Must not break:** devices, Macs and Apple chip simulators get the same engine as before.
 - **Tests:** the `Pureline iPad` workflow.
 
