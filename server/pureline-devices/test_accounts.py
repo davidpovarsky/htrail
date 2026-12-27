@@ -1,14 +1,16 @@
 """Pureline sign-in, using local fixtures only."""
 import io
 import json
+import os
 import secrets
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import closing, redirect_stderr, redirect_stdout
 from http.client import HTTPConnection
 from pathlib import Path
 from types import SimpleNamespace
@@ -55,14 +57,14 @@ class ProviderTest(unittest.TestCase):
         header = encode(b'{"typ":"at+jwt","alg":"EdDSA"}')
         body = encode(json.dumps(self.claims | changes).encode())
         data = f"{header}.{body}"
-        self.refresh = secret()
-        self.response.read.return_value = json.dumps(dict(token_type="Bearer", refresh_token=self.refresh,
-                                                          access_token=data + "." + encode(sign(data.encode())))).encode()
+        token = data + "." + encode(sign(data.encode()))
+        self.response.read.return_value = json.dumps(dict(token_type="Bearer", scope=provider.SCOPE,
+                                                          expires_in=900, access_token=token)).encode()
 
     def exchange(self):
         return self.provider.exchange(self.code, self.verifier)
 
-    def test_direct_exchange_only_and_revoke(self):
+    def test_direct_exchange_only(self):
         self.token()
         state = secret()
         url = self.provider.authorize(state, self.verifier)
@@ -72,29 +74,40 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(params(url), dict(common, state=state, response_type="code", code_challenge_method="S256",
                                            code_challenge=provider.challenge(self.verifier)))
         self.assertEqual(self.exchange(), ("itorah", SUBJECT))
-        self.assertEqual(self.connection.call_count, 2)
-        for call in self.connection.call_args_list:
-            self.assertEqual(call.args, ("api.itorah.pp.ua",))
-            self.assertEqual(call.kwargs, {"timeout": 5})
-        token, revoke = self.conn.request.call_args_list
+        self.connection.assert_called_once_with("api.itorah.pp.ua", timeout=5)
+        token, = self.conn.request.call_args_list
         self.assertEqual(token.args[:2], ("POST", "/oauth/pureline/token"))
         self.assertEqual(dict(parse_qsl(token.args[2])), dict(common, grant_type="authorization_code",
                                                                code=self.code, code_verifier=self.verifier))
-        self.assertEqual(revoke.args[:2], ("POST", "/oauth/pureline/revoke"))
-        self.assertEqual(dict(parse_qsl(revoke.args[2])), dict(client_id=CLIENT, token=self.refresh))
         self.response.read.assert_called_once_with(8193)
 
-    def test_bad_claims_still_revoke(self):
+    def test_identity_only_response(self):
+        self.token()
+        answer = json.loads(self.response.read.return_value)
+        for change in (dict(refresh_token=secret()), dict(refresh_token=None), dict(token_type="other"),
+                       dict(scope="elsewhere"), dict(expires_in=True), dict(expires_in=901), dict(expires_in=899)):
+            self.response.read.return_value = json.dumps(answer | change).encode()
+            with self.assertRaises(ValueError):
+                self.exchange()
+        self.assertTrue(all(call.args[1] == "/oauth/pureline/token" for call in self.conn.request.call_args_list))
+
+    def test_subject_forms(self):
+        for subject in ("transit-owner", "itorah-owner", SUBJECT, "transit-customer:" + secret(),
+                        "itorah-customer:" + secret()):
+            self.token(sub=subject)
+            self.assertEqual(self.exchange(), ("itorah", subject))
+
+    def test_bad_claims(self):
         now = int(time.time())
         for changes in (dict(iss="elsewhere"), dict(aud="wrong"), dict(scope="other"), dict(client_id=secret()),
                         dict(parent=None), dict(parent="grant"), dict(sub="wrong"), dict(iat=True),
-                        dict(exp=now), dict(iat=now + 40), dict(exp=now + 1000), dict(nbf=now + 60)):
+                        dict(iat=now - 900, exp=now), dict(iat=now + 40, exp=now + 940),
+                        dict(exp=now + 1000), dict(nbf=now + 60)):
             self.token(**changes)
             with self.assertRaises(ValueError):
                 self.exchange()
-            self.assertIn(self.refresh, self.conn.request.call_args.args[2])
 
-    def test_redirect_overflow_and_failed_revoke(self):
+    def test_redirect_overflow_and_timeout(self):
         self.token()
         self.response.status = 302
         with self.assertRaises(ValueError):
@@ -105,7 +118,7 @@ class ProviderTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.exchange()
         self.token()
-        self.conn.getresponse.side_effect = [self.response, TimeoutError()]
+        self.conn.getresponse.side_effect = TimeoutError()
         with self.assertRaises(TimeoutError):
             self.exchange()
 
@@ -519,19 +532,90 @@ class BrowserTest(Case):
         web = configured(options, self.r)
         self.server.RequestHandlerClass = handler_for(self.devices, web)
         start, login = self.start()
-        code, refresh = secret(), secret()
+        code = secret()
         now = int(time.time())
         claims = dict(iss=provider.ISSUER, aud=provider.RESOURCE, scope=provider.SCOPE,
                       client_id=CLIENT, sub=SUBJECT, iat=now, exp=now + 900)
         access = ".".join([encode(b'{"typ":"at+jwt","alg":"EdDSA"}'), encode(json.dumps(claims).encode()), encode(bytes(64))])
         callback = f"/account/callback?code={code}&state={params(start)['state']}&iss={provider.ISSUER}"
-        response = dict(token_type="Bearer", access_token=access, refresh_token=refresh)
-        with patch("provider.post", side_effect=[response, None]) as post:
+        response = dict(token_type="Bearer", access_token=access, scope=provider.SCOPE, expires_in=900)
+        with patch("provider.post_token", return_value=response) as post:
             self.assertEqual(self.call("GET", callback, login)[2]["Location"], "/")
-        self.assertEqual(post.call_count, 2)
-        for value in (access, refresh, code):
+        self.assertEqual(post.call_count, 1)
+        for value in (access, code):
             for path in (self.store.path, self.db):
                 self.assertNotIn(value.encode(), path.read_bytes())
+
+
+    @unittest.skipUnless(os.environ.get("ITORAH_CHECKOUT"), "set ITORAH_CHECKOUT for the real iTorah loopback test")
+    def test_itorah_loopback(self):
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+        checkout = Path(os.environ["ITORAH_CHECKOUT"]).expanduser().resolve(strict=True)
+        with patch.object(sys, "path", [str(checkout), *sys.path]), patch.object(sys, "dont_write_bytecode", True):
+            import server as itorah
+            import token_auth
+        self.assertEqual(Path(itorah.__file__).resolve(), checkout / "server.py")
+        self.assertEqual(Path(token_auth.__file__).resolve(), checkout / "token_auth.py")
+        urls = token_auth.service_urls("pureline")
+        self.assertEqual((urls["issuer"], urls["resource"], urls["scope"]),
+                         (provider.ISSUER, provider.RESOURCE, provider.SCOPE))
+        self.assertTrue(all(provider.SUBJECT.fullmatch(owner) for owner in token_auth.OWNER_SUBJECTS))
+        for prefix in ("itorah-account:", "itorah-customer:", "transit-customer:"):
+            subject = prefix + secret()
+            self.assertTrue(token_auth.CUSTOMER_SUBJECT.fullmatch(subject) and provider.SUBJECT.fullmatch(subject))
+
+        now = int(time.time())
+        path = self.db.with_name("itorah.sqlite3")
+        client = itorah.Store(path).register_pureline(PUBLIC + "/account/callback", now)
+        oauth = JoinServer(("127.0.0.1", 0), itorah.Handler)
+        self.addCleanup(oauth.server_close)
+        with patch.dict(os.environ, ITORAH_PURELINE_CLIENT=client):
+            oauth.store = itorah.Store(path)
+        oauth.key = Ed25519PrivateKey.generate()
+        public_key = self.db.with_name("test.pem")
+        public_key.write_bytes(oauth.key.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+        threading.Thread(target=oauth.serve_forever, args=(.01,), daemon=True).start()
+        self.addCleanup(oauth.shutdown)
+        subject = "itorah-account:" + secret()
+        fresh = oauth.store.create_customer_session(subject, "trial-parent", now, fresh=True)
+        options = SimpleNamespace(public=PUBLIC, accounts_db=self.store.path, client_id=client,
+                                  public_key=public_key, signups="open")
+        self.server.RequestHandlerClass = handler_for(self.devices, configured(options, self.r))
+
+        def visit(method, path, form=None, expected=303):
+            headers = {"Cookie": itorah.USER_COOKIE + "=" + fresh, "Origin": token_auth.PUBLIC,
+                       "Content-Type": "application/x-www-form-urlencoded"}
+            with closing(HTTPConnection("127.0.0.1", oauth.server_port, timeout=5)) as connection:
+                connection.request(method, path, form, headers)
+                reply = connection.getresponse()
+                reply.read()
+                self.assertEqual(reply.status, expected)
+                return urlsplit(reply.headers.get("Location", ""))
+
+        authorize, cookie = self.start()
+        self.assertTrue(authorize.startswith(provider.ISSUER + "/authorize?"))
+        approval = visit("GET", authorize.removeprefix(token_auth.PUBLIC))
+        self.assertEqual(approval.path, itorah.UNIFIED_APPROVAL_PATH)
+        visit("GET", approval.path + "?" + approval.query, expected=200)
+        callback = visit("POST", approval.path, approval.query + "&decision=approve")
+        self.assertEqual(callback._replace(query="").geturl(), PUBLIC + "/account/callback")
+
+        # Keep the real provider's host, form, response validation and signature checks.
+        def local_connection(host, timeout):
+            self.assertEqual(host, provider.HOST)
+            return HTTPConnection("127.0.0.1", oauth.server_port, timeout=timeout)
+
+        with patch("provider.HTTPSConnection", side_effect=local_connection) as connect:
+            status, _, headers = self.call("GET", callback.path + "?" + callback.query, cookie)
+        self.assertEqual((status, headers["Location"]), (303, "/"))
+        self.assertEqual(connect.call_count, 1)
+        session = headers.get_all("Set-Cookie")[-1].split(";")[0]
+        self.assertEqual(self.api(session)[:2], (200, {"people": []}))
+        with self.store.transaction() as (db, _):
+            self.assertIsNotNone(db.execute("SELECT 1 FROM identities WHERE provider='itorah' AND subject=?",
+                                            (subject,)).fetchone())
 
 
 if __name__ == "__main__":

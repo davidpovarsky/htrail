@@ -4,6 +4,16 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Accept the identity-only iTorah token response (NOT live)
+
+Area: `server/pureline-devices/`.
+
+- **Was:** the first integration expected a refresh grant and revocation endpoint, which would reject every valid iTorah Pureline response.
+- **Changed:** accept one identity token response, require matching scope and lifetime, reject any refresh token and make no revocation request. Document the owner registration and browser flow.
+- **Why:** the Pureline service at iTorah commit `90aa9f5` grants sign-in only. This supersedes the refresh handling in the initial provider entry below.
+- **Must not break:** keep the real issuer, resource, subject forms, S256 and optional Ed25519 verification.
+- **Tests:** `ProviderTest` and the opt-in `BrowserTest.test_itorah_loopback` exercise the response rules and a real local approval through session creation.
+
 ## 2026-12-27: Add cookie-only parent and device sign-in (NOT live)
 
 Area: `server/pureline-devices/` and `docs/PLATFORM_APPS.md`.

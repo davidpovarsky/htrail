@@ -33,19 +33,18 @@ def challenge(verifier):
     return encode(hashlib.sha256(verifier.encode("ascii")).digest())
 
 
-def post(endpoint, **fields):
+def post_token(**fields):
     # HTTPSConnection verifies the fixed host and does not follow redirects.
     with closing(HTTPSConnection(HOST, timeout=5)) as conn:
-        conn.request("POST", f"{PATH}/{endpoint}", urlencode(fields),
+        conn.request("POST", PATH + "/token", urlencode(fields),
                      {"Content-Type": "application/x-www-form-urlencoded"})
         response = conn.getresponse()
         if response.status != 200:
             raise ValueError
-        if endpoint == "token":
-            raw = response.read(8193)
-            if len(raw) > 8192:
-                raise ValueError
-            return json.loads(raw)
+        raw = response.read(8193)
+        if len(raw) > 8192:
+            raise ValueError
+        return json.loads(raw)
 
 
 class ITorah:
@@ -71,17 +70,15 @@ class ITorah:
     def exchange(self, code, verifier):
         if not SECRET.fullmatch(code):
             raise ValueError
-        data = post("token", **self.params, grant_type="authorization_code", code=code, code_verifier=verifier)
-        refresh = data["refresh_token"]
-        if not SECRET.fullmatch(refresh):
+        data = post_token(**self.params, grant_type="authorization_code", code=code, code_verifier=verifier)
+        # The identity-only service never issues a refresh grant, even an empty one.
+        if ("refresh_token" in data or data["token_type"] != "Bearer" or data["scope"] != SCOPE
+                or type(data["expires_in"]) is not int or not 0 < data["expires_in"] <= 900):
             raise ValueError
-        # Even a rejected access token must not leave a usable refresh grant.
         client = self.params["client_id"]
-        post("revoke", client_id=client, token=refresh)
         header, body, signature = data["access_token"].split(".")
         sig = decode(signature)
-        if (data["token_type"] != "Bearer" or len(sig) != 64 or
-                json.loads(decode(header)) != {"typ": "at+jwt", "alg": "EdDSA"}):
+        if len(sig) != 64 or json.loads(decode(header)) != {"typ": "at+jwt", "alg": "EdDSA"}:
             raise ValueError
         if self.key:
             self.key.verify(sig, f"{header}.{body}".encode("ascii"))
@@ -89,7 +86,7 @@ class ITorah:
         issued, expires, now = claims["iat"], claims["exp"], time.time()
         if ((claims["iss"], claims["aud"], claims["scope"], claims["client_id"]) != (ISSUER, RESOURCE, SCOPE, client)
                 or "parent" in claims or not SUBJECT.fullmatch(claims["sub"])
-                or type(issued) is not int or type(expires) is not int or not issued < expires <= issued + 900
+                or type(issued) is not int or type(expires) is not int or expires - issued != data["expires_in"]
                 or issued > now + 30 or expires <= now
                 or ("nbf" in claims and (type(claims["nbf"]) is not int or claims["nbf"] > now))):
             raise ValueError
