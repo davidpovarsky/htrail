@@ -402,6 +402,9 @@ def tunnel_with_a_server_here():
         def read(self, token, around=None):
             return "Test", self.level
 
+        def apps(self, token, around=None):
+            raise Problem("join.unreachable")  # an older server, without the list of apps
+
         def address(self):
             return "203.0.113.9"
 

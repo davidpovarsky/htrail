@@ -64,7 +64,11 @@ iOS/iPadOS 26 and 27 without a device management service (MDM). **Confirmed** st
 
 ## VPN proposal only
 
-**Confirmed** — A manually installable [VPN payload](https://developer.apple.com/documentation/devicemanagement/vpn) can lock [Connect On Demand](https://developer.apple.com/documentation/devicemanagement/vpn/vpn-data.dictionary) for its own configuration (14+). [Always On](https://support.apple.com/guide/deployment/depae3d361d0/web) requires IKEv2. WireGuard has no such guarantee. **Unknown** — Effect on the main disconnect switch.
+**Confirmed** — A manually installable [VPN payload](https://developer.apple.com/documentation/devicemanagement/vpn) can lock [Connect On Demand](https://developer.apple.com/documentation/devicemanagement/vpn/vpn-data.dictionary) for its own configuration (14+). [Always On](https://support.apple.com/guide/deployment/depae3d361d0/web) requires IKEv2. WireGuard has no such guarantee.
+[Apple's schema](https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.vpn.managed.yaml) allows manual installation of the VPN payload, without supervision,
+and says `OnDemandUserOverrideDisabled` disables the Connect On Demand toggle for its configuration. **Inferred** — with On Demand fixed on and a catch-all
+Connect rule, a VPN switched off by hand should come back with the next traffic. **Unknown** — whether it really does; this is the first thing to test,
+because it would make a managed iPad worth recommending.
 
 ### [Proposed integration](DECISIONS.md#2026-12-27-open-proposal--protecting-pureline-outside-the-app) · inferred, unimplemented
 
