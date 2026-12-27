@@ -302,6 +302,8 @@ Area: `server/pureline-video/` and `server/pureline-video-apps/`.
 
 ## 2026-12-27: Never read a video header by halves (NOT live, prepared as 20261227-v20-gateway)
 
+## 2026-12-27: Never read a video header by halves (live since 2026-12-27, v20)
+
 Area: `server/pureline-video-apps/gateway.py`.
 
 - **Was:** the gateway read a segment's header with one read. When the network delivered it in pieces, the video track was
@@ -311,6 +313,8 @@ Area: `server/pureline-video-apps/gateway.py`.
 - **Tests:** `test_header_arriving_in_pieces_still_hides` fails on the old code.
 
 ## 2026-12-27: Activation moves the join service too (NOT live, prepared as 20261227-v20-gateway)
+
+## 2026-12-27: Activation moves the join service too (live since 2026-12-27, v20)
 
 Area: `server/pureline-smart-compat/activate_smart_compat.py`.
 
