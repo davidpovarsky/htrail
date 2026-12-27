@@ -74,6 +74,7 @@ Area: the whole repository; branch `feature/pureline-unified-20261226`.
   the Windows notes, and Android's newer text about a removed device instead of the older "Known gap".
 - **Must not break:** work done before this file existed has no entry here. Read `docs/DECISIONS.md` and the system's own
   README before changing it.
+
 ## 2026-12-27: Keep app choices effective through restores and temporary failures (NOT live)
 
 Area: `server/pureline-devices/` and `server/pureline-smart-compat/`.
