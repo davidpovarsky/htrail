@@ -8,7 +8,7 @@ const REASONS = {
   bad_name: "אי אפשר להשתמש בשם הזה.",
   slow_down: "יותר מדי ניסיונות. נסו שוב בעוד דקה.",
   not_found: "זה כבר לא קיים בחשבון.",
-  sign_in_again: "כדי לאשר צריך להיכנס שוב, ואז לאשר בתוך עשר דקות.",
+  sign_in_again: "צריך להיכנס שוב, ואז לחזור לכאן בתוך עשר דקות.",
 };
 const SIGNIN = {
   cancelled: "הכניסה בוטלה.",
@@ -75,7 +75,17 @@ function open(id) {
   shown = {};
   opener = document.activeElement.dataset.key;
   $(id).querySelectorAll("button").forEach(item => item.disabled = false);
+  signInAgain($(id), false);
   $(id).showModal();
+}
+
+/* Instead of the action itself: it needs a sign-in of the last ten minutes. */
+function signInAgain(dialog, needed) {
+  const link = dialog?.querySelector(".again");
+  if (!link) return;
+  link.hidden = !needed;
+  link.previousElementSibling.hidden = needed;
+  if (needed) link.focus();
 }
 
 document.querySelectorAll("dialog").forEach(item => item.addEventListener("close", () => {
@@ -182,7 +192,10 @@ async function busy(item, error, action) {
   item.disabled = true;
   complain(error);
   try { await action(); } catch (problem) {
-    if (problem.message !== "signed_out" && current()) complain(error, problem);
+    if (problem.message !== "signed_out" && current()) {
+      complain(error, problem);
+      if (problem.message === "sign_in_again") signInAgain(item.closest("dialog"), true);
+    }
   } finally { if (current()) item.disabled = false; }
 }
 
@@ -285,23 +298,14 @@ function newCode(person) {
 }
 
 function askAnswer(request, approve) {
-  const yes = $("approve-yes"), again = $("approve-again");
+  const yes = $("approve-yes");
   complain("approve-error");
   $("approve-title").textContent = `${approve ? "לאשר" : "לדחות"} את בקשה ${request.number}?`;
   $("approve-dialog").querySelector(".quiet").hidden = !approve;
   yes.textContent = approve ? "אישור" : "דחייה";
-  yes.hidden = false;
-  again.hidden = true;
   yes.onclick = () => busy(yes, "approve-error", async () => {
     const mine = shown;
-    try { await ask("POST", "/requests/" + request.id, {approve}); } catch (problem) {
-      if (mine === shown && problem.message === "sign_in_again") {
-        yes.hidden = true;
-        again.hidden = false;
-        again.focus();
-      }
-      throw problem;
-    }
+    await ask("POST", "/requests/" + request.id, {approve});
     if (mine === shown) $("approve-dialog").close();
     await load();
   });

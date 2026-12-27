@@ -10,7 +10,15 @@
 </head>
 <body>
 <main class="signin">
-  <h1>כניסה ל-Pureline</h1>
+  <h1 id="title">כניסה ל-Pureline</h1>
+  <div id="ask" class="stack" hidden>
+    <p id="what"></p>
+    <p class="quiet">מאשרים רק אם התחלתם עכשיו את הכניסה באפליקציה, במכשיר הזה.</p>
+    <div class="actions">
+      <button id="yes" class="button">אישור</button>
+      <button id="no" class="button soft">ביטול</button>
+    </div>
+  </div>
   <p id="error" class="notice" role="alert" hidden></p>
   <a id="open" class="button" hidden>חזרה ל-Pureline</a>
 </main>

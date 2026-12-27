@@ -156,23 +156,43 @@ async function holdCode(page, click) {
 }
 
 const walks = {
-  "the app receives one ticket or a reason to wait": async ({home, page, identity, fits, call}) => {
+  "the app receives one ticket or a reason to wait": async ({home, page, identity, fits, call, elapsed}) => {
     const crypto = require("crypto");
     const verifier = crypto.randomBytes(32).toString("base64url");
     const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");
-    const enter = async () => {
-      await page.goto(home + "/account/signin?for=app&challenge=" + challenge);
-      await page.locator("#open").waitFor();
+    const enter = async (kind = "app", shown = "#ask") => {
+      await page.goto(home + "/account/signin?for=" + kind + "&challenge=" + challenge);
+      await page.locator(shown).waitFor();
       assert(page.url() === home + "/app");
       await fits(page, "return to app");
     };
+    const ticket = () => call(page, "GET", "/v1/account/ticket");
     await enter();
-    const link = await page.locator("#open").getAttribute("href");
-    assert(/^pureline:\/\/account\?ticket=[A-Za-z0-9_-]{43}$/.test(link));
+    // Nothing leaves before the parent agreed, and the page says what and for how long.
+    assert(!await page.locator("#open").isVisible());
+    assert.match(await page.locator("#what").innerText(), /כל בני המשפחה.*30 ימים/);
+    if (pictures) await page.screenshot({path: pictures + "/app-family.png", fullPage: true});
+    await page.click("#yes");
+    await page.locator("#open").waitFor();
+    assert(/^pureline:\/\/account\?ticket=[A-Za-z0-9_-]{43}$/.test(await page.locator("#open").getAttribute("href")));
+    assert(!await page.locator("#ask").isVisible());
     assert.equal((await call(page, "POST", "/v1/account/ticket", {})).status, 401);
-    assert.equal((await call(page, "GET", "/v1/account")).status, 401);
+    // One device only, and after three minutes less time is left.
+    await enter("app-once");
+    assert.match(await page.locator("#what").innerText(), /המכשיר הזה.*10 דקות/);
+    if (pictures) await page.screenshot({path: pictures + "/app-device.png", fullPage: true});
+    elapsed(180);
+    await page.goto(home + "/app");
+    await page.locator("#ask").waitFor();
+    assert.match(await page.locator("#what").innerText(), /7 דקות/);
+    await page.click("#no");
+    await page.locator("#error").waitFor();
+    assert.equal(await page.locator("#open").getAttribute("href"), "pureline://account?error=cancelled");
+    assert.equal((await ticket()).status, 401, "cancelling left the permission");
+    // The parent's website stayed signed in all along.
+    assert.equal((await call(page, "GET", "/v1/account")).status, 200);
     fs.writeFileSync(identity, "stranger");
-    await enter();
+    await enter("app", "#open");
     assert.equal(await page.locator("#open").getAttribute("href"), "pureline://account?error=not_invited");
     assert(/מספר הבקשה: [0-9]{4}/.test(await page.locator("#error").innerText()));
     for (const reason of ["cancelled", "failed"]) {
@@ -449,10 +469,10 @@ const walks = {
       await fits(page, "the question");
       if (pictures) await page.screenshot({path: pictures + "/approve.png"});
       await page.click("#approve-yes");
-      await page.locator("#approve-again").waitFor();
+      await page.locator("#approve-dialog .again").waitFor();
       assert(!await page.locator("#approve-yes").isVisible());
       fs.writeFileSync(identity, "owner");
-      await page.click("#approve-again");
+      await page.click("#approve-dialog .again");
       await row.waitFor();
       // Refusing deletes only this request. Asking again makes a new one.
       await row.getByText("דחייה").click();
@@ -508,6 +528,38 @@ const walks = {
     assert.deepEqual(await rules(), ["approval", "approval"]);
     await page.waitForFunction(() => (document.activeElement.dataset.key || "").startsWith("leave-"));
     assert(await connect(0).isVisible());
+  },
+  "weakening the filtering asks for a new sign-in": async ({home, page, call, add, connect, code, enroll, elapsed}) => {
+    await add("דנה");
+    await connect(0).click();
+    await page.waitForSelector("#device-ready", {state: "visible"});
+    await enroll(await code(page), "טלפון");
+    await page.keyboard.press("Escape");
+    elapsed(601);
+    await page.reload();
+    for (const [name, button] of [["leave", "[role=switch]"], ["remove", ".danger.plain"]]) {
+      const again = page.locator(`#${name}-dialog .again`), yes = page.locator(`#${name}-yes`);
+      await page.locator(button).click();
+      assert(!await again.isVisible());
+      await yes.click();
+      await again.waitFor();
+      assert(!await yes.isVisible());
+      if (pictures) await page.screenshot({path: `${pictures}/again-${name}.png`});
+      await page.keyboard.press("Escape");
+      // The next opening starts afresh.
+      await page.locator(button).click();
+      assert(await yes.isVisible() && !await again.isVisible());
+      await yes.click();
+      await again.waitFor();
+      if (name === "leave") await page.keyboard.press("Escape");
+      else await again.click();
+    }
+    await page.waitForSelector("#family", {state: "visible"});
+    const [person] = (await call(page, "GET", "/v1/account")).value.people;
+    assert(person.leave === "approval" && person.devices.length === 1, "changed without a new sign-in");
+    await page.locator(".danger.plain").click();
+    await page.click("#remove-yes");
+    await page.locator(".device").waitFor({state: "detached"});
   },
   "removing a device and signing out": async ({home, page, call, add, connect, code, enroll}) => {
     await add("דנה");
