@@ -34,9 +34,16 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -keyout /dev/null -out "$RUNNER_TEMP/ca.pem" -days 2 -subj "/CN=Pureline test" 2>/dev/null
           python3 -B Tests/join_service.py "$RUNNER_TEMP/ca.pem" & service=$!
           for _ in $(seq 50); do [ -s /tmp/pureline-join-test.json ] && break; sleep 0.2; done
+          mkdir -p /tmp/pureline-mac-shots
           result=0
           xcodebuild test-without-building -project PurelineMac.xcodeproj -scheme Pureline -derivedDataPath "$RUNNER_TEMP/DD" \
             -destination "platform=macOS,arch=arm64" -testLanguage he >test.txt 2>&1 || result=$?
           kill $service
           grep -E "error:|✘|✔|Test run|failed|crash" test.txt | head -60
           exit $result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: /tmp/pureline-mac-shots
+          retention-days: 3
