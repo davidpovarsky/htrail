@@ -4,6 +4,20 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27 — Assemble v24-family after v23-video (NOT live)
+
+- **Was** the switch fixture created a household with the candidate's schema and sign-in behavior.
+  It could not show whether the previous release would read both databases after migration.
+- **Changed** pair `20261227-v24-family` with `20261227-v23-video`, refresh the five reviewed site
+  and Caddy hashes, and build the household with v23 modules from `104912a`. Exercise each release's
+  own account and registry code during upgrade, return and a second upgrade.
+- **Why** v24 numbers waiting requests and adds leave rules. Existing people start free, new people
+  require approval and an explicit choice must survive a return.
+- **Must not break** preserve every previous column and row, both session types, waiting requests,
+  choices, device addresses, video pairing and shared files with accounts enabled or disabled.
+- **Tests** compare both databases across manual and automatic returns. Through the staged service,
+  a connected supervised device gets HTTP 403 `needs_approval` and remains enrolled.
+
 ## 2026-12-27 — Restore a changed public Caddy block on a full disk (NOT live)
 
 - **Was** rollback could restore all four services but leave the new accounts block in place when
@@ -207,6 +221,96 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 - **Must not break** releases without accounts need no website. Recovery uses the names saved with each attempt.
 - **Tests** change the release name, drop each required file, exclude stale and private files and verify manifest hashes.
 
+## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
+
+Area: `server/pureline-devices/` (`service.py`, `account_http.py`, `provider.py`).
+
+- **Was:** every start asked iTorah about deleted accounts at once, with a fresh budget of 28 questions. With about
+  5,000 accounts, three starts in a minute passed iTorah's 60 per minute. The refused batch waited for a later pass,
+  because the saved place had already moved behind it.
+- **Changed:** the first round starts 60 seconds after the service does. A question answered with 429, or not sent because
+  three requests were already running, puts the saved place back, so the next round starts with it.
+- **Why:** a new process can't know how many questions the one before it asked in the last minute.
+- **Must not break:** wait a minute before every round, the first included. Any other failure still moves on, so a
+  batch that always fails can't keep the others waiting. Putting the place back must not write down a deleted account.
+- **Tests:** `test_accounts` restarts five times over 5,017 accounts, and covers the refused batch and the 429 answer.
+  `test_devices` now also checks that a removed device is cut off when reading the handshakes fails; that code was right.
+
+## 2026-12-27: The iTorah test follows the sign-in page's host
+
+Area: `server/pureline-devices/test_accounts.py`. Test only.
+
+- **Was:** `test_itorah_loopback` expected iTorah's sign-in page on `api.itorah.pp.ua`. iTorah f5c2e9d moved it to
+  `mcp.itorah.pp.ua`, because Google returns only there, and the test failed.
+- **Changed:** the test stays on the host iTorah answers with. It passes before and after that change.
+- **Must not break:** Pureline still starts sign-in, checks tokens and asks about deleted accounts on `api.itorah.pp.ua`.
+
+## 2026-12-27: Let the family set device removal per person (NOT released)
+
+Area: `server/pureline-devices/` and `deploy/pureline-devices-join/Caddyfile.accounts.block`.
+
+- **Was:** only the server operator could change the rule.
+- **Changed:** the family website asks before turning on “הסרת מכשירים בלי אישור”. `GET /v1/account` shows
+  each person's `leave`. `PUT /v1/account/people/ID` sets it to `free` or `approval` immediately.
+- **Why:** the family can allow a person to remove their own devices without changing anyone else's rule.
+- **Must not break:** existing people stay `free` on upgrade. New people start with `approval`. A connection
+  session cannot see or change the rule. Keep both databases usable by `e56239b`.
+- **Tests:** `test_accounts` covers the API, connected devices in the local trial, family boundaries, routes
+  and rollback. `check_site.cjs` walks the switch: cancelling and a refusal move nothing. `test_devices` and `test_app_release` cover removal and release checks.
+
+## 2026-12-27: The owner approves new accounts on the website (NOT live)
+
+Area: `server/pureline-devices/site/`, `account_http.py`, `check_site.cjs`, `deploy/pureline-devices-join/Caddyfile.accounts.block`.
+
+- **Was:** somebody had to run a command on the server for every new account, and could not tell who was asking.
+- **Changed:** a person who waits sees the number of the request. The owner's page lists the waiting requests, and approves or refuses each after a question.
+  When the sign-in is older than ten minutes the page asks to sign in again. The proxy lets `POST /v1/account/requests/NUMBER` through.
+- **Must not break:** the page takes the number only from the server's cookie, never from the address. A link with a number could make somebody pass on a
+  stranger's request. Another account's earlier number is cleared. Nobody but the owner gets the list.
+- **Tests:** the walk `a stranger's request is approved by its number`, `test_login_binding_replay_failure_and_cancellation`,
+  `test_exact_proxy_routes_and_staging`.
+
+## 2026-12-27: Let the family owner answer account requests (NOT live)
+
+Area: `server/pureline-devices/` (accounts, HTTP, management, local trial and tests).
+
+- **Was:** only the command line could approve a request. A full waiting list evicted the oldest entry.
+- **Changed:** give each request a stable four-digit number and 30 days. Refuse new entries at 256 so
+  later arrivals cannot displace earlier ones. The command line selects one owner. An ordinary owner
+  session can list requests and, within ten minutes of sign-in, approve a new empty family or dismiss.
+- **Must not break:** recheck ownership and session age in the transaction that consumes the unique row
+  ID. Disabling or closing clears ownership. Numbers grant nothing. Keep other replies and v21 behavior
+  unchanged. Upgrade the accounts file in place and keep it writable by `e56239b`.
+- **Tests:** `test_accounts` covers expiry, collisions, competing decisions, ownership changes, deletion,
+  rollback through the old program and accounts-off replies. `check_accounts.py --identity PATH` supports
+  separate browser sessions for the owner and a waiting stranger.
+
+## 2026-12-27: Make the family browser walks independent of machine speed (NOT live)
+
+Area: `server/pureline-devices/` (`check_site.cjs`, `check_accounts.py`).
+
+- **Was:** all 17 walks started together. Short codes could expire before enrollment, and fixed sleeps
+  could end before a response was handled, a device was marked as joined or keyboard focus returned.
+- **Changed:** run up to three walks at once. Control the browser and trial registry clocks, hold replies
+  and tunnel completion until released, and wait for refresh, registration and focus events.
+- **Must not break:** use browser requests confined to the trial origin. Check real code lifetimes, device
+  references and enrollment results, including a tunnel failure after the page has shown “connecting”.
+- **Tests:** `check_site.cjs` checks the delayed six-second code just before and at expiry, enrollment in
+  the last second of a three-second code, and the one-minute wait with successful and failed refreshes.
+
+## 2026-12-27: Resume deletion checks before iTorah's limit (NOT live)
+
+Area: `server/pureline-devices/` (`account_http.py`, `accounts.py`, `test_accounts.py`, `README.md`).
+
+- **Was:** iTorah could reject question 61 on every pass, leaving the last of 3,001 accounts open indefinitely.
+- **Changed:** stop normally after 28 questions of up to 50 accounts, counting both sides of the wrap together.
+  Two rounds and a repeated question after a restart fit within 60 per rolling minute. When the last subject
+  is deleted, save its predecessor so the next round still starts at the right place.
+- **Must not break:** keep the saved position across restarts and advance past a failing batch. Only real errors
+  start failure logging. A deleted identity must still be forgotten.
+- **Tests:** `test_deleted_account_beyond_the_provider_limit` checks all 3,001 subjects and the last session
+  against a rolling limit across unaligned minutes. `test_a_batch_that_fails_keeps_nobody_else_waiting` checks failure fairness.
+
 ## 2026-12-27: Deleting an iTorah account closes the family's management (NOT live)
 
 Area: `server/pureline-devices/` (`provider.py`, `accounts.py`, `account_http.py`, `service.py`, `manage.py`, `README.md`).
@@ -360,6 +464,19 @@ Area: `server/pureline-devices/provider.py`.
 - **Why:** only a verified provider and subject belong in the account mapping.
 - **Must not break:** keep the destination fixed and never keep a provider token.
 - **Tests:** `ProviderTest` covers the forms, response limits, refusal, claims and optional signature.
+
+## 2026-12-27: A child's device cannot leave Pureline by itself (NOT live)
+
+Area: `server/pureline-devices/` (`registry.py`, `service.py`, `tunnel.py`, `manage.py`), `docs/PLATFORM_APPS.md`.
+
+- **Was:** any device could remove itself from the account with its own token, also a child's.
+- **Changed:** each person has a rule, `approval` or `free`. With `approval` the server answers 403 `needs_approval`, and only removal from the
+  account counts as the parent's approval. New people start with `approval`. People who already exist stay `free` until
+  `manage.py leave PERSON approval`. `GET /v1/device` tells the app the rule in `leave`.
+- **Why:** owner's decision that removal needs the parent's password.
+- **Must not break:** an app that could not finish joining may still remove itself, as long as its tunnel never connected. A `free` device leaves
+  also when WireGuard cannot be read. The registry stays at version 1, so v21 can open it after going back. Joining answers as before.
+- **Tests:** `test_devices.py`. `check_devices.py` and `check_live.py` check both rules on a real tunnel; not run yet.
 
 ## 2026-12-27: Know the addresses before taking the first connection (live since 2026-12-27, v21)
 

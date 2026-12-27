@@ -35,9 +35,21 @@ class Devices:
         self.server_key = None
         self.lock = threading.Lock()
 
-    def sync(self):
+    def sync(self, *, observe=False):
         with self.lock:  # two at once could leave out the newer device
-            self.tunnel.sync(self.registry.peers())
+            try:
+                if observe:
+                    self.registry.observe_handshakes(self.tunnel.handshakes)
+            finally:
+                # A failed read must not keep a peer removed by the manager.
+                self.tunnel.sync(self.registry.peers())
+
+    def leave(self, device):
+        with self.lock:
+            removed = self.registry.observe_handshakes(self.tunnel.handshakes, leaving=device)
+            if removed:
+                self.tunnel.sync(self.registry.peers())
+            return removed
 
     def enroll(self, body):
         if body.get("app_choices") is True and not proxy_ready(choices_only=True):
@@ -236,15 +248,21 @@ def handler_for(devices, website=None):
             if self.account_request():
                 return
             if device := self.device(self.path == "/v1/device"):
-                devices.registry.remove_device(device["device"])
-                devices.sync()
-                self.answer(200, {"removed": True})
+                try:
+                    if devices.leave(device["device"]):
+                        self.answer(200, {"removed": True})
+                    else:
+                        self.answer(403, {"error": "needs_approval"})
+                except Refused:
+                    self.answer(401, {"error": "refused"})
+                except Exception:
+                    self.answer(503, {"error": "unavailable"})
 
-        def body(self):
+        def body(self, *, object_pairs_hook=None):
             size = int(self.headers.get("Content-Length", ""))
             if not 0 < size <= MAXIMUM_BODY:
                 raise Refused("bad_request")
-            body = json.loads(self.rfile.read(size))
+            body = json.loads(self.rfile.read(size), object_pairs_hook=object_pairs_hook)
             if not isinstance(body, dict):
                 raise Refused("bad_request")
             return body
@@ -295,6 +313,21 @@ def handler_for(devices, website=None):
     return Handler
 
 
+def follow_provider(website, wait):
+    # Wait first. A new process doesn't know how many questions the one before it asked in the last minute.
+    failing = False
+    while not wait(60):
+        try:
+            website.follow_provider()
+            if failing:
+                print("account check works again", flush=True)
+            failing = False
+        except Exception as error:
+            if not failing:
+                print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
+            failing = True
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in ("--db", "--key-file", "--certificate", "--endpoint"):
@@ -319,26 +352,13 @@ def main():
         pause = threading.Event()
         while not pause.wait(60):
             try:
-                devices.sync()
+                devices.sync(observe=True)
             except Exception as error:
                 print(f"device list not applied: {type(error).__name__}", flush=True)
     threading.Thread(target=keep_in_step, daemon=True).start()
 
-    def follow_provider():
-        pause, failing = threading.Event(), False
-        while True:
-            try:
-                website.follow_provider()
-                if failing:
-                    print("account check works again", flush=True)
-                failing = False
-            except Exception as error:
-                if not failing:
-                    print(f"account check fails, deleted accounts stay open: {type(error).__name__}", flush=True)
-                failing = True
-            pause.wait(60)
     if website:
-        threading.Thread(target=follow_provider, daemon=True).start()
+        threading.Thread(target=follow_provider, args=(website, threading.Event().wait), daemon=True).start()
     JoinServer(("127.0.0.1", a.listen), handler_for(devices, website)).serve_forever()
 
 

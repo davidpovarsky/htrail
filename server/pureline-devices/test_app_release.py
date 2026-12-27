@@ -27,8 +27,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 import check_app_release as release
-from accounts import Accounts
-from registry import Registry, app_catalog
+from registry import app_catalog
 
 SMART = Path(__file__).resolve().parents[1] / "pureline-smart-compat"
 with patch.object(sys, "path", [str(SMART), *sys.path]):
@@ -37,7 +36,7 @@ with patch.object(sys, "path", [str(SMART), *sys.path]):
     import open_choices
 
 OLD, NEW = release_names.PREVIOUS, release_names.NAME
-LIVE_COMMIT = "e8b7870"
+LIVE_COMMIT = "104912a"
 
 
 @cache
@@ -424,42 +423,124 @@ class Activation(unittest.TestCase):
                 sys.modules.pop(path.stem, None)
             yield
 
-    def household(self, db, account_db, public_key, main):
-        registry = Registry(db)
-        store = Accounts(account_db, registry)
-        identity = ("itorah", "itorah-account:" + "a" * 43)
-        self.assertIsNone(store.signin(*identity, False))
-        customer = store.approve(next(store.listing())[1])
-        sessions = [store.signin(*identity, device)[0] for device in (False, True)]
-        person = registry.add_person(customer, "Child")
-        device = registry.enroll(registry.make_code(person), base64.b64encode(os.urandom(32)).decode(),
-                                 "Tablet", "ios", app_choices=True)
-        managed, personal = list(app_catalog())[:2]
-        registry.set_person_choice(person, managed, "block")
-        registry.set_device_choice(device["device"], personal, "open")
-        choices = registry.apps(device["address"])
-        families = [store.request(token, "family") for token in sessions]
+    def database(self, path):
+        # Keep column names even for empty tables, and compare every value including SQLite's sequences.
+        with contextlib.closing(sqlite3.connect(path)) as conn:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
+            self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
+            tables = {}
+            for name, in conn.execute("SELECT name FROM sqlite_master WHERE type='table'"):
+                cursor = conn.execute(f'SELECT rowid AS _id, * FROM "{name}" ORDER BY rowid')
+                rows = cursor.fetchall()
+                tables[name] = {col[0]: [row[i] for row in rows] for i, col in enumerate(cursor.description)}
+            return tables
+
+    def household(self, older, db, account_db, public_key, main):
+        # Hold expiry countdowns still while the fake service manager advances its own clock.
+        def clock():
+            return 1_800_000_000
+
+        waiting = ("itorah", "itorah-account:" + "b" * 43)
+        with self.release_imports(older):
+            from accounts import Accounts
+            from registry import Registry, app_catalog
+
+            for name in ("accounts", "registry"):
+                self.assertEqual(Path(sys.modules[name].__file__), older / (name + ".py"))
+            registry = Registry(db, clock)
+            store = Accounts(account_db, registry)
+            identity = ("itorah", "itorah-account:" + "a" * 43)
+            self.assertIsNone(store.signin(*identity, False))
+            customer = store.approve(next(store.listing())[1])
+            sessions = [store.signin(*identity, device)[0] for device in (False, True)]
+            self.assertIsNone(store.signin(*waiting, False))
+            store.start(False)
+            store.remember_place(*identity)
+            person = registry.add_person(customer, "Child")
+            registry.add_person(customer, "Adult")
+            code = registry.make_code(person)
+            device = registry.enroll(code, base64.b64encode(os.urandom(32)).decode(), "Tablet", "ios", app_choices=True)
+            registry.record_joined(device["device"], code)
+            registry.make_code(person)
+            managed, personal = list(app_catalog())[:2]
+            registry.set_person_choice(person, managed, "block")
+            registry.set_device_choice(device["device"], personal, "open")
+            choices = registry.apps(device["address"])
+            families = [store.request(token, "family") for token in sessions]
+            listing = list(store.listing())
+            self.assertEqual([row[0] for row in listing], ["waiting", "customer"])
+
+        original = {path: self.database(path) for path in (db, account_db)}
+        self.assertNotIn("leave", original[db]["people"])
+        self.assertNotIn("number", original[account_db]["waiting"])
+        upgraded = {}
+        rules = ["free", "free"]
         state = db.parents[1] / "tls-state"
         state.mkdir(mode=0o700)
         self.route(SMART, main, learn=True)
-        saved = {p: p.read_bytes() for p in (db, account_db, public_key, *state.iterdir())}
+        saved = {p: p.read_bytes() for p in (public_key, *state.iterdir())}
 
         def check(unit, proxy, enabled, run_path):
             folder, argv = open_choices.join_command(unit)
             parse = argparse.ArgumentParser.parse_args
 
+            def check_family(current):
+                self.assertEqual(list(current.listing()), listing)
+                expected = families
+                if folder.name == NEW:
+                    people = [row | {"leave": rule} for row, rule in zip(families[0][0]["people"], rules, strict=True)]
+                    expected = [({"people": people}, False), families[1]]
+                self.assertEqual([current.request(token, "family") for token in sessions], expected)
+
             def parse_only(parser):
                 args = parse(parser, argv)
                 self.assertEqual(args.db, str(db))
                 self.assertEqual(args.public_key, str(public_key) if enabled else None)
+                registry = service["Registry"](args.db, clock)
                 website = service["configured"](args, registry)
                 self.assertEqual(website is not None, enabled)
-                current = website.store if enabled else store
-                self.assertEqual([current.request(token, "family") for token in sessions], families)
+                # With the website disabled, open the dormant household with this release's management code.
+                current = website.store if enabled else sys.modules["accounts"].Accounts(account_db, registry)
+                self.assertEqual(current.path, account_db)
+                self.assertEqual(registry.device_by_token(device["token"])["address"], device["address"])
+                self.assertEqual(registry.apps(device["address"]), choices)
+                check_family(current)
+                if not upgraded:
+                    self.assertEqual(folder.name, NEW)
+                    for path, tables in original.items():
+                        migrated = self.database(path)
+                        for name, columns in tables.items():
+                            self.assertEqual({key: migrated[name][key] for key in columns}, columns, name)
+                    self.assertEqual(registry.read("SELECT connected FROM devices"), [(1,)])
+                    number = current.signin(*waiting, False)
+                    self.assertIn(number, range(1000, 10000))
+                    self.assertEqual(list(current.listing()), listing)
+                    child, signed_out = current.request(sessions[0], "people", "New child")
+                    self.assertFalse(signed_out)
+                    self.assertEqual(child, dict(id=child["id"], name="New child", level="high"))
+                    for family, _ in families:
+                        family["people"].append(dict(child, devices=[], codes=[]))
+                    rules.append("approval")
+                    check_family(current)
+                    self.assertEqual(current.request(sessions[0], "leave", (person, "approval")), ({}, False))
+                    rules[0] = "approval"
+                    second = current.signin("itorah", "itorah-account:" + "c" * 43, False)
+                    self.assertIn(second, range(1000, 10000))
+                    self.assertNotEqual(number, second)
+                    requests = list(current.listing())
+                    self.assertEqual(requests[1][0], "waiting")
+                    self.assertEqual(requests[:1] + requests[2:], listing)
+                    listing.insert(1, requests[1])
+                    upgraded.update({path: self.database(path) for path in original})
+                    saved.update({path: path.read_bytes() for path in upgraded})
+                    self.assertEqual(upgraded[account_db]["waiting"]["number"], [number, second])
+                    check_family(current)
                 raise StopIteration
 
             with self.release_imports(folder):
                 service = run_path(str(folder / "service.py"))
+                for name in ("accounts", "registry"):
+                    self.assertEqual(Path(sys.modules[name].__file__), folder / (name + ".py"))
                 with patch.object(argparse.ArgumentParser, "parse_args", parse_only), self.assertRaises(StopIteration):
                     service["main"]()
                 proxy_db = re.search(r"^Environment=PURELINE_DEVICES_DB=(.+)$", proxy, re.M)[1]
@@ -472,8 +553,8 @@ class Activation(unittest.TestCase):
                 finally:
                     if levels.db:
                         levels.db.close()
-            self.assertEqual(registry.device_by_token(device["token"])["address"], device["address"])
-            self.assertEqual(registry.apps(device["address"]), choices)
+            for path, tables in upgraded.items():
+                self.assertEqual(self.database(path), tables, path)
             for path, data in saved.items():
                 self.assertEqual(path.read_bytes(), data, path)
             # The probe's own shutdown normally rewrites the openings timestamp.
@@ -552,6 +633,11 @@ class Activation(unittest.TestCase):
                          "registry.py", "tunnel.py"):
                 (older / name).write_text(live("server/pureline-devices/" + name))
                 shutil.copy(Path(__file__).with_name(name), release)
+            if preserve:
+                for name in ("tls_compatibility.py", "opening_store.py", "refusal_store.py", "tls-compatibility.json",
+                             "cloudflare-do-not-inspect.json", "company-families.json", "unfiltered-apps.json"):
+                    (older / name).write_text(live("server/pureline-smart-compat/" + name))
+                    shutil.copy(smart / name, release)
             if fail == "unreadable":
                 service = (release / "service.py").read_text()
                 (release / "service.py").write_text(service.replace("    a = p.parse_args()", "    more_options(p)\n    a = p.parse_args()"))
@@ -662,7 +748,7 @@ class Activation(unittest.TestCase):
                 previous_main = previous_main.replace(f"/{fail}.json", "/elsewhere.json")
             main.write_text(previous_main)
             if preserve:
-                check_household = self.household(db, account_db, public_key, main)
+                check_household = self.household(older, db, account_db, public_key, main)
                 checked = []
             loaded = {name: path.read_text() for name, path in units.items() if path.exists()}
             running = {**loaded, net.name: "network"}
@@ -1391,6 +1477,14 @@ class Activation(unittest.TestCase):
             self.assertIn(("start", join.name, False), calls[restore + 1:])
             for where in ("local", "public"):
                 self.assertIn(("probe", where, False), calls[restore:])
+            if preserve and fail == "timer":
+                # Retry the upgrade after automatic recovery, this time with a working timer.
+                fail = None
+                exec(script, {})
+                assert_set(NEW)
+                rollback()
+                assert_set(OLD)
+                self.assertEqual(checked, [NEW, OLD, NEW, OLD])
 
     def test_proxy_exits_during_relay_restart_or_enrollment(self):
         for fail in (None, "late-proxy"):

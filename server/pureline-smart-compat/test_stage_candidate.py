@@ -1,8 +1,10 @@
 """Exercise staging in an isolated release tree without root or package installation."""
+import base64
 import contextlib
 import grp
 import fcntl
 import hashlib
+from http.client import HTTPConnection
 import io
 import json
 import os
@@ -12,8 +14,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import release_names
 import release_ops
@@ -202,6 +205,38 @@ class Staging(unittest.TestCase):
             suite = (work / "smart_compat_test_suite.py").read_text()
             self.assertIn(f"releases/{release.name}", suite)
             self.assertIn(f"modal-client/{work.name}", suite)
+
+    def test_staged_service_refuses_connected_supervised_device_leave(self):
+        release = self.stage()
+        # An earlier test may have imported the source modules under the same names.
+        with patch.dict(sys.modules), patch.object(sys, "path", [str(release), *sys.path]):
+            for name in ("service", "registry", "account_http", "accounts", "provider", "tunnel", "check_app_release"):
+                sys.modules.pop(name, None)
+            import service
+
+            self.assertEqual(Path(service.__file__), release / "service.py")
+            self.assertEqual(Path(sys.modules["registry"].__file__), release / "registry.py")
+            registry = service.Registry(self.root / "devices.sqlite3")
+            person = registry.add_person(registry.add_customer(), "Child")
+            key = base64.b64encode(os.urandom(32)).decode()
+            joined = registry.enroll(registry.make_code(person), key, "Tablet", "ios")
+            tunnel = Mock()
+            tunnel.handshakes.return_value = {key: 123}
+            devices = service.Devices(registry, tunnel, "host:1", "PEM")
+            with service.JoinServer(("127.0.0.1", 0), service.handler_for(devices)) as server:
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                try:
+                    with contextlib.closing(HTTPConnection(*server.server_address, timeout=5)) as conn:
+                        conn.request("DELETE", "/v1/device", headers={"Authorization": "Bearer " + joined["token"]})
+                        reply = conn.getresponse()
+                        self.assertEqual((reply.status, json.load(reply)), (403, {"error": "needs_approval"}))
+                finally:
+                    server.shutdown()
+                    thread.join()
+            self.assertEqual(registry.read("SELECT connected FROM devices"), [(1,)])
+            self.assertEqual(registry.device_by_token(joined["token"])["leave"], "approval")
+            tunnel.sync.assert_not_called()
 
     def test_accounts_need_all_sources_and_ship_only_the_public_files(self):
         (self.devices / "service.py").write_text("from account_http import configured")

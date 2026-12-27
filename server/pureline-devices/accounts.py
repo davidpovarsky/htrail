@@ -5,19 +5,26 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 
 from provider import SECRET
-from registry import Refused, check_capacity, clean_name, code_ref, digest, issue_code
+from registry import Refused, check_capacity, clean_name, code_ref, digest, issue_code, save_leave
 
 LOGIN_SECONDS = 600
 DEVICE_SECONDS = 600
 SESSION_SECONDS = 30 * 86400
 MAX_PENDING = 512
 MAX_WAITING = 256
+WAIT_SECONDS = 30 * 86400
+APPROVE_SECONDS = 600
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY, disabled INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS identities(provider TEXT, subject TEXT, account TEXT NOT NULL REFERENCES accounts,
   PRIMARY KEY(provider,subject));
 CREATE TABLE IF NOT EXISTS waiting(id INTEGER PRIMARY KEY AUTOINCREMENT, provider TEXT, subject TEXT,
   UNIQUE(provider,subject));
+CREATE TABLE IF NOT EXISTS owner(singleton INTEGER PRIMARY KEY CHECK(singleton=1), account TEXT NOT NULL REFERENCES accounts);
+CREATE TRIGGER IF NOT EXISTS forget_owner AFTER UPDATE OF disabled ON accounts WHEN NEW.disabled
+BEGIN
+  DELETE FROM owner WHERE account=NEW.id;
+END;
 CREATE TABLE IF NOT EXISTS pending(state BLOB PRIMARY KEY, browser BLOB, device INTEGER, expires INTEGER);
 CREATE TABLE IF NOT EXISTS sessions(token BLOB PRIMARY KEY, account TEXT REFERENCES accounts,
   device INTEGER NOT NULL, expires INTEGER);
@@ -40,6 +47,33 @@ def create_account(db, provider, subject, now):
     return account, customer
 
 
+def free_number(db):
+    while True:
+        number = 1000 + secrets.randbelow(9000)
+        if not db.execute("SELECT 1 FROM waiting WHERE number=?", (number,)).fetchone():
+            return number
+
+
+def wait(db, provider, subject, now):
+    db.execute("DELETE FROM waiting WHERE asked<=?", (now - WAIT_SECONDS,))
+    row = db.execute("SELECT number FROM waiting WHERE provider=? AND subject=?", (provider, subject)).fetchone()
+    if row:
+        return row[0]
+    if db.execute("SELECT count(*) FROM waiting").fetchone()[0] >= MAX_WAITING:
+        return None
+    number = free_number(db)
+    db.execute("INSERT INTO waiting(provider,subject,number,asked) VALUES(?,?,?,?)", (provider, subject, number, now))
+    return number
+
+
+def take_waiting(db, key, now):
+    row = db.execute("DELETE FROM waiting WHERE id=? AND asked>? RETURNING provider,subject",
+                     (key, now - WAIT_SECONDS)).fetchone()
+    if not row:
+        raise Refused("not_found")
+    return row
+
+
 def standing(db, provider, subject):
     return (db.execute("SELECT a.id,a.disabled FROM identities i JOIN accounts a ON a.id=i.account"
                        " WHERE i.provider=? AND i.subject=?", (provider, subject)).fetchone(),
@@ -59,10 +93,10 @@ def family(db, customer, device_session, now):
         rows = db.execute("SELECT id,name,level FROM people WHERE customer=? ORDER BY id", (customer,))
         return {"people": [dict(id=key, name=name, level=level, devices=[], codes=[]) for key, name, level in rows]}
     people = {}
-    for person, name, level, device, label, platform, joined, ref in db.execute(
-            "SELECT p.id,p.name,p.level,d.id,d.name,d.platform,d.created,j.ref FROM people p"
+    for person, name, level, leave, device, label, platform, joined, ref in db.execute(
+            "SELECT p.id,p.name,p.level,p.leave,d.id,d.name,d.platform,d.created,j.ref FROM people p"
             " LEFT JOIN devices d ON d.person=p.id LEFT JOIN joined j ON j.device=d.id WHERE p.customer=? ORDER BY p.id,d.id", (customer,)):
-        row = people.setdefault(person, dict(id=person, name=name, level=level, devices=[], codes=[]))
+        row = people.setdefault(person, dict(id=person, name=name, level=level, leave=leave, devices=[], codes=[]))
         if device is not None:
             row["devices"].append(dict(id=device, name=label, platform=platform, joined=joined, ref=ref))
     for person, stored, expires in db.execute(
@@ -81,6 +115,14 @@ class Accounts:
             self.path.touch(mode=0o600)
         with closing(sqlite3.connect(self.path)) as db:
             db.executescript(SCHEMA)
+        with self.transaction() as (db, now):
+            # Keep the AUTOINCREMENT sequence. Older releases insert only provider and subject.
+            if "number" not in {row[1] for row in db.execute("PRAGMA table_info(waiting)")}:
+                db.execute("ALTER TABLE waiting ADD COLUMN number INTEGER")
+                db.execute("ALTER TABLE waiting ADD COLUMN asked INTEGER")
+                db.execute("CREATE UNIQUE INDEX waiting_number ON waiting(number)")
+            for key, in db.execute("SELECT id FROM waiting WHERE number IS NULL").fetchall():
+                db.execute("UPDATE waiting SET number=?,asked=? WHERE id=?", (free_number(db), now, key))
         registry.follow_accounts()
 
     @contextmanager
@@ -93,6 +135,10 @@ class Accounts:
             db.execute("BEGIN" if read else "BEGIN IMMEDIATE")
             yield db, int(self.registry.clock())
             db.execute("COMMIT")
+
+    def expire_waiting(self):
+        with self.transaction() as (db, now):
+            db.execute("DELETE FROM waiting WHERE asked<=?", (now - WAIT_SECONDS,))
 
     def start(self, device):
         state, verifier = secret(), secret()
@@ -114,15 +160,13 @@ class Accounts:
                                   (digest(state), digest(verifier), now)).fetchone()
 
     def signin(self, provider, subject, device, previous=""):
+        """Return (token, lifetime), a waiting number, or None when disabled or full."""
         with self.transaction(attach=True) as (db, now):
             row = db.execute("SELECT account,disabled FROM identities JOIN accounts ON id=account"
                              " WHERE provider=? AND subject=?", (provider, subject)).fetchone()
             if not row:
                 if self.signups != "open":
-                    db.execute("INSERT OR IGNORE INTO waiting(provider,subject) VALUES(?,?)", (provider, subject))
-                    db.execute("DELETE FROM waiting WHERE id IN"
-                               " (SELECT id FROM waiting ORDER BY id DESC LIMIT -1 OFFSET ?)", (MAX_WAITING,))
-                    return None
+                    return wait(db, provider, subject, now)
                 account, _ = create_account(db, provider, subject, now)
             elif row[1]:
                 return None
@@ -136,25 +180,50 @@ class Accounts:
             return token, ttl
 
     def request(self, token, action, value=None):
+        deciding = action in ("check_owner", "answer")
+        denied = "not_found" if deciding else "signed_out"
         if not SECRET.fullmatch(token):
-            raise Refused("signed_out")
-        with self.transaction(attach=True, read=action == "family") as (db, now):
-            row = db.execute("SELECT c.id,a.id,s.device FROM sessions s JOIN accounts a ON a.id=s.account"
+            raise Refused(denied)
+        with self.transaction(attach=True, read=action in ("family", "check_owner")) as (db, now):
+            row = db.execute("SELECT c.id,a.id,s.device,s.expires,o.account IS NOT NULL FROM sessions s"
+                             " JOIN accounts a ON a.id=s.account LEFT JOIN owner o ON o.account=a.id"
                              " JOIN customers c ON c.account=a.id WHERE s.token=? AND s.expires>? AND a.disabled=0",
                              (digest(token), now)).fetchone()
             if not row:
-                raise Refused("signed_out")
-            customer, account, device_session = row
-            if device_session and action in ("remove", "sessions"):
+                raise Refused(denied)
+            customer, account, device_session, expires, owner = row
+            if deciding:
+                if not owner or device_session:
+                    raise Refused("not_found")
+                # Ordinary sessions have a fixed lifetime, including those issued before the upgrade.
+                if not 0 <= now - (expires - SESSION_SECONDS) <= APPROVE_SECONDS:
+                    raise Refused("sign_in_again")
+                if action == "check_owner":
+                    return
+                key, approve = value
+                identity = take_waiting(db, key, now)
+                if approve:
+                    create_account(db, *identity, now)
+                return {"approved": approve}, False
+            if device_session and action in ("leave", "remove", "sessions"):
                 raise Refused("not_allowed")
             if action == "family":
-                return family(db, customer, device_session, now), False
+                result = family(db, customer, device_session, now)
+                if owner and not device_session:
+                    rows = db.execute("SELECT id,number,asked FROM waiting WHERE asked>? ORDER BY asked,id",
+                                      (now - WAIT_SECONDS,))
+                    result["requests"] = [dict(id=key, number=number, asked=asked) for key, number, asked in rows]
+                return result, False
             if action == "people":
                 name = clean_name(value)
                 check_capacity(db, customer, people=1)
                 person = db.execute("INSERT INTO people(customer,name,level) VALUES(?,?,'high')",
                                     (customer, name)).lastrowid
                 return dict(id=person, name=name, level="high"), False
+            if action == "leave":
+                person, leave = value
+                save_leave(db, person, leave, customer=customer)
+                return {}, False
             if action == "codes":
                 if type(value) is not int or not 0 < value < 2**63:
                     raise Refused("bad_request")
@@ -180,8 +249,9 @@ class Accounts:
             return {"signed_out": True}, True
 
     def listing(self):
-        with self.transaction(attach=True, read=True) as (db, _):
-            for key, provider, subject in db.execute("SELECT id,provider,subject FROM waiting ORDER BY id"):
+        with self.transaction(attach=True, read=True) as (db, now):
+            for key, provider, subject in db.execute("SELECT id,provider,subject FROM waiting WHERE asked>? ORDER BY id",
+                                                     (now - WAIT_SECONDS,)):
                 yield "waiting", key, provider, digest(subject).hex()[:12]
             for key, provider, subject, disabled in db.execute(
                     "SELECT c.id,i.provider,i.subject,a.disabled FROM accounts a JOIN customers c ON c.account=a.id"
@@ -193,10 +263,15 @@ class Accounts:
 
     def approve(self, key):
         with self.transaction(attach=True) as (db, now):
-            row = db.execute("SELECT provider,subject FROM waiting WHERE id=?", (key,)).fetchone()
-            if not row:
-                raise Refused("not_found")
-            return create_account(db, *row, now)[1]
+            return create_account(db, *take_waiting(db, key, now), now)[1]
+
+    def owner(self, customer):
+        with self.transaction(attach=True) as (db, _):
+            db.execute("DELETE FROM owner")
+            if customer is not None:
+                if not db.execute("INSERT INTO owner SELECT 1,a.id FROM accounts a JOIN customers c ON c.account=a.id"
+                                  " WHERE c.id=? AND a.disabled=0", (customer,)).rowcount:
+                    raise Refused("not_found")
 
     def disable(self, customer):
         with self.transaction(attach=True) as (db, _):
@@ -233,15 +308,19 @@ class Accounts:
                                  (provider, subject)).fetchone()
                 if row:
                     lock(db, row[0])
-                for table in "waiting", "asked":
-                    db.execute(f"DELETE FROM {table} WHERE provider=? AND subject=?", (provider, subject))
+                db.execute("DELETE FROM waiting WHERE provider=? AND subject=?", (provider, subject))
+                if db.execute("DELETE FROM asked WHERE provider=? AND subject=?", (provider, subject)).rowcount:
+                    # Keep the same position without retaining a deleted subject at the round boundary.
+                    db.execute("INSERT INTO asked SELECT :p, subject FROM identities WHERE provider=:p AND subject<:s"
+                               " UNION ALL SELECT :p, subject FROM waiting WHERE provider=:p AND subject<:s"
+                               " ORDER BY subject DESC LIMIT 1", dict(p=provider, s=subject))
 
     def reopen(self, customer, key):
-        with self.transaction(attach=True) as (db, _):
+        with self.transaction(attach=True) as (db, now):
             account = db.execute("SELECT a.id FROM accounts a JOIN customers c ON c.account=a.id"
                                  " WHERE c.id=? AND a.disabled=1", (customer,)).fetchone()
-            person = db.execute("DELETE FROM waiting WHERE id=? RETURNING provider,subject", (key,)).fetchone()
-            if not account or not person:
+            person = take_waiting(db, key, now)
+            if not account:
                 raise Refused("not_found")
             db.execute("DELETE FROM identities WHERE account=?", account)
             db.execute("INSERT INTO identities VALUES(?,?,?)", person + account)

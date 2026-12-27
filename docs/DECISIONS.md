@@ -711,3 +711,10 @@ the worker avoids a filesystem probe on every request and cannot reserve free sp
   failed response write, interrupted origin or cleaner exception from cancelling the waiter.
   The sent check already owns a place until completion and can update every interested video
   without retaining the HTTP handler. Drop unsent work when its last viewer leaves.
+
+## 2026-12-27: Leaving a supervised device (NOT live)
+
+A device token used to be enough to leave. The parent now removes a connected supervised device
+from the account. Adults can use `free`. Reject a blanket ban because installed apps use DELETE
+to undo an unfinished join. Remember the first observed handshake across restarts. Keep existing
+people `free` until marked and test migration and rollback with v21 at registry version 1.

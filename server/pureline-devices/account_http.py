@@ -7,11 +7,15 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from accounts import Accounts, LOGIN_SECONDS
-from provider import ASK_AT_ONCE, ITorah
+from provider import ASK_AT_ONCE, Busy, ITorah
 from registry import Refused, digest
 
+# iTorah allows 60 questions per rolling minute. service.follow_provider leaves a minute before every round, also after a
+# start, so any number of restarts stays below this.
+QUESTIONS_PER_ROUND = 28
 LOGIN = "__Host-pureline-login"
 SESSION = "__Host-pureline"
+REQUEST = "__Host-pureline-request"
 SITE = Path(__file__).with_name("site")
 FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
          "/account.js": "account.js", "/connect.js": "connect.js", "/join.js": "join.js",
@@ -19,7 +23,7 @@ FILES = {"/": "index.html", "/connect": "connect.html", "/join": "join.html",
 TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
-STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "not_found": 404, "slow_down": 429}
+STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "sign_in_again": 403, "not_found": 404, "slow_down": 429}
 
 
 def configured(args, registry):
@@ -45,6 +49,13 @@ def read_cookie(headers, name):
     return values[0] if len(values) == 1 else ""
 
 
+def leave_body(pairs):
+    # Check before JSON decoding collapses two conflicting leave fields into one.
+    if len(pairs) != 1 or pairs[0][0] != "leave":
+        raise Refused("bad_request")
+    return dict(pairs)
+
+
 def query_params(query):
     pairs = parse_qsl(query, keep_blank_values=True, strict_parsing=True, max_num_fields=10)
     if len(dict(pairs)) != len(pairs):
@@ -63,19 +74,26 @@ class Website:
         self.minute, self.counts = None, Counter()
 
     def follow_provider(self):
-        """Once around all accounts: ends the management of families whose iTorah account was deleted.
+        """One bounded round: ends the management of families whose iTorah account was deleted.
 
         An error changes nothing and ends the round. The next one goes on behind the failed batch, so that batch can't
-        keep the others from being asked about.
+        keep the others from being asked about. A batch that was only turned away for now comes first in the next round.
         """
+        self.store.expire_waiting()
         self.store.registry.forget_joined()
         name = self.provider.name
         start = self.store.place(name)
+        remaining = QUESTIONS_PER_ROUND
         for after, last in (start, "\U0010ffff"), ("", start):
-            while batch := self.store.batch(name, after, last, ASK_AT_ONCE):
-                after = max(batch)
+            while remaining and (batch := self.store.batch(name, after, last, ASK_AT_ONCE)):
+                remaining -= 1
+                before, after = self.store.place(name), max(batch)
                 self.store.remember_place(name, after)
-                gone = set(self.provider.gone(list(batch)))
+                try:
+                    gone = set(self.provider.gone(list(batch)))
+                except Busy:
+                    self.store.remember_place(name, before)  # not the previous batch's end: that account may be deleted
+                    raise
                 if gone:
                     self.store.close(name, {subject: batch[subject] for subject in gone})
 
@@ -108,7 +126,7 @@ class Website:
             return ("cancelled" if cancelled else "failed"), None
         identity = self.provider.exchange(params["code"], verifier)
         session = self.store.signin(*identity, device, previous)
-        return (None if session else "not_invited"), session
+        return ("not_invited" if session is None or isinstance(session, int) else None), session
 
     def callback(self, handler, query):
         destination, error = "/", "failed"
@@ -121,8 +139,13 @@ class Website:
                 cookies.append(cookie(LOGIN))
                 destination = "/connect" if pending[0] else "/"
                 error, session = self.finish(params, verifier, pending[0], read_cookie(handler.headers, SESSION))
-                if session:
+                if isinstance(session, int):
+                    # For the page to show. Not in the address: a link could make somebody pass on another person's number.
+                    cookies.append(("Set-Cookie", f"{REQUEST}={session}; Path=/; Secure; SameSite=Strict; Max-Age={LOGIN_SECONDS}"))
+                elif session:
                     cookies.append(cookie(SESSION, *session))
+                elif error == "not_invited":
+                    cookies.append(cookie(REQUEST))  # an earlier number belongs to another account
         except Exception:
             # No response body, redirect, identity or provider exception belongs in a log.
             error = "failed"
@@ -162,6 +185,16 @@ class Website:
             action = "family"
         elif method == "POST" and path in ("/v1/account/people", "/v1/account/codes"):
             action = path.rsplit("/", 1)[1]
+        elif method == "PUT" and (match := re.fullmatch(r"/v1/account/people/([1-9][0-9]{0,18})", path)):
+            action, value = "leave", int(match[1])
+            if value >= 2**63:
+                raise Refused("not_found")
+        elif method == "POST" and (match := re.fullmatch(r"/v1/account/requests/([1-9][0-9]{0,18})", path)):
+            action, value = "answer", int(match[1])
+            if value >= 2**63:
+                raise Refused("not_found")
+            # Hide even validation errors from strangers. Recheck under the write lock after reading the body.
+            self.store.request(read_cookie(handler.headers, SESSION), "check_owner")
         elif method == "DELETE" and path in ("/v1/account/session", "/v1/account/sessions"):
             action = path.rsplit("/", 1)[1]
         elif method == "DELETE" and (match := re.fullmatch(r"/v1/account/devices/([1-9][0-9]{0,18})", path)):
@@ -176,12 +209,19 @@ class Website:
                 raise Refused("bad_origin")
             if len(headers.get_all("Content-Type", [])) != 1 or headers.get_content_type() != "application/json":
                 raise Refused("bad_request")
+        if method == "PUT":
+            value = (value, handler.body(object_pairs_hook=leave_body)["leave"])
         if method == "POST":
-            field = "name" if action == "people" else "person"
+            field = {"people": "name", "codes": "person", "answer": "approve"}[action]
             body = handler.body()
             if body.keys() != {field}:
                 raise Refused("bad_request")
-            value = body[field]
+            if action == "answer":
+                if type(body[field]) is not bool:
+                    raise Refused("bad_request")
+                value = (value, body[field])
+            else:
+                value = body[field]
             if action == "codes":
                 self.limit(handler, action, 30, 600)
         result, clear = self.store.request(read_cookie(headers, SESSION), action, value)
