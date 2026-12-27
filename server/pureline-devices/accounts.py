@@ -4,7 +4,7 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from provider import SECRET, challenge, decode
+from provider import SECRET, challenge, decode, encode
 from registry import (Refused, check_capacity, clean_name, code_ref, digest, issue_code, person_apps,
                       save_choice, save_leave, save_level)
 
@@ -238,7 +238,7 @@ class Accounts:
             db.execute("INSERT INTO sessions VALUES(?,?,?,?)", (digest(token), account, device, expires))
             return token, expires - now
 
-    def ticket(self, cookie, method="POST"):
+    def ticket(self, cookie, method, handoff=None, limit=None):
         if not SECRET.fullmatch(cookie):
             raise Refused("signed_out")
         stored = digest("handoff:" + cookie)
@@ -247,9 +247,15 @@ class Accounts:
             if not row:
                 raise Refused("signed_out")
             account, proof, started, lifetime, _ = row
+            # Bind both buttons to the permission shown, even if another tab replaced the cookie.
+            name = encode(digest("handoff-name:" + cookie))
             if method == "GET":
-                # What the parent agrees to: how long the app's permission would last, not this cookie.
-                return {"for": "app-once" if lifetime == ONCE_SECONDS else "app", "expires_in": started + lifetime - now}
+                return {"for": "app-once" if lifetime == ONCE_SECONDS else "app",
+                        "expires_in": started + lifetime - now, "handoff": name}
+            if handoff != name:
+                raise Refused("changed")
+            if method == "POST":
+                limit()
             db.execute("DELETE FROM sessions WHERE token=?", (stored,))
             if method == "DELETE":
                 return {"signed_out": True}
@@ -323,7 +329,9 @@ class Accounts:
             if action == "check_scope":
                 return
             # Ordinary cookies have a fixed lifetime, including those issued before the upgrade.
-            fresh = freshness(started if bearer else expires - SESSION_SECONDS, now)
+            if not bearer:
+                started = expires - (DEVICE_SECONDS if device_session else SESSION_SECONDS)
+            fresh = freshness(started, now)
             if deciding:
                 if not owner or device_session or bearer:
                     raise Refused("not_found")
@@ -360,7 +368,8 @@ class Accounts:
                 current = db.execute("SELECT level,leave FROM people WHERE id=? AND customer=?", (person, customer)).fetchone()
                 if not current:
                     raise Refused("not_found")
-                if fresh < 0 and ((action == "level" and value[1] == "none" and current[0] != "none")
+                if fresh < 0 and ((action == "codes" and (current[0] == "none" or current[1] == "free"))
+                                  or (action == "level" and value[1] == "none" and current[0] != "none")
                                   or (action == "leave" and value[1] == "free" and current[1] != "free")):
                     raise Refused("sign_in_again")
                 if action == "leave":
@@ -376,6 +385,11 @@ class Accounts:
                 if action == "choice":
                     _, app, choice = value
                     self.registry.check_choice(app, choice)
+                    if fresh < 0 and choice != "block":
+                        row = db.execute("SELECT choice FROM person_app_choices WHERE person=? AND app=?",
+                                         (person, app)).fetchone()
+                        if choice != (row[0] if row else None):
+                            raise Refused("sign_in_again")
                     save_choice(db, "person", person, app, choice)
                     return {"choice": choice}, False
                 check_capacity(db, customer, devices=1)

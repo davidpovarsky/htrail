@@ -732,3 +732,15 @@ device. Use the same 600-second inclusive window as approvals, starting at the p
 callback. Waiting for consent or exchanging a ticket cannot extend it. Check ownership first
 so an expired window reveals nothing about another household. Keep stricter settings and
 unchanged values available throughout a family session.
+
+### Version 2 — confirm the permission shown and protect join codes (NOT live)
+
+A second sign-in in the same browser can replace a one-device permission with family access.
+Require the public name from the displayed handoff on both buttons. A cookie alone cannot say
+which permission the parent saw. On mismatch leave the newer sign-in untouched.
+
+A join code can connect another device without filtering or with free removal. Require a recent
+sign-in for either case and for changing a person's app choice to `open` or clearing it, since
+clearing can restore a device's own exception. Compare the stored person choice so retries
+remain safe. Count from callback even for the ten-minute connection flow. Reject times before it.
+Roll back only to live v23. The earlier draft at `5e83032` gives scoped tokens family access.

@@ -40,11 +40,14 @@ or request and response bodies. Keep the device token separate from the account 
 2. The callback starts all session clocks. The browser finishes at `/app`. A separate ten-minute
    `__Host-pureline-app` cookie (Secure, HttpOnly, SameSite=Lax, Path=/) replaces any unfinished
    handoff and leaves the website session alone. The page reads `GET /v1/account/ticket` for
-   `{"for":"app","expires_in":N}` or `app-once` and asks before continuing. Without the cookie
-   or after expiry it gets 401 `signed_out`. N is how long the app's
-   permission would last. To cancel, DELETE that path for `{"signed_out":true}`.
-   To continue, POST `{}` there for `{"ticket":"…"}`. Both changes require the exact public Origin
-   and JSON, and clear the cookie. GET spends nothing.
+   `{"for":"app","expires_in":N,"handoff":"…"}` (or `"for":"app-once"`) and asks before
+   continuing. N is the remaining duration of the proposed app permission. GET spends nothing.
+   Keep the displayed permission's 43-character public name with the two buttons. It cannot
+   serve as a cookie or ticket. Both buttons send exactly `{"handoff":"…"}` to that path as JSON
+   with the exact public Origin. POST returns `{"ticket":"…"}`, DELETE returns `{"signed_out":true}`.
+   Success clears the handoff cookie. Missing, extra or mistyped fields give 400 `bad_request`.
+   Without a live cookie expect 401 `signed_out`. A different name gives 409 `changed` and leaves
+   the new sign-in untouched. Show the new permission and ask again. Never retry automatically.
 3. Accept only `pureline://account?ticket=TICKET` or `pureline://account?error=not_invited`,
    `failed` or `cancelled`, with one parameter during a pending sign-in. The waiting number
    stays on the page. Never take a server address from the link. POST JSON to
@@ -63,8 +66,9 @@ or request and response bodies. Keep the device token separate from the account 
    changes including DELETE. Never repeat a JSON key. On 401 `signed_out`, forget the
    session. Sign-out everywhere, disabling and account closure end access.
    Sign-in, ticket creation and live ticket exchanges each allow 12 per address and 120
-   total per minute. On 429 `slow_down`, wait until the next minute. Junk exchanges have a
-   separate per-address limit. A server failure returns 503 `unavailable`.
+   total per minute. Only a matching live handoff counts toward ticket creation. Calls without
+   a live handoff and junk exchanges have a separate per-address limit. On 429 `slow_down`,
+   wait until the next minute. A server failure returns 503 `unavailable`.
 
 ### Family routes
 
@@ -76,10 +80,17 @@ it gets 404 `not_found`. Discard the session.
 
 Family cookies and both app sessions receive `fresh` on GET, the seconds left to make sensitive
 changes. The connection-only browser session omits it. Ask for sign-in when it reaches zero.
-Changing to `level=none`, changing to `leave=free` and removing a device require a callback
-within 600 seconds inclusive. After that expect 403 `sign_in_again`. Missing or unrelated
-targets still return 404. Repeating a setting or choosing `high`, `blocked` or `approval`
-needs no recent sign-in. Only the owner's ordinary website session can see or answer requests.
+These actions require a sign-in between 0 and 600 seconds ago, inclusive.
+
+- Change to `level=none` or `leave=free`, or remove a device.
+- Issue a join code for a person at `none` **or** with `free` removal.
+- Change a person's app choice to `open` or `null`. Compare against that person's stored
+  choice (absent means `null`), even if the device already has the requested value.
+
+Outside that window expect 403 `sign_in_again` with no change or code issued. Missing or
+unrelated targets still return 404. Repeating a setting or choosing `high` (even from `blocked`),
+`blocked`, `approval` or app `block` needs no recent sign-in. Only the owner's ordinary website
+session can see or answer requests.
 
 Ordinary website sessions and `for=app` sessions have these family operations.
 
@@ -94,7 +105,8 @@ Ordinary website sessions and `for=app` sessions have these family operations.
   arrays (possibly empty), and the person's own `choice`. `PUT /people/ID/apps/APP` accepts
   and returns only `{"choice":"block"}`, `{"choice":"open"}` or `{"choice":null}`.
   Null restores each device's choice. Handle 400 `bad_choice`, 404 `unknown_app`, 404 `not_found`
-  for a missing or unrelated person, and 503 `unavailable` when the proxy cannot apply choices or both family probe slots are busy.
+  for a missing or unrelated person, and 503 `unavailable` when the proxy cannot apply choices
+  or both family probe slots stay busy for 250 ms.
 - `DELETE /session` signs out here. `DELETE /sessions` signs out everywhere, including browsers.
   Neither operation removes a device or signs out of iTorah.
 

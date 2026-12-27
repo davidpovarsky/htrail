@@ -25,7 +25,7 @@ TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 STATUS = {"signed_out": 401, "bad_origin": 403, "not_allowed": 403, "not_yours": 403, "sign_in_again": 403, "not_found": 404,
-          "unknown_app": 404, "slow_down": 429, "unavailable": 503}
+          "unknown_app": 404, "changed": 409, "slow_down": 429, "unavailable": 503}
 PERSON = r"/v1/account/people/([1-9][0-9]{0,18})"
 APP_PAGE = r"/app([.]js|[?]error=(not_invited|failed|cancelled))?"
 APP_LIST = PERSON + "/apps"
@@ -274,15 +274,23 @@ class Website:
                 raise Refused("bad_origin")
             if len(headers.get_all("Content-Type", [])) != 1 or headers.get_content_type() != "application/json":
                 raise Refused("bad_request")
+        if action == "ticket":
+            name = None
+            try:
+                if method != "GET":
+                    body = handler.body(object_pairs_hook=unique_fields)
+                    if body.keys() != {"handoff"} or not isinstance(body["handoff"], str):
+                        raise Refused("bad_request")
+                    name = body["handoff"]
+                result = self.store.ticket(read_cookie(headers, APP), method, name,
+                                           lambda: self.limit(handler, "ticket", 12, 120))
+            except (ValueError, RecursionError) as exc:
+                if str(exc) not in ("changed", "slow_down"):
+                    self.limit(handler, "junk", 12, None)
+                raise
+            return handler.answer(200, result, *([] if method == "GET" else [cookie(APP)]))
         if method in ("PUT", "POST"):
             body = handler.body(object_pairs_hook=unique_fields)
-        if action == "ticket":
-            if method == "POST":
-                self.limit(handler, "ticket", 12, 120)
-                if body:
-                    raise Refused("bad_request")
-            result = self.store.ticket(read_cookie(headers, APP), method)
-            return handler.answer(200, result, *([] if method == "GET" else [cookie(APP)]))
         if action == "person":
             if len(body) != 1 or not body.keys() <= {"leave", "level"}:
                 raise Refused("bad_request")
@@ -294,7 +302,7 @@ class Website:
             value = (value,) if action == "apps" else (value, app, body["choice"])
             # Never hold the registry lock across a proxy round trip. Recheck ownership in the transaction.
             self.store.request(token, "check_person", value, bearer=bearer)
-            if not self.choice_probes.acquire(blocking=False):
+            if not self.choice_probes.acquire(timeout=.25):
                 raise Refused("unavailable")
             try:
                 if not devices.choices_ready():

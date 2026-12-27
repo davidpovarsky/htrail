@@ -14,16 +14,23 @@ Area: `server/pureline-devices/`, the accounts Caddy block, release staging and 
   Parents use a separate 30-day family session on their own device. Require a recent sign-in to
   switch filtering off, allow free removal or remove a device. Share the registry with the website.
   A separate handoff cookie supports checking, confirming and cancelling without signing out the website.
+  Both buttons now name the permission shown so a second sign-in cannot replace it under an open page.
+  Require recent sign-in for codes at `none` or `free` and changes to app `open` or `null`. Count
+  connection sessions from callback using their ten-minute lifetime. Keep missing handoffs out of
+  the shared approval budget and wait up to 250 ms for a proxy slot during bursts.
 - **Why:** the owner approved management in the app. A short session alone did not protect the rest of
   the family. Isolate invalid exchanges and bound proxy waits so junk traffic cannot exhaust real
   exchanges or take device workers. Reserve capacity for family requests and preserve four device slots.
 - **Must not break:** keep approvals on the website, recheck ownership, spend a ticket on bad proof,
   revoke sessions on closure and keep v23 (`104912a`) able to open both databases. Check levels at
-  rollback because `none` stays unfiltered. Ship the matching confirmation page with these routes.
+  rollback because `none` stays unfiltered. Never roll back to `5e83032`, which gives one-device
+  tokens family access. Ship the matching confirmation page with these routes.
 - **Tests:** `test_accounts` covers iTorah, approval and expiry boundaries, scoped access, ownership
-  changes, limits, worker admission, the Caddy block and a v23 upgrade and restart. Also ran
-  `test_devices`, `test_app_release` and local Caddy. `check_site.cjs` covers the confirmation page and
-  “כניסה מחדש” in the windows that remove a device or allow free removal.
+  changes, limits, worker admission, the Caddy block and a v23 upgrade and restart. Added stale
+  buttons, strict JSON, 120 anonymous attempts, code and choice freshness, delayed callbacks,
+  reversed clocks and five simultaneous lists. Checked PUT and DELETE bodies through Caddy. Also ran
+  `test_devices`, `test_app_release` and local Caddy. Against the page at `bd26712`, 20 of 21
+  `check_site.cjs` checks passed. App confirmation still sends `{}` and needs the displayed handoff.
 
 ## 2026-12-27: Restarts stay within iTorah's limit, and a refused question is asked again (NOT live)
 

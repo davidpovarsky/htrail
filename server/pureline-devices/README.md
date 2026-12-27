@@ -170,8 +170,11 @@ For app sign-in, ticket exchange, bearer headers and per-person app choices see
 Version 2 reserves `for=app` for the parent's device (30 days). On a child's device use only
 `for=app-once` (600 seconds). All lifetimes and freshness start at the provider callback.
 The separate `__Host-pureline-app` handoff cookie lasts ten minutes and leaves the website signed in.
-GET `/v1/account/ticket` reports the kind and seconds left. After consent POST `{}` there for a
-single-use ticket or DELETE to cancel. Both changes clear that cookie. A ticket lasts at most
+GET `/v1/account/ticket` reports the kind, seconds of app access left and a public 43-character
+`handoff` name derived from the cookie with a separate digest prefix. Send exactly
+`{"handoff":"…"}` from that display on POST for a single-use ticket or DELETE to cancel.
+Success clears that cookie. Bad fields give 400 `bad_request`. A stale button with a newer
+cookie gets 409 `changed` and leaves that sign-in intact. Ask again. A ticket lasts at most
 60 seconds and cannot extend the session. POST `/v1/account/token` exchanges ticket and verifier.
 Only `app-once` requires the enrolled device token as `device`. Exchange checks ownership in
 the same transaction. A wrong verifier or unrelated device spends the ticket.
@@ -184,10 +187,15 @@ still clear them. Keep the accounts file through rollback. Restore the matching 
 A scoped session permits only GET the account (one person and one device, no codes), removal of
 that device and sign-out here. Other actions return 403 `not_allowed`. A missing device or one
 that moved to another family returns 404 `not_found` for reads and removal. All management
-sessions report `fresh` seconds left on GET. Setting a different level to `none`, changing
-`leave` to `free` and removing a device require a callback within 600 seconds inclusive,
-as for approvals. After that they return 403 `sign_in_again`. Unchanged and stricter settings
-remain available. The connection-only browser session gets no new permissions or `fresh`.
+sessions report `fresh` seconds left on GET. Like approvals, these actions require a callback
+0 to 600 seconds ago inclusive. Otherwise they return 403 `sign_in_again` without changing anything.
+
+- Change to level `none`, change to `leave=free` or remove a device.
+- Issue a code when either `none` or `free` applies.
+- Change the person's stored app choice to `open` or `null` (no choice).
+
+Unchanged settings, `block` and moving from `blocked` to `high` remain available. The
+connection-only browser session omits `fresh` and expires 600 seconds after callback.
 
 - `GET /v1/account` returns people with id, name, level, leave and devices (id, name, platform, joined, ref).
   A device's `ref` names the code it finished joining with, also when that code was made by hand while
@@ -215,14 +223,16 @@ remain available. The connection-only browser session gets no new permissions or
   `DELETE /v1/account/sessions` signs out everywhere. Device sessions can only sign out here.
 
 One process limits sign-in starts, ticket creation and live ticket exchanges each to 12 per address
-and 120 total per minute. Invalid ticket guesses use a separate 12 per address, tracking up to
+and 120 total per minute. Only a matching live handoff counts toward ticket creation. Missing
+or expired handoffs and invalid ticket guesses use a separate 12 per address, tracking up to
 256 addresses. Excess calls return 429 `slow_down`. Code requests allow 30 and 600 respectively.
 Caddy overwrites X-Real-IP. At most 512 sign-ins are pending.
 
 The join listener allows 16 request threads. With accounts enabled, after ten are busy only
 complete device or selected family requests can start (account GET, person PUT, current
 session DELETE, app page and script, tickets, token and per-person app routes). At most two
-family requests can wait on proxy checks. Others get 503 `unavailable`. The final four slots
+family requests can probe the proxy at once. Others wait up to 250 ms for a place before
+getting 503 `unavailable`. The final four slots
 always belong to device requests. Up to 32 sockets can wait for more data or a device
 slot. When that queue is full, an unfinished request makes room for a new one that may be a
 device. A complete device request is never dropped for a newcomer. Excess visitors can be
@@ -298,8 +308,9 @@ before consuming a code. A regular device read or removal still works.
 
 ## Rolling back family management to v23
 
-Keep both databases and restore the matching join service, site and Caddy block. The previous
-release (`104912a`) opens the upgraded files, but parents cannot use the app to change levels.
+**Roll back only to live v23 (`104912a`). Never use `5e83032`.** It treats a one-device
+token as family-wide access. Keep both databases and restore the v23 join service, site and
+Caddy block together. V23 opens the upgraded files. Parents lose app access to level changes.
 **Anyone at `none` stays unfiltered across rollback.** Before the switch, or afterward if already
 back on v23, use the active release directory and the retained registry. The first column is
 the person ID, the third is the level. A person can appear once per device.

@@ -651,7 +651,8 @@ print(token)
         verifier = secret()
         device, proof, lifetime, started = store.consume(*store.start(False, provider.challenge(verifier), 2592000))
         handoff, _ = store.signin("test", "parent", device, proof=proof, lifetime=lifetime, started=started)
-        body = dict(ticket=store.ticket(handoff)["ticket"], verifier=verifier)
+        name = store.ticket(handoff, "GET")["handoff"]
+        body = dict(ticket=store.ticket(handoff, "POST", name, lambda: None)["ticket"], verifier=verifier)
         token = store.exchange(body, lambda: None)["token"]
         self.assertEqual(store.request(token, "family", bearer=True), store.request(cookie, "family"))
         old("""
@@ -908,14 +909,14 @@ class BrowserTest(Case):
         self.assertIn("Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=600", cookie)
         return headers["Location"].removeprefix(self.public), cookie.split(";")[0]
 
-    def login(self, device=False):
+    def login(self, device=False, delay=0):
         status, _, headers = self.call("GET", *self.start(device))
         self.assertEqual(status, 303)
         self.assertEqual(headers["Location"], "/connect" if device else "/")
         clear, session = headers.get_all("Set-Cookie")
         self.assertIn("Max-Age=0", clear)
         self.assertTrue(session.startswith(SESSION + "="))
-        self.assertIn("Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=" + ("600" if device else "2592000"), session)
+        self.assertIn("Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=" + str((600 if device else 2592000) - delay), session)
         self.assertNotIn("Domain", session)
         return session.split(";")[0]
 
@@ -962,9 +963,12 @@ class BrowserTest(Case):
         self.assertTrue(session.startswith(APP + "=") and session.endswith(f"HttpOnly; SameSite=Lax; Max-Age={ttl}"))
         return session.split(";")[0], verifier
 
+    def confirmation(self, cookie):
+        return {"handoff": self.api(cookie, "GET", "/ticket")[1]["handoff"]}
+
     def ticket(self, kind="app"):
         cookie, verifier = self.handoff(kind)
-        status, data, headers = self.api(cookie, "POST", "/ticket", {})
+        status, data, headers = self.api(cookie, "POST", "/ticket", self.confirmation(cookie))
         self.assertEqual(status, 200)
         self.assertIn("Max-Age=0", headers["Set-Cookie"])
         self.assertTrue(data.keys() == {"ticket"} and provider.SECRET.fullmatch(data["ticket"]))
@@ -996,25 +1000,160 @@ class BrowserTest(Case):
         self.now += 600
         self.assertIsNone(self.store.consume(*pending))
 
+    def test_confirmation_names_the_handoff_shown(self):
+        first, _ = self.handoff("app-once")
+        shown = self.api(first, "GET", "/ticket")[1]
+        self.assertIn("handoff", shown)
+        name = shown["handoff"]
+        self.assertTrue(provider.SECRET.fullmatch(name))
+        self.assertEqual(self.api(APP + "=" + name, "GET", "/ticket")[0], 401)
+        self.assertEqual(self.exchange(name, secret())[0], 400)
+        second, verifier = self.handoff("app", previous=first)
+        current = self.api(second, "GET", "/ticket")[1]
+        self.assertNotEqual(name, current["handoff"])
+        for method in ("POST", "DELETE"):
+            for old in (name, "", "אחר"):
+                status, data, headers = self.api(second, method, "/ticket", {"handoff": old})
+                self.assertEqual((status, data), (409, {"error": "changed"}))
+                self.assertNotIn("Set-Cookie", headers)
+            self.assertEqual(self.api(second, "GET", "/ticket")[1], current)
+        with self.store.transaction(read=True) as (db, _):
+            self.assertEqual(db.execute("SELECT count(*) FROM app_sessions").fetchone(), (1,))
+        ticket = self.api(second, "POST", "/ticket", {"handoff": current["handoff"]})[1]["ticket"]
+        self.assertEqual(self.exchange(ticket, verifier)[0], 200)
+
+    def test_confirmation_exact_json(self):
+        cookie, _ = self.handoff()
+        for method in ("DELETE", "POST"):
+            for body in (None, {}, {"handoff": 5}, {"handoff": None}, {"handoff": "a", "extra": 1},
+                         b'{"handoff":"a","handoff":"a"}'):
+                self.assertEqual(self.api(cookie, method, "/ticket", body)[:2], (400, {"error": "bad_request"}))
+                self.assertEqual(self.api(cookie, "GET", "/ticket")[0], 200)
+
+    def test_missing_handoffs_do_not_exhaust_approval(self):
+        with patch("account_http.time.monotonic", return_value=600):
+            cookie, _ = self.handoff()
+            body = self.confirmation(cookie)
+            for i in range(120):
+                self.assertEqual(self.api("", "POST", "/ticket", body, **{"X-Real-IP": f"192.0.2.{i}"})[0], 401)
+            self.assertEqual(self.web.counts["ticket"], 0)
+            self.assertEqual(self.api(cookie, "POST", "/ticket", body)[0], 200)
+            self.assertEqual(self.web.counts["ticket"], 1)
+
+    def test_join_codes_require_freshness_for_each_relaxed_rule(self):
+        parent = self.login()
+        token = self.app_login()
+        unfiltered, free, supervised = [self.add(parent) for _ in range(3)]
+        self.r.set_level(unfiltered, "none")
+        self.r.set_leave(free, "free")
+        self.now += 600
+        for call in (lambda p: self.api(parent, "POST", "/codes", {"person": p})[:2],
+                     lambda p: self.app(token, "POST", "/codes", {"person": p})):
+            for person in (unfiltered, free):
+                self.assertEqual(call(person)[0], 200)
+        self.now += 1
+        before = self.r.read("SELECT count(*) FROM codes")
+        for person in (unfiltered, free):
+            expected = (403, {"error": "sign_in_again"})
+            self.assertEqual(self.api(parent, "POST", "/codes", {"person": person})[:2], expected)
+            self.assertEqual(self.app(token, "POST", "/codes", {"person": person}), expected)
+        self.assertEqual(self.r.read("SELECT count(*) FROM codes"), before)
+        self.assertEqual(self.api(parent, "POST", "/codes", {"person": supervised})[0], 200)
+        self.assertEqual(self.app(token, "POST", "/codes", {"person": supervised})[0], 200)
+
+    @patch("service.proxy_ready", return_value=True)
+    def test_choice_freshness_uses_person_not_device(self, ready):
+        parent, token = self.login(), self.app_login()
+        person = self.add(parent)
+        device = self.enroll(parent, person)
+        self.r.set_device_choice(device["device"], "signal", "open")
+        path = f"/people/{person}/apps/signal"
+        self.now += 600
+        self.assertEqual(self.app(token, "PUT", path, {"choice": "open"})[0], 200)
+        self.assertEqual(self.api(parent, "PUT", path, {"choice": None})[0], 200)
+        self.now += 1
+        for put in (lambda c: self.api(parent, "PUT", path, {"choice": c})[:2],
+                    lambda c: self.app(token, "PUT", path, {"choice": c})):
+            self.r.set_person_choice(person, "signal", None)
+            self.assertEqual(put(None)[0], 200)
+            self.assertEqual(put("open"), (403, {"error": "sign_in_again"}))
+            self.r.set_person_choice(person, "signal", "open")
+            self.assertEqual(put("open")[0], 200)
+            self.assertEqual(put(None), (403, {"error": "sign_in_again"}))
+            self.assertEqual(put("block")[0], 200)
+            for value in (None, "open"):
+                self.assertEqual(put(value), (403, {"error": "sign_in_again"}))
+            self.assertEqual(self.r.read("SELECT choice FROM person_app_choices"), [("block",)])
+
+    def test_cookie_clocks_start_before_provider_exchange(self):
+        def slow(*args):
+            self.now += 12
+            return "trial", "local-parent"
+
+        with patch.object(self.provider, "exchange", slow):
+            parent = self.login(delay=12)
+            self.assertEqual(self.api(parent)[1]["fresh"], 588)
+            person = self.add(parent)
+            self.r.set_leave(person, "free")
+            device = self.login(True, delay=12)
+            second = self.login(True, delay=12)
+        self.now += 575
+        self.assertEqual(self.api(device, "POST", "/codes", {"person": person})[0], 200)
+        self.now += 13
+        self.assertEqual(self.api(second, "POST", "/codes", {"person": person})[0], 401)
+        self.assertEqual(self.api(parent, "POST", "/codes", {"person": person})[0], 403)
+        self.now = 1000 + 2592000
+        self.assertEqual(self.api(parent)[0], 401)
+
+    def test_clock_before_callback_is_never_fresh(self):
+        cookie, device, token = self.login(), self.login(True), self.app_login()
+        person = self.add(cookie)
+        self.r.set_level(person, "none")
+        self.now -= 1
+        self.assertEqual(self.api(cookie)[1]["fresh"], 0)
+        self.assertEqual(self.app(token)[1]["fresh"], 0)
+        for session in cookie, device:
+            self.assertEqual(self.api(session, "POST", "/codes", {"person": person})[:2],
+                             (403, {"error": "sign_in_again"}))
+        self.assertEqual(self.app(token, "POST", "/codes", {"person": person})[0], 403)
+
+    def test_five_healthy_family_probes(self):
+        cookie = self.login()
+        path = f"/people/{self.add(cookie)}/apps"
+        start = threading.Barrier(5)
+
+        def ask():
+            start.wait(5)
+            return self.api(cookie, "GET", path)[0]
+
+        def healthy(**kwargs):
+            time.sleep(.04)
+            return True
+
+        with patch("service.proxy_ready", side_effect=healthy), ThreadPoolExecutor(5) as pool:
+            calls = [pool.submit(ask) for _ in range(5)]
+            self.assertEqual([call.result() for call in calls], [200] * 5)
+
     def test_separate_handoff_cookie_and_consent(self):
         website = self.login()
         first, _ = self.handoff(previous=website)
         both = website + "; " + first
         self.assertEqual(self.api(both)[0], 200)
-        self.assertEqual(self.api(both, "GET", "/ticket")[:2], (200, {"for": "app", "expires_in": 30 * 86400}))
+        self.assertEqual(self.api(both, "GET", "/ticket")[:2], (200, {"for": "app", "expires_in": 30 * 86400, "handoff": ANY}))
         second, _ = self.handoff("app-once", previous=both)
         self.assertEqual(self.api(both, "GET", "/ticket")[:2], (401, {"error": "signed_out"}))
         both = website + "; " + second
         self.now += 45
-        self.assertEqual(self.api(both, "GET", "/ticket")[1], {"for": "app-once", "expires_in": 555})
+        self.assertEqual(self.api(both, "GET", "/ticket")[1], {"for": "app-once", "expires_in": 555, "handoff": ANY})
         self.assertEqual(self.api(both, "DELETE", "/ticket", Origin=PUBLIC)[0], 403)
         self.assertEqual(self.api(both, "DELETE", "/ticket", **{"Content-Type": "text/plain"})[0], 400)
-        status, data, headers = self.api(both, "DELETE", "/ticket")
+        body = self.confirmation(both)
+        status, data, headers = self.api(both, "DELETE", "/ticket", body)
         self.assertEqual((status, data), (200, {"signed_out": True}))
         self.assertTrue(headers["Set-Cookie"].startswith(APP + "=;") and "Max-Age=0" in headers["Set-Cookie"])
-        self.assertEqual(self.api(both, "POST", "/ticket", {})[0], 401)
+        self.assertEqual(self.api(both, "POST", "/ticket", body)[0], 401)
         third, verifier = self.handoff(previous=website)
-        status, data, headers = self.api(website + "; " + third, "POST", "/ticket", {})
+        status, data, headers = self.api(website + "; " + third, "POST", "/ticket", self.confirmation(third))
         self.assertEqual(status, 200)
         self.assertTrue(headers["Set-Cookie"].startswith(APP + "=;"))
         self.assertEqual(self.exchange(data["ticket"], verifier)[0], 200)
@@ -1031,7 +1170,7 @@ class BrowserTest(Case):
                 handoff, verifier = self.handoff(kind, ttl=595)
             self.assertEqual(self.api(handoff, "GET", "/ticket")[1]["expires_in"], lifetime - 5)
             self.now += 575
-            ticket = self.api(handoff, "POST", "/ticket", {})[1]["ticket"]
+            ticket = self.api(handoff, "POST", "/ticket", self.confirmation(handoff))[1]["ticket"]
             self.now += 19
             device = joined["token"] if kind == "app-once" else None
             status, data = self.exchange(ticket, verifier, device)
@@ -1042,7 +1181,7 @@ class BrowserTest(Case):
             self.assertEqual(self.app(data["token"])[0], 401)
         handoff, verifier = self.handoff("app-once")
         self.now += 599
-        ticket = self.api(handoff, "POST", "/ticket", {})[1]["ticket"]
+        ticket = self.api(handoff, "POST", "/ticket", self.confirmation(handoff))[1]["ticket"]
         self.now += 1
         self.assertEqual(self.exchange(ticket, verifier, joined["token"]), (400, {"error": "bad_ticket"}))
 
@@ -1217,7 +1356,8 @@ class BrowserTest(Case):
             self.assertEqual(self.api(cookie, "POST", "/ticket", {"extra": 1})[0], 400)
             self.assertEqual(self.app(cookie.split("=")[1])[0], 401)
             self.now += 599
-            responses = together(lambda c: self.api(c, "POST", "/ticket", {}), [cookie] * 2)
+            body = self.confirmation(cookie)
+            responses = together(lambda c: self.api(c, "POST", "/ticket", body), [cookie] * 2)
             self.assertEqual(sorted(r[0] for r in responses), [200, 401])
             ticket = next(r[1]["ticket"] for r in responses if r[0] == 200)
             self.assertEqual(self.app(ticket)[0], 401)
@@ -1232,7 +1372,7 @@ class BrowserTest(Case):
         self.assertFalse(out.getvalue() or err.getvalue())
         cookie, _ = self.handoff()
         self.now += 600
-        self.assertEqual(self.api(cookie, "POST", "/ticket", {})[0], 401)
+        self.assertEqual(self.api(cookie, "POST", "/ticket", {"handoff": secret()})[0], 401)
 
     def test_ticket_rejection_spending_and_expiry(self):
         bad = 400, {"error": "bad_ticket"}
@@ -1275,18 +1415,24 @@ class BrowserTest(Case):
             clock.return_value += 60
             self.assertEqual(self.exchange(ticket, verifier)[0], 200)
             cookie, _ = self.handoff()
+            body = self.confirmation(cookie)
             for _ in range(12):
-                self.assertEqual(self.api("", "POST", "/ticket", {})[0], 401)
-            self.assertEqual(self.api(cookie, "POST", "/ticket", {})[:2], (429, {"error": "slow_down"}))
+                self.assertEqual(self.api("", "POST", "/ticket", body)[0], 401)
+            self.assertEqual(self.api("", "POST", "/ticket", body)[:2], (429, {"error": "slow_down"}))
+            self.assertEqual(self.api(cookie, "POST", "/ticket", body)[0], 200)
+            cookie, _ = self.handoff()
+            body = self.confirmation(cookie)
+            self.web.counts["ticket"] = 120
+            self.assertEqual(self.api(cookie, "POST", "/ticket", body)[:2], (429, {"error": "slow_down"}))
             clock.return_value += 60
-            self.assertEqual(self.api(cookie, "POST", "/ticket", {})[0], 200)
+            self.assertEqual(self.api(cookie, "POST", "/ticket", body)[0], 200)
 
     def test_app_sessions_never_slide_or_approve(self):
         owner = self.owner()
         self.store.signin("trial", "waiting", False)
         device = self.login(True)
         for cookie in owner, device:
-            self.assertEqual(self.api(cookie, "POST", "/ticket", {})[0], 401)
+            self.assertEqual(self.api(cookie, "POST", "/ticket", {"handoff": secret()})[0], 401)
             self.assertEqual(self.app(cookie.split("=")[1])[0], 401)
         self.assertTrue(self.api(owner)[1]["requests"])
         token = self.app_login()
@@ -2205,7 +2351,7 @@ class BrowserTest(Case):
         _, _, start = self.call("GET", "/account/signin?for=app&challenge=" + proof)
         self.assertTrue(proof not in start["Location"])
         handoff = approve(start["Location"], start["Set-Cookie"].split(";")[0], "/app")
-        ticket = self.api(handoff, "POST", "/ticket", {}, Origin=PUBLIC)[1]["ticket"]
+        ticket = self.api(handoff, "POST", "/ticket", self.confirmation(handoff), Origin=PUBLIC)[1]["ticket"]
         token = self.exchange(ticket, verifier)[1]["token"]
         status, answer, _ = self.api(session)
         self.assertEqual((status, answer["people"]), (200, []))
