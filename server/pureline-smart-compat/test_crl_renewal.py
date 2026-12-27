@@ -58,6 +58,21 @@ class Renewal(unittest.TestCase):
         check_renewal(self, self.old, self.store.default_crl, self.ca)
 
 
+    def test_stuck_signing_does_not_hold_the_request(self):
+        async def ask():
+            started = time.monotonic()
+            await self.renewal.refresh(self.store, self.start + timedelta(days=4))
+            return time.monotonic() - started
+        with patch.object(certs, "dummy_crl", side_effect=lambda *_: time.sleep(4)), self.assertLogs(level="ERROR"):
+            self.assertLess(asyncio.run(ask()), 3.5)
+        self.assertIs(self.store.default_crl, self.old)
+
+    def test_no_tlsconfig_leaves_the_request_alone(self):
+        master = SimpleNamespace(addons=SimpleNamespace(get=lambda name: None))
+        with patch.object(pureline_health, "ctx", SimpleNamespace(master=master)):
+            asyncio.run(self.renewal.requestheaders(SimpleNamespace(request=SimpleNamespace(path="/a.crl"))))
+
+
 def check_renewal(test, before, after, ca):
     old = x509.load_der_x509_crl(before)
     new = x509.load_der_x509_crl(after)

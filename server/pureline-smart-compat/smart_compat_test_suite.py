@@ -45,6 +45,18 @@ def run_unit_tests():
     assert not asks("/icons/all.svg?v=2", "application/json, text/plain, */*") and not asks("/a.PNG")
     assert asks("/api/x.svg/list", "application/json") and asks("/a.svg", dest="document") and asks("/x", "text/html")
     results["script_images_are_queued"] = True
+    # Only the proxy's own revocation list skips the queue; any other .crl address is judged as before.
+    from downstream import pureline_addon_candidate as candidate
+    real, tls = candidate.ctx, types.SimpleNamespace(crl_path=lambda: "/mitmproxy-7.crl")
+    candidate.ctx = types.SimpleNamespace(master=types.SimpleNamespace(addons={"tlsconfig": tls}))
+    try:
+        own = lambda path: candidate.own_revocation_list(types.SimpleNamespace(path=path))
+        assert own("/mitmproxy-7.crl") and not own("/mitmproxy-8.crl") and not own("/a.png")
+        candidate.ctx.master.addons = {}
+        assert not own("/mitmproxy-7.crl")
+    finally:
+        candidate.ctx = real
+    results["own_revocation_list_is_not_queued"] = True
     from downstream.pureline_addon_candidate import as_svg_for_scripts
     from mitmproxy import http
 

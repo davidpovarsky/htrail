@@ -100,7 +100,7 @@ class CRLRenewal:
         # TlsConfig.request reads default_crl after all requestheaders hooks.
         if flow.request.path.endswith(".crl"):
             tls = ctx.master.addons.get("tlsconfig")
-            if flow.request.path.endswith(tls.crl_path()):
+            if tls and flow.request.path.endswith(tls.crl_path()):
                 await self.refresh(tls.certstore, datetime.now(UTC))
 
     async def refresh(self, store, now):
@@ -112,7 +112,8 @@ class CRLRenewal:
                 if old.next_update_utc - now > (old.next_update_utc - old.last_update_utc) / 2:
                     return
                 ca = store.default_ca.to_cryptography()
-                der = await asyncio.to_thread(certs.dummy_crl, store.default_privatekey, ca)
+                # A stuck signing must not hold the request: after two seconds the old list is served.
+                der = await asyncio.wait_for(asyncio.to_thread(certs.dummy_crl, store.default_privatekey, ca), 2)
                 new = x509.load_der_x509_crl(der)
                 if (new.last_update_utc <= old.last_update_utc or new.issuer != old.issuer
                         or not new.is_signature_valid(ca.public_key())):

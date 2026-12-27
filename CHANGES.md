@@ -6,11 +6,12 @@ Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
 ## 2026-12-27: Renew the proxy's revocation list while it runs (NOT live)
 
-Area: `server/pureline-smart-compat/pureline_health.py`.
+Area: `server/pureline-smart-compat/pureline_health.py`, `downstream/pureline_addon_candidate.py`.
 
 - **Was:** mitmdump kept serving its startup CRL after it expired five days later.
 - **Changed:** on a matching request each process renews its own list with half its lifetime left, before
-  mitmproxy answers. Signing runs off the event loop. On failure the old list stays in use until a later retry.
+  mitmproxy answers. Signing runs off the event loop, for two seconds at most. On failure the old list stays in use
+  until a later retry. The list also no longer waits for an image place: in a busy moment a PNG was sent instead of it.
 - **Why:** Windows clients that require a current list can refuse every page once it expires.
 - **Must not break:** keep the same CA, serial, URL and DER signature format. Windows must see a later
   `thisUpdate` even though mitmproxy keeps CRL number 1000.
