@@ -5,6 +5,8 @@ stay unchanged while accuracy improves across mixed groups, male crowds, and non
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import replace
 import threading
 import numpy as np
@@ -16,6 +18,7 @@ from local_image_filter.domain.models import (
     PersonClassification,
     PersonDetection,
 )
+from local_image_filter.image.crops import crop_person
 from local_image_filter.inference.base import InferenceError
 
 CLASSES = ["woman", "man", "uncertain", "notPerson"]
@@ -125,6 +128,41 @@ def bbox_overlap(box_a: dict[str, float] | BoundingBox, box_b: dict[str, float] 
     return inter / max(min(aw * ah, bw * bh), 1e-9) if inter > 0 else 0.0
 
 
+class _CropBatch:
+    """The pinned pipeline builds all crops before asking for the first classification."""
+
+    def __init__(self):
+        self.crops = []
+        self.rows = None
+        self.failed = False
+        self.index = 0
+
+    def collect(self, *args, **kwargs):
+        crop = crop_person(*args, **kwargs)
+        self.crops.append(crop)
+        return crop
+
+    def next_row(self, classifier, image, person_id, crop_id):
+        if self.failed or self.index >= len(self.crops):
+            raise InferenceError("Unavailable SigLIP 2 crop batch")
+        crop = self.crops[self.index]
+        if crop.image is not image or (crop.person_id, crop.crop_id) != (person_id, crop_id):
+            self.failed = True
+            raise InferenceError("Unexpected SigLIP 2 crop order")
+        if self.rows is None:
+            # The service catches errors per crop. Never resubmit a failed batch to a broken GPU.
+            self.failed = True
+            tensors = [classifier._tensor(c.image) for c in self.crops]
+            inputs = tensors[0] if len(tensors) == 1 else np.concatenate(tensors)
+            rows = classifier._run(inputs)
+            if rows.shape != (len(self.crops), DIMENSION):
+                raise InferenceError("Invalid SigLIP 2 batch shape")
+            self.rows = rows
+            self.failed = False
+        self.index += 1
+        return self.rows[self.index - 1]
+
+
 class SigLIP2Classifier:
     def __init__(self, session, config, prompt_embeddings_path):
         if config.get("adapter") != "siglip2-image":
@@ -144,19 +182,37 @@ class SigLIP2Classifier:
         self.nude, self.ordinary = (v / np.linalg.norm(v, axis=1, keepdims=True) for v in nudity)
         self.embeddings = embeddings / np.linalg.norm(embeddings, axis=1, keepdims=True)
         self.session = session
+        self._batch = ContextVar("siglip2_crop_batch", default=None)
         self.input_size = int(config["input_size"])
         self.input_name, self.output_name = str(config["input_name"]), str(config["output_name"])
         self.temperature = float(config["temperature"])
         self.minimum_margin = float(config["minimum_margin"])
 
+    @contextmanager
+    def collect_crops(self):
+        batch = _CropBatch()
+        token = self._batch.set(batch)
+        try:
+            yield batch.collect
+        finally:
+            self._batch.reset(token)
+
     def _tensor(self, image):
         # The whole crop is squeezed into the square, as in the model's own preprocessing.
         # Cutting out a centre square would lose heads and people at the edges.
-        fitted = image.convert("RGB").resize((self.input_size,) * 2, Image.Resampling.BILINEAR)
+        rgb = image if image.mode == "RGB" else image.convert("RGB")
+        fitted = rgb.resize((self.input_size,) * 2, Image.Resampling.BILINEAR)
         return (np.asarray(fitted, dtype=np.float32) / 127.5 - 1.0).transpose(2, 0, 1)[None]
 
+    def _run(self, tensor):
+        return self.session.run({self.input_name: tensor}, [self.output_name])[0]
+
     def classify(self, image, person_id, crop_id):
-        output = self.session.run({self.input_name: self._tensor(image)}, [self.output_name])[0]
+        batch = self._batch.get()
+        if batch is None:
+            output = self._run(self._tensor(image))
+        else:
+            output = batch.next_row(self, image, person_id, crop_id)
         embedding = np.asarray(output, dtype=np.float32).reshape(-1)
         if embedding.size != DIMENSION or not np.isfinite(embedding).all():
             raise InferenceError("SigLIP 2 produced an invalid embedding")
@@ -248,7 +304,7 @@ class ComplementaryPersonAndFaceDetector:
         cv2 = self._cv2
         scale = min(1.0, self.max_input_dimension / max(orig_w, orig_h))
         target_w, target_h = max(1, round(orig_w * scale)), max(1, round(orig_h * scale))
-        resized = image.convert("RGB")
+        resized = image if image.mode == "RGB" else image.convert("RGB")
         if (target_w, target_h) != image.size:
             resized = resized.resize((target_w, target_h), Image.Resampling.BILINEAR)
         bgr = cv2.cvtColor(np.asarray(resized, dtype=np.uint8), cv2.COLOR_RGB2BGR)
