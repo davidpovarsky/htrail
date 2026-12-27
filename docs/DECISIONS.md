@@ -304,3 +304,18 @@ Append-only. Major product and architecture choices, with the alternatives that 
   only as grounds to refuse. One provider's DNS expiry cannot open a stream through a second provider.
 - **Rejected** recreating missing choice tables, which silently drops manager blocks, and reloading all app
   rows on every change. Version counters in the same SQLite transaction identify whose choices need rereading.
+
+## 2026-12-27: Engine changes and recovery of remembered pictures (NOT live)
+
+- Keep the exact encrypted store. Start a new generation of memory entries and shared requests when the relay
+  reports an engine change. A switch learned during a disk lookup invalidates that lookup. Old disk rows remain
+  usable by their own engine after rollback. Embedded pictures share work by the bytes of the submitted JPEG.
+- Reject expired rows even between maintenance passes. Remove a bad row only while its contents and day still
+  match the failed lookup. Choose eviction victims inside the same transaction that deletes them.
+- **Rejected** testing engine isolation only after clearing RAM. The old test passed while the running pool could
+  still reuse an obsolete answer. Clearing RAM alone would also leave older in-flight work able to repopulate it.
+- **Rejected** overwriting every existing disk row or deleting by name alone after a failed read. Either can erase
+  a concurrent repair. The extra size check on overflow costs a scan but protects a peer's completed trim.
+- **Rejected** using a URL or a visual match to grant access. Different pictures in the private comparison shared
+  even identical perceptual hashes. Genuine copies can remove or add the very content that determines a decision.
+  Any experiment carrying a hide to smaller copies stays offline until the owner changes the existing decision.

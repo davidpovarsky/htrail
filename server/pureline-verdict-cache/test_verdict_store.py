@@ -94,6 +94,41 @@ class Store(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
         self.assertEqual(store.metrics["errors"], 1)
 
+    async def test_corrupt_row_can_be_rejudged(self):
+        store = self.open()
+        store.put("e", IMAGE, "image/jpeg", answer())
+        await store.get("e", IMAGE, "image/jpeg")
+        self.raw("UPDATE verdicts SET sealed=zeroblob(length(sealed))")
+        self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertEqual((await store.get("e", IMAGE, "image/jpeg"))["replacement"], BLURRED)
+
+    async def test_read_before_next_prune_does_not_revive_expired_answer(self):
+        store = self.open()
+        for name in (IMAGE, b"boundary"):
+            store.put("e", name, "image/jpeg", answer(name))
+        await store.get("e", IMAGE, "image/jpeg")
+        self.day += 90
+        self.assertIsNotNone(await store.get("e", b"boundary", "image/jpeg"))
+        self.day += 1
+        self.assertIsNone(await store.get("e", IMAGE, "image/jpeg"))
+        store.put("e", IMAGE, "image/jpeg", answer())
+        self.assertIsNotNone(await store.get("e", IMAGE, "image/jpeg"))
+
+    async def test_failed_eviction_releases_the_write_lock(self):
+        store = self.open(max_bytes=600)
+        store.put("e", IMAGE, "image/jpeg", answer())
+        await store.get("e", IMAGE, "image/jpeg")
+        self.raw("CREATE TRIGGER stop BEFORE DELETE ON verdicts BEGIN SELECT RAISE(ABORT, 'stop'); END")
+        store.put("e", b"other", "image/jpeg", answer(b"other"))
+        await store.get("e", b"-", "image/jpeg")
+        self.assertEqual(store.metrics["errors"], 1)
+        self.assertFalse(store.db.in_transaction)
+        self.raw("DROP TRIGGER stop")
+        store.put("e", b"new", "image/jpeg", answer(b"new"))
+        self.assertIsNotNone(await store.get("e", b"new", "image/jpeg"))
+        self.assertLessEqual(self.raw("SELECT SUM(size) FROM verdicts")[0][0], 600)
+
     async def test_unused_answers_expire_and_used_ones_stay(self):
         store = self.open(idle_days=90)
         for name in (b"used", b"unused"):

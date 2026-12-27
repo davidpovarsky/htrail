@@ -279,6 +279,62 @@ class Pool(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((out["decision"]["action"], len(self.seen)), ("blur", 1))
             self.pool.close_now()
 
+    async def test_engine_change_separates_memory_and_pending_answers(self):
+        self.pool.engine = "one"
+        self.answer_with(b"picture", "one")
+        await self.pool.inspect(b"picture", "image/png")
+        self.answer_with(b"other", "two")
+        await self.pool.inspect(b"other", "image/png")
+        self.answer_with(b"picture", "two")
+        await self.pool.inspect(b"picture", "image/png")
+        self.assertEqual(len(self.seen), 3)
+        self.assertTrue((await self.pool.inspect(b"picture", "image/png"))["cache_hit"])
+
+        started, finish = asyncio.Event(), asyncio.Event()
+        async def exchange(slot, content, mime):
+            slot.engine = self.pool.engine
+            if slot.engine == "two":
+                started.set()
+                await finish.wait()
+            return {"decision": {"action": "allow" if slot.engine == "two" else "blur",
+                                 "modelEvidenceComplete": True}}
+
+        self.pool._exchange_after_restart = exchange
+        slow = asyncio.create_task(self.pool.inspect(b"pending", "image/png"))
+        await started.wait()
+        self.pool.engine = "three"
+        fresh = asyncio.create_task(self.pool.inspect(b"pending", "image/png"))
+        await asyncio.sleep(0)
+        finish.set()
+        await slow
+        self.assertEqual((await fresh)["decision"]["action"], "blur")
+        self.assertEqual(self.pool.engine, "three")
+
+    async def test_unknown_engine_and_incomplete_evidence_are_not_memory_hits(self):
+        for engine, complete in ((None, True), ("known", "false")):
+            with self.subTest(engine=engine):
+                self.pool.engine = engine
+
+                async def exchange(slot, content, mime):
+                    slot.engine = engine
+                    return {"decision": {"action": "blur", "modelEvidenceComplete": complete}}
+
+                self.pool._exchange_after_restart = exchange
+                result = await self.pool.inspect(b"picture", "image/png")
+                self.assertFalse(result.get("cache_hit"))
+                self.assertFalse(self.pool.cache)
+
+    async def test_discard_disk_hit_if_engine_changes_during_lookup(self):
+        self.pool.engine = "old"
+
+        async def get(engine, content, mime):
+            self.assertEqual(engine, "old")
+            self.pool.engine = "new"
+            return {"decision": {"action": "allow", "modelEvidenceComplete": True}}
+
+        self.pool.store = types.SimpleNamespace(get=get)
+        self.assertIsNone(await self.pool.stored(b"picture", "image/png"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

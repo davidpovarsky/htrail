@@ -4,6 +4,27 @@ Every fix, addition or adjustment is written here in the same commit: what was, 
 broken. Read the entries about an area before changing it. Nothing listed here is undone without the owner's approval.
 Newest first. Bigger choices and rejected alternatives: `docs/DECISIONS.md`.
 
+## 2026-12-27: Keep remembered picture answers valid through engine changes and disk faults (NOT live)
+
+Area: `server/pureline-verdict-cache/`, `server/pureline-image-speed/`, and the embedded-picture cache
+in `server/pureline-video/video_addon.py`.
+
+- **Was:** after observing a new engine the proxy could still use the previous engine's answer in memory or join
+  its unfinished request. Embedded pictures had a separate hour of answers, including incomplete hides. Twenty
+  overlapping uploads could make twenty calls. The disk store could revive an expired answer between sweeps,
+  keep an unreadable row instead of a fresh answer, or retain a write lock after eviction failed.
+- **Changed:** separate ordinary and embedded answers by the engine currently known to the proxy. Ignore a late disk
+  hit across a switch and prevent a late worker from restoring the prior engine. Remember only complete decisions with
+  a known engine. Serialize simultaneous requests for the same embedded JPEG and check again after waiting.
+  Check age on every lookup, discard only the same expired or damaged row and roll back failed trims.
+- **Why:** an obsolete allow can show a picture the current engine hides. Repeated work and stuck writes waste
+  inspection capacity. An unannounced remote change remains invisible until the proxy learns about it.
+- **Must not break:** exact content, MIME and engine separation, encrypted disk format, day 90 hits, failure retries,
+  per-device routing, cancellation or the separate uncached video frame path. No likeness matching or level changes.
+  The separate two-process startup fix is still on the parts branch.
+- **Tests:** `Store` in `test_verdict_store.py`, `Pool` in `test_image_speed.py` and the embedded-picture checks
+  in `test_video_addon.py`.
+
 ## 2026-12-27: One script opens the app choices and closes them again (live since 2026-12-27, v18)
 
 Area: `server/pureline-devices/open_choices.py`, `server/pureline-smart-compat/`, `server/pureline-image-speed/`.

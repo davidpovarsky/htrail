@@ -22,6 +22,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 FORMAT = b"pureline-verdict-1"
@@ -122,14 +123,26 @@ class VerdictStore:
         if row is None:
             return None
         day, sealed = row
-        # Decryption also proves that nobody changed the answer on disk.
-        result = json.loads(AESGCM(key).decrypt(sealed[:12], sealed[12:], name))
-        if result["content_hash"] != digest or not cacheable(result):
-            raise ValueError("stored verdict invalid")
-        if day != self.today():
-            self.db.execute("UPDATE verdicts SET day=? WHERE id=?", (self.today(), name))
+        today = self.today()
+        if day < today - self.idle_days:
+            self._discard(name, day, sealed)
+            return None
+        try:
+            # Decryption also proves that nobody changed the answer on disk.
+            result = json.loads(AESGCM(key).decrypt(sealed[:12], sealed[12:], name))
+            if result["content_hash"] != digest or not cacheable(result):
+                raise ValueError("stored verdict invalid")
+        except (InvalidTag, ValueError, KeyError, TypeError):
+            self._discard(name, day, sealed)
+            raise
+        if day != today:
+            self.db.execute("UPDATE verdicts SET day=? WHERE id=?", (today, name))
         self.metrics["hits"] += 1
         return result
+
+    def _discard(self, name, day, sealed):
+        # INSERT OR IGNORE must not keep a bad row forever. A peer may already have refreshed it.
+        self.db.execute("DELETE FROM verdicts WHERE id=? AND day=? AND sealed=?", (name, day, sealed))
 
     def _write(self, engine, content, mime, result):
         if self.db is None:
@@ -156,18 +169,23 @@ class VerdictStore:
         """Drop what nobody asked for lately, then the longest unused if still too big."""
         self.db.execute("DELETE FROM verdicts WHERE day < ?", (self.today() - self.idle_days,))
         self.total = self.db.execute("SELECT COALESCE(SUM(size), 0) FROM verdicts").fetchone()[0]
-        excess = self.total - self.max_bytes * 9 // 10 if self.total > self.max_bytes else 0
-        if excess > 0:
+        if self.total <= self.max_bytes:
+            return
+        # Keep rowids stable through deletion and release the writer lock even on a failed trim.
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self.total = self.db.execute("SELECT COALESCE(SUM(size), 0) FROM verdicts").fetchone()[0]
+            if self.total <= self.max_bytes:
+                return
+            retained = self.total
             drop = []
             for rowid, size in self.db.execute("SELECT rowid, size FROM verdicts ORDER BY day, rowid"):
                 drop.append((rowid,))
-                self.total -= size
-                excess -= size
-                if excess <= 0:
+                retained -= size
+                if retained <= self.max_bytes * 9 // 10:
                     break
-            self.db.execute("BEGIN")
             self.db.executemany("DELETE FROM verdicts WHERE rowid=?", drop)
-            self.db.execute("COMMIT")
+        self.total = retained
 
     async def get(self, engine, content, mime):
         if not engine:
